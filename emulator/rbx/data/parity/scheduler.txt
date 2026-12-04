@@ -1,0 +1,11 @@
+order.basic | {1="spawn",2="main",3="defer",4="delay0"}
+order.nested | {1="s1",2="d1",3="d1.s",4="d1 end",5="d2",6="d1.1",7="s1 woke",8="s2 woke"}
+order.delays | {1="a",2="a2",3="b",4="c"}
+spawn.values | "thread" "suspended" ; "suspended" ; "resumed with" "x" ; true ; "then" "y" ; true "dead" ; "err" "SCRIPT: invalid argument #1 to 'spawn' (function or thread expected)" ; "err" "SCRIPT: invalid argument #1 to 'defer' (function or thread expected)" ; "err" "SCRIPT: invalid argument #1 to 'delay' (number expected, got string)" ; "ok" ; "err" "SCRIPT: invalid argument #1 to 'wait' (number expected, got string)"
+cancel | 0 "dead" "dead" "dead" ; "ok" ; "err" "SCRIPT: cannot cancel thread" ; "err" "SCRIPT: invalid argument #1 to 'cancel' (thread expected, got number)"
+wait.results | "number" true true true true "number" true "number" 1
+coroutines | true "thread" "running" ; true ; "suspended" ; "suspended" ; "ok" ; true 1 2 ; true "dead"
+pcall.yield | true 1 ; false "SCRIPT: late" ; false "handled late2"
+runservice | {1="Heartbeat/1",2="PreAnimation/1",3="Stepped/2",4="PreSimulation/1",5="PostSimulation/1",6="Heartbeat/1",7="PreAnimation/1"} ; "number" "number"
+bindrender | {1="a",2="b",3="a",4="b"} ; "ok"
+clocks | true true true true true ; false "number" "number"

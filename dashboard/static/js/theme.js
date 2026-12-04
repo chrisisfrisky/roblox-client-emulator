@@ -1,0 +1,1 @@
+document.documentElement.dataset.theme = localStorage.getItem("v2-theme") || "graphite";

@@ -1,0 +1,2767 @@
+Accessory	AccessoryType	Enum	AccessoryType	locked	w
+AccessoryDescription	AccessoryType	Enum	AccessoryType	locked	w
+AccessoryDescription	AssetId	int64		locked	w
+AccessoryDescription	Instance	RefType	Instance	locked	w
+AccessoryDescription	IsLayered	bool		locked	w
+AccessoryDescription	Order	int		locked	w
+AccessoryDescription	Position	Vector3		locked	w
+AccessoryDescription	Puffiness	float		locked	w
+AccessoryDescription	Rotation	Vector3		locked	w
+AccessoryDescription	Scale	Vector3		locked	w
+Accoutrement	AttachmentForward	Vector3		locked	w
+Accoutrement	AttachmentPoint	CoordinateFrame		locked	w
+Accoutrement	AttachmentPos	Vector3		locked	w
+Accoutrement	AttachmentRight	Vector3		locked	w
+Accoutrement	AttachmentUp	Vector3		locked	w
+Accoutrement	BackendAccoutrementState	int		-	-
+AdGui	AdShape	Enum	AdShape	locked	w
+AdGui	EnableVideoAds	bool		locked	locked
+AdGui	FallbackImage	ContentId		locked	w
+AdGui	FallbackImageContent	Content		locked	locked
+AdGui	Status	Enum	AdUnitStatus	locked	-
+AdPlacement	ActivationInstance	RefType	Instance	locked	locked
+AdPlacement	AdFormat	Enum	AdFormat	locked	locked
+AdPlacement	PlacementId	int64		locked	locked
+AdPlacement	RewardId	string		locked	-
+AdPlacement	RewardImageContent	Content		locked	-
+AdPlacement	RewardName	string		locked	-
+AdPlacement	Visible	bool		locked	-
+AdPortal	PortalInvalidReason	string		-	-
+AdPortal	Status	Enum	AdUnitStatus	locked	-
+AirController	BalanceMaxTorque	float		locked	w
+AirController	BalanceSpeed	float		locked	w
+AirController	LinearImpulse	Vector3		locked	w
+AirController	MaintainAngularMomentum	bool		locked	w
+AirController	MaintainLinearMomentum	bool		locked	w
+AirController	MoveMaxForce	float		locked	w
+AirController	TurnMaxTorque	float		locked	w
+AirController	TurnSpeedFactor	float		locked	w
+AlignOrientation	AlignType	Enum	AlignType	locked	w
+AlignOrientation	CFrame	CoordinateFrame		locked	w
+AlignOrientation	LookAtPosition	Vector3		locked	w
+AlignOrientation	MaxAngularVelocity	float		locked	w
+AlignOrientation	MaxTorque	float		locked	w
+AlignOrientation	Mode	Enum	OrientationAlignmentMode	locked	w
+AlignOrientation	PrimaryAxis	Vector3		locked	w
+AlignOrientation	PrimaryAxisOnly	bool		locked	w
+AlignOrientation	ReactionTorqueEnabled	bool		locked	w
+AlignOrientation	Responsiveness	float		locked	w
+AlignOrientation	RigidityEnabled	bool		locked	w
+AlignOrientation	SecondaryAxis	Vector3		locked	w
+AlignPosition	ApplyAtCenterOfMass	bool		locked	w
+AlignPosition	ForceLimitMode	Enum	ForceLimitMode	locked	w
+AlignPosition	ForceRelativeTo	Enum	ActuatorRelativeTo	locked	w
+AlignPosition	MaxAxesForce	Vector3		locked	w
+AlignPosition	MaxForce	float		locked	w
+AlignPosition	MaxVelocity	float		locked	w
+AlignPosition	Mode	Enum	PositionAlignmentMode	locked	w
+AlignPosition	Position	Vector3		locked	w
+AlignPosition	ReactionForceEnabled	bool		locked	w
+AlignPosition	Responsiveness	float		locked	w
+AlignPosition	RigidityEnabled	bool		locked	w
+AngularVelocity	AngularVelocity	Vector3		locked	w
+AngularVelocity	MaxTorque	float		locked	w
+AngularVelocity	ReactionTorqueEnabled	bool		locked	w
+AngularVelocity	RelativeTo	Enum	ActuatorRelativeTo	locked	w
+Animation	AnimationContent	Content		locked	locked
+Animation	AnimationId	ContentId		locked	w
+AnimationClip	Length	float		locked	-
+AnimationClip	Loop	bool		locked	w
+AnimationClip	Priority	Enum	AnimationPriority	locked	w
+AnimationConstraint	AngularDamping	float		locked	w
+AnimationConstraint	AngularStrength	float		locked	w
+AnimationConstraint	C0	CoordinateFrame		locked	-
+AnimationConstraint	C1	CoordinateFrame		locked	-
+AnimationConstraint	IsKinematic	bool		locked	w
+AnimationConstraint	LinearDamping	float		locked	w
+AnimationConstraint	LinearStrength	float		locked	w
+AnimationConstraint	MaxForce	float		locked	w
+AnimationConstraint	MaxTorque	float		locked	w
+AnimationConstraint	Part0	RefType	BasePart	locked	-
+AnimationConstraint	Part1	RefType	BasePart	locked	-
+AnimationConstraint	Transform	CoordinateFrame		locked	w
+AnimationNodeDefinition	InputPinData	BinaryString		-	-
+AnimationNodeDefinition	NodeId	string		locked	locked
+AnimationNodeDefinition	NodeType	Enum	AnimationNodeType	locked	w
+AnimationRigData	Generic	BinaryString		-	-
+AnimationRigData	label	BinaryString		-	-
+AnimationRigData	name	BinaryString		-	-
+AnimationRigData	parent	BinaryString		-	-
+AnimationRigData	postTransform	BinaryString		-	-
+AnimationRigData	preTransform	BinaryString		-	-
+AnimationRigData	transform	BinaryString		-	-
+AnimationTrack	Animation	RefType	Animation	locked	-
+AnimationTrack	IsPlaying	bool		locked	-
+AnimationTrack	Length	float		locked	-
+AnimationTrack	Looped	bool		locked	w
+AnimationTrack	Priority	Enum	AnimationPriority	locked	w
+AnimationTrack	Speed	float		locked	-
+AnimationTrack	TimePosition	float		locked	w
+AnimationTrack	WeightCurrent	float		locked	-
+AnimationTrack	WeightTarget	float		locked	-
+AnimationValueNodeDefinition	NodeId	string		locked	locked
+AnimationValueNodeDefinition	NodeType	Enum	AnimationValueNodeType	locked	locked
+Animator	EvaluationThrottled	bool		locked	-
+Animator	PreferLodEnabled	bool		locked	w
+Animator	RootMotion	CoordinateFrame		locked	-
+Animator	RootMotionWeight	float		locked	-
+ArcHandles	Axes	Axes		locked	w
+ArcHandles	MouseButton1DownConnectionCount	int		-	-
+ArcHandles	MouseButton1UpConnectionCount	int		-	-
+ArcHandles	MouseDragConnectionCount	int		-	-
+ArcHandles	MouseEnterConnectionCount	int		-	-
+ArcHandles	MouseLeaveConnectionCount	int		-	-
+AssetDeliveryProxy	Interface	string		r	w
+AssetDeliveryProxy	Port	int		r	w
+AssetDeliveryProxy	StartServer	bool		r	w
+AssetPatchSettings	ContentId	string		r	w
+AssetPatchSettings	OutputPath	string		r	w
+AssetPatchSettings	PatchId	string		r	w
+Atmosphere	Color	Color3		locked	w
+Atmosphere	Decay	Color3		locked	w
+Atmosphere	Density	float		locked	w
+Atmosphere	Glare	float		locked	w
+Atmosphere	Haze	float		locked	w
+Atmosphere	Offset	float		locked	w
+AtmosphereSensor	AirDensity	float		locked	-
+AtmosphereSensor	RelativeWindVelocity	Vector3		locked	-
+Attachment	Axis	Vector3		locked	w
+Attachment	CFrame	CoordinateFrame		locked	w
+Attachment	Orientation	Vector3		locked	w
+Attachment	Position	Vector3		locked	w
+Attachment	Rotation	Vector3		locked	w
+Attachment	SecondaryAxis	Vector3		locked	w
+Attachment	Visible	bool		locked	w
+Attachment	WorldAxis	Vector3		locked	w
+Attachment	WorldCFrame	CoordinateFrame		locked	w
+Attachment	WorldOrientation	Vector3		locked	w
+Attachment	WorldPosition	Vector3		locked	w
+Attachment	WorldRotation	Vector3		locked	-
+Attachment	WorldSecondaryAxis	Vector3		locked	w
+AudioAnalyzer	PeakLevel	float		locked	-
+AudioAnalyzer	RmsLevel	float		locked	-
+AudioAnalyzer	SpectrumEnabled	bool		locked	w
+AudioAnalyzer	WindowSize	Enum	AudioWindowSize	locked	w
+AudioChannelMixer	Layout	Enum	AudioChannelLayout	locked	w
+AudioChannelSplitter	Layout	Enum	AudioChannelLayout	locked	w
+AudioChorus	Bypass	bool		locked	w
+AudioChorus	Depth	float		locked	w
+AudioChorus	Mix	float		locked	w
+AudioChorus	Rate	float		locked	w
+AudioCompressor	Attack	float		locked	w
+AudioCompressor	Bypass	bool		locked	w
+AudioCompressor	MakeupGain	float		locked	w
+AudioCompressor	Ratio	float		locked	w
+AudioCompressor	Release	float		locked	w
+AudioCompressor	Threshold	float		locked	w
+AudioDeviceInput	AccessType	Enum	AccessModifierType	locked	w
+AudioDeviceInput	Active	bool		locked	-
+AudioDeviceInput	Muted	bool		locked	w
+AudioDeviceInput	Player	RefType	Player	locked	locked
+AudioDeviceInput	Volume	float		locked	w
+AudioDeviceOutput	Player	RefType	Player	locked	w
+AudioDistortion	Bypass	bool		locked	w
+AudioDistortion	Level	float		locked	w
+AudioEcho	Bypass	bool		locked	w
+AudioEcho	DelayTime	float		locked	w
+AudioEcho	DryLevel	float		locked	w
+AudioEcho	Feedback	float		locked	w
+AudioEcho	RampTime	float		locked	w
+AudioEcho	WetLevel	float		locked	w
+AudioEmitter	AcousticSimulationEnabled	bool		locked	w
+AudioEmitter	AudioInteractionGroup	string		locked	w
+AudioEmitter	DiffractionEnabled	Enum	SimulationMode	locked	w
+AudioEmitter	DistanceAttenuationBounds	NumberRange		locked	locked
+AudioEmitter	DistanceAttenuationMode	Enum	DistanceAttenuationMode	locked	locked
+AudioEmitter	OcclusionEnabled	Enum	SimulationMode	locked	w
+AudioEmitter	PositionInstance	RefType	Instance	locked	locked
+AudioEmitter	PositionType	Enum	EmitterPositionType	locked	locked
+AudioEmitter	ReverbEnabled	Enum	SimulationMode	locked	w
+AudioEmitter	SimulationFidelity	Enum	AudioSimulationFidelity	locked	w
+AudioEqualizer	Bypass	bool		locked	w
+AudioEqualizer	HighGain	float		locked	w
+AudioEqualizer	LowGain	float		locked	w
+AudioEqualizer	MidGain	float		locked	w
+AudioEqualizer	MidRange	NumberRange		locked	w
+AudioFader	Bypass	bool		locked	w
+AudioFader	Volume	float		locked	w
+AudioFilter	Bypass	bool		locked	w
+AudioFilter	FilterType	Enum	AudioFilterType	locked	w
+AudioFilter	Frequency	float		locked	w
+AudioFilter	Gain	float		locked	w
+AudioFilter	Q	float		locked	w
+AudioFlanger	Bypass	bool		locked	w
+AudioFlanger	Depth	float		locked	w
+AudioFlanger	Mix	float		locked	w
+AudioFlanger	Rate	float		locked	w
+AudioGate	Attack	float		locked	w
+AudioGate	Bypass	bool		locked	w
+AudioGate	Release	float		locked	w
+AudioGate	Threshold	NumberRange		locked	w
+AudioLimiter	Bypass	bool		locked	w
+AudioLimiter	MaxLevel	float		locked	w
+AudioLimiter	Release	float		locked	w
+AudioListener	AcousticSimulationEnabled	bool		locked	w
+AudioListener	AudioInteractionGroup	string		locked	w
+AudioListener	DiffractionEnabled	Enum	SimulationMode	locked	w
+AudioListener	OcclusionEnabled	Enum	SimulationMode	locked	w
+AudioListener	PositionInstance	RefType	Instance	locked	locked
+AudioListener	PositionType	Enum	ListenerPositionType	locked	locked
+AudioListener	ReverbEnabled	Enum	SimulationMode	locked	w
+AudioListener	SimulationFidelity	Enum	AudioSimulationFidelity	locked	w
+AudioPitchShifter	Bypass	bool		locked	w
+AudioPitchShifter	Pitch	float		locked	w
+AudioPitchShifter	WindowSize	Enum	AudioWindowSize	locked	w
+AudioPlayer	Asset	ContentId		locked	w
+AudioPlayer	AssetId	string		locked	w
+AudioPlayer	AudioContent	Content		locked	w
+AudioPlayer	AutoLoad	bool		locked	w
+AudioPlayer	AutoPlay	bool		locked	w
+AudioPlayer	IsPlaying	bool		locked	-
+AudioPlayer	IsReady	bool		locked	-
+AudioPlayer	LoopRegion	NumberRange		locked	w
+AudioPlayer	Looping	bool		locked	w
+AudioPlayer	PlaybackRegion	NumberRange		locked	w
+AudioPlayer	PlaybackSpeed	double		locked	w
+AudioPlayer	TimeLength	double		locked	-
+AudioPlayer	TimePosition	double		locked	w
+AudioPlayer	Volume	float		locked	w
+AudioRecorder	IsRecording	bool		locked	-
+AudioRecorder	TimeLength	double		locked	-
+AudioReverb	Bypass	bool		locked	w
+AudioReverb	DecayRatio	float		locked	w
+AudioReverb	DecayTime	float		locked	w
+AudioReverb	Density	float		locked	w
+AudioReverb	Diffusion	float		locked	w
+AudioReverb	DryLevel	float		locked	w
+AudioReverb	EarlyDelayTime	float		locked	w
+AudioReverb	HighCutFrequency	float		locked	w
+AudioReverb	LateDelayTime	float		locked	w
+AudioReverb	LowShelfFrequency	float		locked	w
+AudioReverb	LowShelfGain	float		locked	w
+AudioReverb	ReferenceFrequency	float		locked	w
+AudioReverb	WetLevel	float		locked	w
+AudioSearchParams	Album	string		locked	locked
+AudioSearchParams	Artist	string		locked	locked
+AudioSearchParams	AudioSubType	Enum	AudioSubType	locked	locked
+AudioSearchParams	AudioSubtype	Enum	AudioSubType	locked	locked
+AudioSearchParams	MaxDuration	int		locked	locked
+AudioSearchParams	MaxPageSize	int		locked	locked
+AudioSearchParams	MinDuration	int		locked	locked
+AudioSearchParams	SearchKeyword	string		locked	locked
+AudioSearchParams	SortType	Enum	AudioSortType	locked	locked
+AudioSearchParams	Tag	string		locked	locked
+AudioSearchParams	Title	string		locked	locked
+AudioSpeechToText	Enabled	bool		locked	w
+AudioSpeechToText	Text	string		locked	w
+AudioSpeechToText	VoiceDetected	bool		locked	-
+AudioStreamReader	Layout	Enum	AudioChannelLayout	locked	locked
+AudioStreamReader	SampleFormat	Enum	AudioSampleFormat	locked	-
+AudioStreamReader	SampleRate	int		locked	-
+AudioStreamReader	WindowSize	Enum	AudioWindowSize	locked	locked
+AudioStreamWriter	Layout	Enum	AudioChannelLayout	locked	locked
+AudioStreamWriter	SampleFormat	Enum	AudioSampleFormat	locked	-
+AudioStreamWriter	SampleRate	int		locked	-
+AudioStreamWriter	WindowSize	Enum	AudioWindowSize	locked	locked
+AudioTextToSpeech	AutoLocalize	bool		locked	locked
+AudioTextToSpeech	IsLoaded	bool		locked	-
+AudioTextToSpeech	IsPlaying	bool		locked	-
+AudioTextToSpeech	Looping	bool		locked	w
+AudioTextToSpeech	Pitch	float		locked	w
+AudioTextToSpeech	PlaybackSpeed	float		locked	w
+AudioTextToSpeech	Speed	float		locked	w
+AudioTextToSpeech	Text	string		locked	w
+AudioTextToSpeech	TimeLength	double		locked	-
+AudioTextToSpeech	TimePosition	double		locked	w
+AudioTextToSpeech	VoiceId	string		locked	w
+AudioTextToSpeech	Volume	float		locked	w
+AudioTremolo	Bypass	bool		locked	w
+AudioTremolo	Depth	float		locked	w
+AudioTremolo	Duty	float		locked	w
+AudioTremolo	Frequency	float		locked	w
+AudioTremolo	Shape	float		locked	w
+AudioTremolo	Skew	float		locked	w
+AudioTremolo	Square	float		locked	w
+AudioWindSynthesizer	Enabled	bool		locked	locked
+AudioWindSynthesizer	PositionInstance	RefType	Instance	locked	locked
+AudioWindSynthesizer	PositionType	Enum	AudioPositionType	locked	locked
+AudioWindSynthesizer	Profile	Enum	WindSoundProfile	locked	locked
+AudioWindSynthesizer	Volume	float		locked	locked
+AvatarAccessoryRules	AccessoryMode	Enum	AvatarSettingsAccessoryMode	locked	w
+AvatarAccessoryRules	BackAccessoryOverride	int64		locked	w
+AvatarAccessoryRules	EnableEmissives	bool		locked	w
+AvatarAccessoryRules	EnableSound	bool		locked	w
+AvatarAccessoryRules	EnableSpawnEffects	bool		locked	locked
+AvatarAccessoryRules	EnableVFX	bool		locked	w
+AvatarAccessoryRules	FaceAccessoryOverride	int64		locked	w
+AvatarAccessoryRules	FrontAccessoryOverride	int64		locked	w
+AvatarAccessoryRules	HairAccessoryOverride	int64		locked	w
+AvatarAccessoryRules	HeadAccessoryOverride	int64		locked	w
+AvatarAccessoryRules	LimitBounds	Vector3		locked	w
+AvatarAccessoryRules	LimitMethod	Enum	AvatarSettingsAccessoryLimitMethod	locked	w
+AvatarAccessoryRules	NeckAccessoryOverride	int64		locked	w
+AvatarAccessoryRules	ShoulderAccessoryOverride	int64		locked	w
+AvatarAccessoryRules	WaistAccessoryOverride	int64		locked	w
+AvatarAnimationRules	AnimationPacksMode	Enum	AvatarSettingsAnimationPacksMode	locked	w
+AvatarAnimationRules	ClimbAnimationOverride	int64		locked	w
+AvatarAnimationRules	FallAnimationOverride	int64		locked	w
+AvatarAnimationRules	IdleAltAnimationOverride	int64		locked	w
+AvatarAnimationRules	IdleAnimationOverride	int64		locked	w
+AvatarAnimationRules	JumpAnimationOverride	int64		locked	w
+AvatarAnimationRules	MoodAnimationOverride	int64		locked	w
+AvatarAnimationRules	RunAnimationOverride	int64		locked	w
+AvatarAnimationRules	SwimAnimationOverride	int64		locked	w
+AvatarAnimationRules	SwimIdleAnimationOverride	int64		locked	w
+AvatarAnimationRules	WalkAnimationOverride	int64		locked	w
+AvatarBodyRules	AvatarType	Enum	GameAvatarType	locked	w
+AvatarBodyRules	BuildMode	Enum	AvatarSettingsBuildMode	locked	w
+AvatarBodyRules	CustomBuildBodyType	NumberRange		locked	w
+AvatarBodyRules	CustomBuildHead	NumberRange		locked	w
+AvatarBodyRules	CustomBuildHeight	NumberRange		locked	w
+AvatarBodyRules	CustomBuildProportions	NumberRange		locked	w
+AvatarBodyRules	CustomBuildWidth	NumberRange		locked	w
+AvatarBodyRules	CustomWorldHeight	NumberRange		locked	w
+AvatarBodyRules	HeadOverride	int64		locked	w
+AvatarBodyRules	LeftArmOverride	int64		locked	w
+AvatarBodyRules	LeftLegOverride	int64		locked	w
+AvatarBodyRules	RightArmOverride	int64		locked	w
+AvatarBodyRules	RightLegOverride	int64		locked	w
+AvatarBodyRules	ScaleMode	Enum	AvatarSettingsScaleMode	locked	w
+AvatarBodyRules	TorsoOverride	int64		locked	w
+AvatarClothingRules	ClassicPantsOverride	int64		locked	w
+AvatarClothingRules	ClassicShirtOverride	int64		locked	w
+AvatarClothingRules	ClassicTShirtOverride	int64		locked	w
+AvatarClothingRules	ClothingMode	Enum	AvatarSettingsClothingMode	locked	w
+AvatarClothingRules	DressSkirtAccessoryOverride	int64		locked	w
+AvatarClothingRules	JacketAccessoryOverride	int64		locked	w
+AvatarClothingRules	LeftShoeAccessoryOverride	int64		locked	w
+AvatarClothingRules	LimitBounds	Vector3		locked	w
+AvatarClothingRules	PantsAccessoryOverride	int64		locked	w
+AvatarClothingRules	RightShoeAccessoryOverride	int64		locked	w
+AvatarClothingRules	ShirtAccessoryOverride	int64		locked	w
+AvatarClothingRules	ShortsAccessoryOverride	int64		locked	w
+AvatarClothingRules	SweaterAccessoryOverride	int64		locked	w
+AvatarClothingRules	TShirtAccessoryOverride	int64		locked	w
+AvatarCollisionRules	BodyPartsCollidableOnDeath	bool		locked	w
+AvatarCollisionRules	CollisionMode	Enum	AvatarSettingsCollisionMode	locked	w
+AvatarCollisionRules	HitboxSize	Vector3		locked	w
+AvatarCollisionRules	SingleColliderSize	Vector3		locked	w
+AvatarCollisionRules	TouchAndQueryDetectionMode	Enum	AvatarSettingsTouchAndQueryDetectionMode	locked	w
+AvatarEffectDescription	AssetId	int64		locked	locked
+AvatarEffectDescription	EffectType	Enum	AvatarEffectType	locked	locked
+BackpackItem	TextureContent	Content		r	w
+BackpackItem	TextureId	ContentId		r	w
+BallSocketConstraint	LimitsEnabled	bool		locked	w
+BallSocketConstraint	MaxFrictionTorque	float		locked	w
+BallSocketConstraint	MaxFrictionTorqueXml	float		-	-
+BallSocketConstraint	Radius	float		locked	w
+BallSocketConstraint	Restitution	float		locked	w
+BallSocketConstraint	TwistLimitsEnabled	bool		locked	w
+BallSocketConstraint	TwistLowerAngle	float		locked	w
+BallSocketConstraint	TwistUpperAngle	float		locked	w
+BallSocketConstraint	UpperAngle	float		locked	w
+BaseCoreGuiConfiguration	Enabled	bool		r	w
+BasePart	Anchored	bool		r	w
+BasePart	AssemblyAngularVelocity	Vector3		r	w
+BasePart	AssemblyCenterOfMass	Vector3		r	-
+BasePart	AssemblyLinearVelocity	Vector3		r	w
+BasePart	AssemblyMass	float		r	-
+BasePart	AssemblyRootPart	RefType	BasePart	r	-
+BasePart	AudioCanCollide	bool		r	w
+BasePart	BackParamA	float		r	w
+BasePart	BackParamB	float		r	w
+BasePart	BackSurface	Enum	SurfaceType	r	w
+BasePart	BackSurfaceInput	Enum	InputType	r	w
+BasePart	BottomParamA	float		r	w
+BasePart	BottomParamB	float		r	w
+BasePart	BottomSurface	Enum	SurfaceType	r	w
+BasePart	BottomSurfaceInput	Enum	InputType	r	w
+BasePart	BrickColor	BrickColor		r	w
+BasePart	CFrame	CoordinateFrame		r	w
+BasePart	CanCollide	bool		r	w
+BasePart	CanQuery	bool		r	w
+BasePart	CanTouch	bool		r	w
+BasePart	CastShadow	bool		r	w
+BasePart	CenterOfMass	Vector3		r	-
+BasePart	CollisionGroup	string		r	w
+BasePart	CollisionGroupId	int		r	w
+BasePart	Color	Color3		r	w
+BasePart	Color3uint8	Color3uint8		-	-
+BasePart	CurrentPhysicalProperties	PhysicalProperties		r	-
+BasePart	CustomPhysicalProperties	PhysicalProperties		r	w
+BasePart	DraggingV1	bool		-	-
+BasePart	Elasticity	float		r	w
+BasePart	EnableFluidForces	bool		r	w
+BasePart	ExtentsCFrame	CoordinateFrame		r	-
+BasePart	ExtentsSize	Vector3		r	-
+BasePart	Friction	float		r	w
+BasePart	FrontParamA	float		r	w
+BasePart	FrontParamB	float		r	w
+BasePart	FrontSurface	Enum	SurfaceType	r	w
+BasePart	FrontSurfaceInput	Enum	InputType	r	w
+BasePart	LeftParamA	float		r	w
+BasePart	LeftParamB	float		r	w
+BasePart	LeftSurface	Enum	SurfaceType	r	w
+BasePart	LeftSurfaceInput	Enum	InputType	r	w
+BasePart	LocalTransparencyModifier	float		r	w
+BasePart	Locked	bool		r	w
+BasePart	Mass	float		r	-
+BasePart	Massless	bool		r	w
+BasePart	Material	Enum	Material	r	w
+BasePart	MaterialVariant	string		r	w
+BasePart	MaterialVariantSerialized	string		-	-
+BasePart	NetworkIsSleeping	bool		-	-
+BasePart	NetworkOwnerV3	SystemAddress		-	-
+BasePart	NetworkOwnershipRule	Enum	NetworkOwnership	-	-
+BasePart	Orientation	Vector3		r	w
+BasePart	PivotOffset	CoordinateFrame		r	w
+BasePart	Position	Vector3		r	w
+BasePart	ReceiveAge	float		r	-
+BasePart	Reflectance	float		r	w
+BasePart	ResizeIncrement	int		r	-
+BasePart	ResizeableFaces	Faces		r	-
+BasePart	RightParamA	float		r	w
+BasePart	RightParamB	float		r	w
+BasePart	RightSurface	Enum	SurfaceType	r	w
+BasePart	RightSurfaceInput	Enum	InputType	r	w
+BasePart	RootPriority	int		r	w
+BasePart	RotVelocity	Vector3		r	w
+BasePart	Rotation	Vector3		r	w
+BasePart	Size	Vector3		r	w
+BasePart	SpecificGravity	float		r	-
+BasePart	TopParamA	float		r	w
+BasePart	TopParamB	float		r	w
+BasePart	TopSurface	Enum	SurfaceType	r	w
+BasePart	TopSurfaceInput	Enum	InputType	r	w
+BasePart	Transparency	float		r	w
+BasePart	Velocity	Vector3		r	w
+BasePart	brickColor	BrickColor		r	w
+BasePart	size	Vector3		-	-
+BaseScript	Disabled	bool		r	w
+BaseScript	Enabled	bool		r	w
+BaseScript	LinkedSource	ContentId		locked	locked
+BaseScript	RunContext	Enum	RunContext	r	-
+BaseWrap	CageMeshContent	Content		locked	-
+BaseWrap	CageMeshId	ContentId		locked	-
+BaseWrap	CageOrigin	CoordinateFrame		locked	-
+BaseWrap	CageOriginWorld	CoordinateFrame		locked	-
+BaseWrap	ImportInProcess	bool		-	-
+BaseWrap	ImportOrigin	CoordinateFrame		locked	-
+BaseWrap	ImportOriginWorld	CoordinateFrame		locked	-
+Beam	Attachment0	RefType	Attachment	locked	w
+Beam	Attachment1	RefType	Attachment	locked	w
+Beam	Brightness	float		locked	w
+Beam	Color	ColorSequence		locked	w
+Beam	CurveSize0	float		locked	w
+Beam	CurveSize1	float		locked	w
+Beam	Enabled	bool		locked	w
+Beam	FaceCamera	bool		locked	w
+Beam	LightEmission	float		locked	w
+Beam	LightInfluence	float		locked	w
+Beam	LocalTransparencyModifier	float		locked	w
+Beam	Segments	int		locked	w
+Beam	Texture	ContentId		locked	w
+Beam	TextureContent	Content		locked	locked
+Beam	TextureLength	float		locked	w
+Beam	TextureMode	Enum	TextureMode	locked	w
+Beam	TextureSpeed	float		locked	w
+Beam	Transparency	NumberSequence		locked	w
+Beam	Width0	float		locked	w
+Beam	Width1	float		locked	w
+Beam	ZOffset	float		locked	w
+BevelMesh	Bevel	float		-	-
+BevelMesh	Bevel Roundness	float		-	-
+BevelMesh	Bulge	float		-	-
+BillboardGui	Active	bool		locked	w
+BillboardGui	Adornee	RefType	Instance	locked	w
+BillboardGui	AlwaysOnTop	bool		locked	w
+BillboardGui	Brightness	float		locked	w
+BillboardGui	ClipsDescendants	bool		locked	w
+BillboardGui	CurrentDistance	float		locked	-
+BillboardGui	DistanceLowerLimit	float		locked	w
+BillboardGui	DistanceStep	float		locked	w
+BillboardGui	DistanceUpperLimit	float		locked	w
+BillboardGui	ExtentsOffset	Vector3		locked	w
+BillboardGui	ExtentsOffsetWorldSpace	Vector3		locked	w
+BillboardGui	LightInfluence	float		locked	w
+BillboardGui	MaxDistance	float		locked	w
+BillboardGui	PlayerToHideFrom	RefType	Instance	locked	w
+BillboardGui	Size	UDim2		locked	w
+BillboardGui	SizeOffset	Vector2		locked	w
+BillboardGui	StudsOffset	Vector3		locked	w
+BillboardGui	StudsOffsetWorldSpace	Vector3		locked	w
+BinaryStringValue	Value	BinaryString		-	-
+BloomEffect	Intensity	float		locked	w
+BloomEffect	Size	float		locked	w
+BloomEffect	Threshold	float		locked	w
+BlurEffect	Size	float		locked	w
+BodyAngularVelocity	AngularVelocity	Vector3		locked	w
+BodyAngularVelocity	MaxTorque	Vector3		locked	w
+BodyAngularVelocity	P	float		locked	w
+BodyAngularVelocity	angularvelocity	Vector3		locked	w
+BodyAngularVelocity	maxTorque	Vector3		locked	w
+BodyColors	HeadColor	BrickColor		locked	w
+BodyColors	HeadColor3	Color3		locked	w
+BodyColors	LeftArmColor	BrickColor		locked	w
+BodyColors	LeftArmColor3	Color3		locked	w
+BodyColors	LeftLegColor	BrickColor		locked	w
+BodyColors	LeftLegColor3	Color3		locked	w
+BodyColors	RightArmColor	BrickColor		locked	w
+BodyColors	RightArmColor3	Color3		locked	w
+BodyColors	RightLegColor	BrickColor		locked	w
+BodyColors	RightLegColor3	Color3		locked	w
+BodyColors	TorsoColor	BrickColor		locked	w
+BodyColors	TorsoColor3	Color3		locked	w
+BodyForce	Force	Vector3		locked	w
+BodyForce	force	Vector3		locked	w
+BodyGyro	CFrame	CoordinateFrame		locked	w
+BodyGyro	D	float		locked	w
+BodyGyro	MaxTorque	Vector3		locked	w
+BodyGyro	P	float		locked	w
+BodyGyro	cframe	CoordinateFrame		locked	w
+BodyGyro	maxTorque	Vector3		locked	w
+BodyPartDescription	AssetId	int64		locked	w
+BodyPartDescription	BodyPart	Enum	BodyPart	locked	w
+BodyPartDescription	Color	Color3		locked	w
+BodyPartDescription	HeadShape	string		locked	w
+BodyPartDescription	Instance	RefType	Instance	locked	w
+BodyPosition	D	float		locked	w
+BodyPosition	MaxForce	Vector3		locked	w
+BodyPosition	P	float		locked	w
+BodyPosition	Position	Vector3		locked	w
+BodyPosition	maxForce	Vector3		locked	w
+BodyPosition	position	Vector3		locked	w
+BodyThrust	Force	Vector3		locked	w
+BodyThrust	Location	Vector3		locked	w
+BodyThrust	force	Vector3		locked	w
+BodyThrust	location	Vector3		locked	w
+BodyVelocity	MaxForce	Vector3		locked	w
+BodyVelocity	P	float		locked	w
+BodyVelocity	Velocity	Vector3		locked	w
+BodyVelocity	maxForce	Vector3		locked	w
+BodyVelocity	velocity	Vector3		locked	w
+Bone	Transform	CoordinateFrame		locked	w
+Bone	TransformedCFrame	CoordinateFrame		locked	-
+Bone	TransformedWorldCFrame	CoordinateFrame		locked	-
+BoolValue	Value	bool		r	w
+BoxHandleAdornment	DoubleSided	bool		locked	w
+BoxHandleAdornment	Shading	Enum	AdornShading	locked	w
+BoxHandleAdornment	Size	Vector3		locked	w
+BrickColorValue	Value	BrickColor		r	w
+BubbleChatConfiguration	AdorneeName	string		locked	w
+BubbleChatConfiguration	BackgroundColor3	Color3		locked	w
+BubbleChatConfiguration	BackgroundTransparency	double		locked	w
+BubbleChatConfiguration	BubbleDuration	float		locked	w
+BubbleChatConfiguration	BubblesSpacing	float		locked	w
+BubbleChatConfiguration	Enabled	bool		locked	w
+BubbleChatConfiguration	Font	Enum	Font	locked	w
+BubbleChatConfiguration	FontFace	Font		locked	w
+BubbleChatConfiguration	LocalPlayerStudsOffset	Vector3		locked	w
+BubbleChatConfiguration	MaxBubbles	float		locked	w
+BubbleChatConfiguration	MaxDistance	float		locked	w
+BubbleChatConfiguration	MinimizeDistance	float		locked	w
+BubbleChatConfiguration	TailVisible	bool		locked	w
+BubbleChatConfiguration	TextColor3	Color3		locked	w
+BubbleChatConfiguration	TextSize	int64		locked	w
+BubbleChatConfiguration	VerticalStudsOffset	float		locked	w
+BubbleChatMessageProperties	BackgroundColor3	Color3		locked	w
+BubbleChatMessageProperties	BackgroundTransparency	double		locked	w
+BubbleChatMessageProperties	FontFace	Font		locked	w
+BubbleChatMessageProperties	TailVisible	bool		locked	w
+BubbleChatMessageProperties	TextColor3	Color3		locked	w
+BubbleChatMessageProperties	TextSize	int64		locked	w
+BuoyancySensor	FullySubmerged	bool		locked	w
+BuoyancySensor	TouchingSurface	bool		locked	w
+CFrameValue	Value	CoordinateFrame		r	w
+Camera	CFrame	CoordinateFrame		locked	locked
+Camera	CameraSubject	RefType	Instance	locked	locked
+Camera	CameraType	Enum	CameraType	locked	locked
+Camera	CoordinateFrame	CoordinateFrame		locked	locked
+Camera	DiagonalFieldOfView	float		locked	locked
+Camera	FieldOfView	float		locked	locked
+Camera	FieldOfViewMode	Enum	FieldOfViewMode	locked	locked
+Camera	Focus	CoordinateFrame		locked	locked
+Camera	HeadLocked	bool		locked	locked
+Camera	HeadScale	float		locked	locked
+Camera	MaxAxisFieldOfView	float		locked	locked
+Camera	NearPlaneZ	float		locked	-
+Camera	OrthographicMode	Enum	OrthographicMode	locked	locked
+Camera	OrthographicSize	float		locked	locked
+Camera	ProjectionType	Enum	ProjectionType	locked	locked
+Camera	VRTiltAndRollEnabled	bool		locked	locked
+Camera	ViewStretch	float		locked	locked
+Camera	ViewportSize	Vector2		locked	-
+Camera	focus	CoordinateFrame		locked	locked
+CanvasGroup	GroupColor3	Color3		locked	w
+CanvasGroup	GroupTransparency	float		locked	w
+Capture	CaptureTime	DateTime		locked	-
+Capture	CaptureType	Enum	CaptureType	locked	-
+Capture	LocalId	string		locked	-
+Capture	SourcePlaceId	int64		locked	-
+Capture	SourceUniverseId	int64		locked	-
+CapturesViewConfiguration	Open	bool		locked	locked
+ChannelTabsConfiguration	AbsolutePosition	Vector2		locked	-
+ChannelTabsConfiguration	AbsoluteSize	Vector2		locked	-
+ChannelTabsConfiguration	BackgroundColor3	Color3		locked	w
+ChannelTabsConfiguration	BackgroundTransparency	double		locked	w
+ChannelTabsConfiguration	Enabled	bool		locked	w
+ChannelTabsConfiguration	FontFace	Font		locked	w
+ChannelTabsConfiguration	HoverBackgroundColor3	Color3		locked	w
+ChannelTabsConfiguration	SelectedTabTextColor3	Color3		locked	w
+ChannelTabsConfiguration	TextColor3	Color3		locked	w
+ChannelTabsConfiguration	TextSize	int64		locked	w
+ChannelTabsConfiguration	TextStrokeColor3	Color3		locked	w
+ChannelTabsConfiguration	TextStrokeTransparency	double		locked	w
+CharacterMesh	BaseTextureContent	Content		locked	w
+CharacterMesh	BaseTextureId	int64		locked	w
+CharacterMesh	BodyPart	Enum	BodyPart	locked	w
+CharacterMesh	MeshContent	Content		locked	w
+CharacterMesh	MeshId	int64		locked	w
+CharacterMesh	OverlayTextureContent	Content		locked	w
+CharacterMesh	OverlayTextureId	int64		locked	w
+Chat	BubbleChatEnabled	bool		locked	w
+Chat	LoadDefaultChat	bool		locked	-
+ChatInputBarConfiguration	AbsolutePosition	Vector2		locked	-
+ChatInputBarConfiguration	AbsoluteSize	Vector2		locked	-
+ChatInputBarConfiguration	AutocompleteEnabled	bool		locked	w
+ChatInputBarConfiguration	BackgroundColor3	Color3		locked	w
+ChatInputBarConfiguration	BackgroundTransparency	double		locked	w
+ChatInputBarConfiguration	Enabled	bool		locked	w
+ChatInputBarConfiguration	FontFace	Font		locked	w
+ChatInputBarConfiguration	IsFocused	bool		locked	-
+ChatInputBarConfiguration	KeyboardKeyCode	Enum	KeyCode	locked	w
+ChatInputBarConfiguration	PlaceholderColor3	Color3		locked	w
+ChatInputBarConfiguration	TargetTextChannel	RefType	TextChannel	locked	w
+ChatInputBarConfiguration	TextBox	RefType	TextBox	locked	w
+ChatInputBarConfiguration	TextColor3	Color3		locked	w
+ChatInputBarConfiguration	TextSize	int64		locked	w
+ChatInputBarConfiguration	TextStrokeColor3	Color3		locked	w
+ChatInputBarConfiguration	TextStrokeTransparency	double		locked	w
+ChatWindowConfiguration	AbsolutePosition	Vector2		locked	-
+ChatWindowConfiguration	AbsoluteSize	Vector2		locked	-
+ChatWindowConfiguration	BackgroundColor3	Color3		locked	w
+ChatWindowConfiguration	BackgroundTransparency	double		locked	w
+ChatWindowConfiguration	Enabled	bool		locked	w
+ChatWindowConfiguration	FontFace	Font		locked	w
+ChatWindowConfiguration	HeightScale	float		locked	w
+ChatWindowConfiguration	HorizontalAlignment	Enum	HorizontalAlignment	locked	w
+ChatWindowConfiguration	TextChannelDisplayMode	Enum	TextChannelDisplayMode	locked	-
+ChatWindowConfiguration	TextColor3	Color3		locked	w
+ChatWindowConfiguration	TextSize	int64		locked	w
+ChatWindowConfiguration	TextStrokeColor3	Color3		locked	w
+ChatWindowConfiguration	TextStrokeTransparency	double		locked	w
+ChatWindowConfiguration	VerticalAlignment	Enum	VerticalAlignment	locked	w
+ChatWindowConfiguration	WidthScale	float		locked	w
+ChatWindowMessageProperties	FontFace	Font		locked	w
+ChatWindowMessageProperties	PrefixTextProperties	RefType	ChatWindowMessageProperties	locked	w
+ChatWindowMessageProperties	TextColor3	Color3		locked	w
+ChatWindowMessageProperties	TextSize	int		locked	w
+ChatWindowMessageProperties	TextStrokeColor3	Color3		locked	w
+ChatWindowMessageProperties	TextStrokeTransparency	double		locked	w
+ChorusSoundEffect	Depth	float		locked	w
+ChorusSoundEffect	Mix	float		locked	w
+ChorusSoundEffect	Rate	float		locked	w
+ClickDetector	CursorIcon	ContentId		locked	w
+ClickDetector	CursorIconContent	Content		locked	w
+ClickDetector	MaxActivationDistance	float		locked	w
+ClimbController	AccelerationTime	float		locked	w
+ClimbController	BalanceMaxTorque	float		locked	w
+ClimbController	BalanceSpeed	float		locked	w
+ClimbController	MoveMaxForce	float		locked	w
+Clothing	Color3	Color3		locked	w
+Clothing	Outfit1	ContentId		-	-
+Clothing	Outfit1Content	Content		-	-
+Clothing	Outfit2	ContentId		-	-
+Clothing	Outfit2Content	Content		-	-
+Clouds	Color	Color3		locked	w
+Clouds	Cover	float		locked	w
+Clouds	Density	float		locked	w
+Clouds	Enabled	bool		locked	w
+Color3Value	Value	Color3		r	w
+ColorCorrectionEffect	Brightness	float		locked	w
+ColorCorrectionEffect	ColorLutContent	Content		locked	w
+ColorCorrectionEffect	ColorLutIntensity	float		locked	w
+ColorCorrectionEffect	Contrast	float		locked	w
+ColorCorrectionEffect	Saturation	float		locked	w
+ColorCorrectionEffect	TintColor	Color3		locked	w
+ColorGradingEffect	TonemapperPreset	Enum	TonemapperPreset	locked	w
+CompositeValueCurve	CurveType	Enum	CompositeValueCurveType	locked	w
+CompressorSoundEffect	Attack	float		locked	w
+CompressorSoundEffect	GainMakeup	float		locked	w
+CompressorSoundEffect	Ratio	float		locked	w
+CompressorSoundEffect	Release	float		locked	w
+CompressorSoundEffect	SideChain	RefType	Instance	locked	w
+CompressorSoundEffect	Threshold	float		locked	w
+ConeHandleAdornment	DoubleSided	bool		locked	w
+ConeHandleAdornment	Height	float		locked	w
+ConeHandleAdornment	Hollow	bool		locked	w
+ConeHandleAdornment	Radius	float		locked	w
+ConeHandleAdornment	Shading	Enum	AdornShading	locked	w
+ConfigSnapshot	Error	Enum	ConfigSnapshotErrorState	locked	-
+ConfigSnapshot	Outdated	bool		locked	-
+Constraint	Active	bool		locked	-
+Constraint	Attachment0	RefType	Attachment	locked	w
+Constraint	Attachment1	RefType	Attachment	locked	w
+Constraint	Color	BrickColor		locked	w
+Constraint	Enabled	bool		locked	w
+Constraint	Visible	bool		locked	w
+ContentProvider	BaseUrl	string		locked	-
+ContentProvider	RequestQueueSize	int		locked	-
+ControlState	Owner	RefType	Player	r	w
+ControllerBase	Active	bool		r	-
+ControllerBase	BalanceRigidityEnabled	bool		r	w
+ControllerBase	MoveSpeedFactor	float		r	w
+ControllerManager	ActiveController	RefType	ControllerBase	locked	w
+ControllerManager	BaseMoveSpeed	float		locked	w
+ControllerManager	BaseTurnSpeed	float		locked	w
+ControllerManager	ClimbSensor	RefType	ControllerSensor	locked	w
+ControllerManager	FacingDirection	Vector3		locked	w
+ControllerManager	GroundSensor	RefType	ControllerSensor	locked	w
+ControllerManager	MovingDirection	Vector3		locked	w
+ControllerManager	RootPart	RefType	BasePart	locked	w
+ControllerManager	UpDirection	Vector3		locked	w
+ControllerPartSensor	HitFrame	CoordinateFrame		locked	w
+ControllerPartSensor	HitNormal	Vector3		locked	w
+ControllerPartSensor	LadderSearchHeight	float		locked	locked
+ControllerPartSensor	LadderSearchOffset	float		locked	locked
+ControllerPartSensor	SearchDistance	float		locked	w
+ControllerPartSensor	SensedMaterial	Enum	Material	locked	locked
+ControllerPartSensor	SensedPart	RefType	BasePart	locked	w
+ControllerPartSensor	SensorMode	Enum	SensorMode	locked	w
+CoreGuiConfiguration	CapturesViewConfiguration	RefType	CapturesViewConfiguration	locked	locked
+CoreGuiConfiguration	PlayerListConfiguration	RefType	PlayerListConfiguration	locked	locked
+CoreGuiConfiguration	SelfViewConfiguration	RefType	SelfViewConfiguration	locked	locked
+CustomEvent	PersistedCurrentValue	float		-	-
+CustomEventReceiver	Source	RefType	Instance	r	w
+CylinderHandleAdornment	Angle	float		locked	w
+CylinderHandleAdornment	DoubleSided	bool		locked	w
+CylinderHandleAdornment	Height	float		locked	w
+CylinderHandleAdornment	InnerRadius	float		locked	w
+CylinderHandleAdornment	Radius	float		locked	w
+CylinderHandleAdornment	Shading	Enum	AdornShading	locked	w
+CylindricalConstraint	AngularActuatorType	Enum	ActuatorType	locked	w
+CylindricalConstraint	AngularLimitsEnabled	bool		locked	w
+CylindricalConstraint	AngularResponsiveness	float		locked	w
+CylindricalConstraint	AngularRestitution	float		locked	w
+CylindricalConstraint	AngularSpeed	float		locked	w
+CylindricalConstraint	AngularVelocity	float		locked	w
+CylindricalConstraint	CurrentAngle	float		locked	-
+CylindricalConstraint	InclinationAngle	float		locked	w
+CylindricalConstraint	LowerAngle	float		locked	w
+CylindricalConstraint	MotorMaxAngularAcceleration	float		locked	w
+CylindricalConstraint	MotorMaxTorque	float		locked	w
+CylindricalConstraint	RotationAxisVisible	bool		locked	w
+CylindricalConstraint	ServoMaxTorque	float		locked	w
+CylindricalConstraint	SoftlockAngularServoUponReachingTarget	bool		locked	w
+CylindricalConstraint	TargetAngle	float		locked	w
+CylindricalConstraint	UpperAngle	float		locked	w
+CylindricalConstraint	WorldRotationAxis	Vector3		locked	-
+DataModel	CreatorId	int64		r	-
+DataModel	CreatorType	Enum	CreatorType	r	-
+DataModel	GameId	int64		r	-
+DataModel	GearGenreSetting	Enum	GearGenreSetting	r	-
+DataModel	Genre	Enum	Genre	r	-
+DataModel	JobId	string		r	-
+DataModel	MatchmakingType	Enum	MatchmakingType	r	-
+DataModel	PlaceId	int64		r	-
+DataModel	PlaceVersion	int		r	-
+DataModel	PrivateServerId	string		r	-
+DataModel	PrivateServerOwnerId	int64		r	-
+DataModel	RunService	RefType	RunService	r	-
+DataModel	ServerRegion	string		r	-
+DataModel	VIPServerId	string		r	-
+DataModel	VIPServerOwnerId	int64		r	-
+DataModel	Workspace	RefType	Workspace	r	-
+DataModel	lighting	RefType	Instance	r	-
+DataModel	workspace	RefType	Workspace	r	-
+DataModelMesh	Offset	Vector3		r	w
+DataModelMesh	Scale	Vector3		r	w
+DataModelMesh	VertexColor	Vector3		r	w
+DataStoreGetOptions	UseCache	bool		locked	w
+DataStoreInfo	CreatedTime	int64		locked	-
+DataStoreInfo	DataStoreName	string		locked	-
+DataStoreInfo	UpdatedTime	int64		locked	-
+DataStoreKey	KeyName	string		locked	-
+DataStoreKeyInfo	CreatedTime	int64		locked	-
+DataStoreKeyInfo	UpdatedTime	int64		locked	-
+DataStoreKeyInfo	Version	string		locked	-
+DataStoreKeyPages	Cursor	string		locked	-
+DataStoreListingPages	Cursor	string		locked	-
+DataStoreObjectVersionInfo	CreatedTime	int64		locked	-
+DataStoreObjectVersionInfo	IsDeleted	bool		locked	-
+DataStoreObjectVersionInfo	Version	string		locked	-
+DataStoreOptions	AllScopes	bool		locked	w
+Debris	MaxItems	int		locked	locked
+Decal	AutoLocalize	bool		locked	w
+Decal	Color3	Color3		locked	w
+Decal	ColorMap	ContentId		locked	w
+Decal	ColorMapContent	Content		locked	w
+Decal	EmissiveMaskContent	Content		locked	-
+Decal	EmissiveStrength	float		locked	w
+Decal	EmissiveTint	Color3		locked	w
+Decal	LocalTransparencyModifier	float		locked	w
+Decal	MetalnessMapContent	Content		locked	-
+Decal	NormalMapContent	Content		locked	-
+Decal	ResampleMode	Enum	ResamplerMode	locked	w
+Decal	Rotation	float		locked	w
+Decal	RoughnessMapContent	Content		locked	-
+Decal	Shiny	float		locked	w
+Decal	Specular	float		locked	w
+Decal	Texture	ContentId		locked	w
+Decal	TextureContent	Content		locked	w
+Decal	Transparency	float		locked	w
+Decal	UVOffset	Vector2		locked	w
+Decal	UVScale	Vector2		locked	w
+Decal	ZIndex	int		locked	w
+DepthOfFieldEffect	FarIntensity	float		locked	w
+DepthOfFieldEffect	FocusDistance	float		locked	w
+DepthOfFieldEffect	InFocusRadius	float		locked	w
+DepthOfFieldEffect	NearIntensity	float		locked	w
+Dialog	BehaviorType	Enum	DialogBehaviorType	locked	w
+Dialog	ConversationDistance	float		locked	w
+Dialog	GoodbyeChoiceActive	bool		locked	w
+Dialog	GoodbyeDialog	string		locked	w
+Dialog	InUse	bool		locked	w
+Dialog	InitialPrompt	string		locked	w
+Dialog	Purpose	Enum	DialogPurpose	locked	w
+Dialog	Tone	Enum	DialogTone	locked	w
+Dialog	TriggerDistance	float		locked	w
+Dialog	TriggerOffset	Vector3		locked	w
+DialogChoice	GoodbyeChoiceActive	bool		locked	w
+DialogChoice	GoodbyeDialog	string		locked	w
+DialogChoice	ResponseDialog	string		locked	w
+DialogChoice	UserDialog	string		locked	w
+DigitsRigDescription	Index1	RefType	Instance	locked	w
+DigitsRigDescription	Index1TposeAdjustment	CoordinateFrame		locked	w
+DigitsRigDescription	Index2	RefType	Instance	locked	w
+DigitsRigDescription	Index2TposeAdjustment	CoordinateFrame		locked	w
+DigitsRigDescription	Index3	RefType	Instance	locked	w
+DigitsRigDescription	Index3TposeAdjustment	CoordinateFrame		locked	w
+DigitsRigDescription	IndexRange	Vector3		locked	w
+DigitsRigDescription	IndexSize	float		locked	w
+DigitsRigDescription	Middle1	RefType	Instance	locked	w
+DigitsRigDescription	Middle1TposeAdjustment	CoordinateFrame		locked	w
+DigitsRigDescription	Middle2	RefType	Instance	locked	w
+DigitsRigDescription	Middle2TposeAdjustment	CoordinateFrame		locked	w
+DigitsRigDescription	Middle3	RefType	Instance	locked	w
+DigitsRigDescription	Middle3TposeAdjustment	CoordinateFrame		locked	w
+DigitsRigDescription	MiddleRange	Vector3		locked	w
+DigitsRigDescription	MiddleSize	float		locked	w
+DigitsRigDescription	Pinky1	RefType	Instance	locked	w
+DigitsRigDescription	Pinky1TposeAdjustment	CoordinateFrame		locked	w
+DigitsRigDescription	Pinky2	RefType	Instance	locked	w
+DigitsRigDescription	Pinky2TposeAdjustment	CoordinateFrame		locked	w
+DigitsRigDescription	Pinky3	RefType	Instance	locked	w
+DigitsRigDescription	Pinky3TposeAdjustment	CoordinateFrame		locked	w
+DigitsRigDescription	PinkyRange	Vector3		locked	w
+DigitsRigDescription	PinkySize	float		locked	w
+DigitsRigDescription	Ring1	RefType	Instance	locked	w
+DigitsRigDescription	Ring1TposeAdjustment	CoordinateFrame		locked	w
+DigitsRigDescription	Ring2	RefType	Instance	locked	w
+DigitsRigDescription	Ring2TposeAdjustment	CoordinateFrame		locked	w
+DigitsRigDescription	Ring3	RefType	Instance	locked	w
+DigitsRigDescription	Ring3TposeAdjustment	CoordinateFrame		locked	w
+DigitsRigDescription	RingRange	Vector3		locked	w
+DigitsRigDescription	RingSize	float		locked	w
+DigitsRigDescription	Side	Enum	DigitsRigDescriptionSide	locked	w
+DigitsRigDescription	Thumb1	RefType	Instance	locked	w
+DigitsRigDescription	Thumb1TposeAdjustment	CoordinateFrame		locked	w
+DigitsRigDescription	Thumb2	RefType	Instance	locked	w
+DigitsRigDescription	Thumb2TposeAdjustment	CoordinateFrame		locked	w
+DigitsRigDescription	Thumb3	RefType	Instance	locked	w
+DigitsRigDescription	Thumb3TposeAdjustment	CoordinateFrame		locked	w
+DigitsRigDescription	ThumbRange	Vector3		locked	w
+DigitsRigDescription	ThumbSize	float		locked	w
+DistortionSoundEffect	Level	float		locked	w
+DoubleConstrainedValue	ConstrainedValue	double		r	w
+DoubleConstrainedValue	MaxValue	double		r	w
+DoubleConstrainedValue	MinValue	double		r	w
+DoubleConstrainedValue	Value	double		r	w
+DragDetector	ActivatedCursorIcon	ContentId		locked	w
+DragDetector	ActivatedCursorIconContent	Content		locked	w
+DragDetector	ApplyAtCenterOfMass	bool		locked	w
+DragDetector	Axis	Vector3		locked	w
+DragDetector	DragFrame	CoordinateFrame		locked	w
+DragDetector	DragStyle	Enum	DragDetectorDragStyle	locked	w
+DragDetector	Enabled	bool		locked	w
+DragDetector	GamepadModeSwitchKeyCode	Enum	KeyCode	locked	w
+DragDetector	KeyboardModeSwitchKeyCode	Enum	KeyCode	locked	w
+DragDetector	MaxDragAngle	float		locked	w
+DragDetector	MaxDragTranslation	Vector3		locked	w
+DragDetector	MaxForce	float		locked	w
+DragDetector	MaxTorque	float		locked	w
+DragDetector	MinDragAngle	float		locked	w
+DragDetector	MinDragTranslation	Vector3		locked	w
+DragDetector	Orientation	Vector3		locked	w
+DragDetector	PermissionPolicy	Enum	DragDetectorPermissionPolicy	locked	w
+DragDetector	PhysicalDragClickedPart	RefType	Instance	-	-
+DragDetector	PhysicalDragHitPoint	Vector3		-	-
+DragDetector	PhysicalDragIsInVR	bool		-	-
+DragDetector	PhysicalDragTargetFrame	CoordinateFrame		-	-
+DragDetector	ReferenceInstance	RefType	Instance	locked	w
+DragDetector	ResponseStyle	Enum	DragDetectorResponseStyle	locked	w
+DragDetector	Responsiveness	float		locked	w
+DragDetector	RunLocally	bool		locked	w
+DragDetector	SecondaryAxis	Vector3		locked	w
+DragDetector	TrackballRadialPullFactor	float		locked	w
+DragDetector	TrackballRollFactor	float		locked	w
+DragDetector	VRSwitchKeyCode	Enum	KeyCode	locked	w
+DragDetector	WorldAxis	Vector3		locked	w
+DragDetector	WorldSecondaryAxis	Vector3		locked	w
+DynamicRotate	BaseAngle	float		locked	w
+EchoSoundEffect	Delay	float		locked	w
+EchoSoundEffect	DryLevel	float		locked	w
+EchoSoundEffect	Feedback	float		locked	w
+EchoSoundEffect	WetLevel	float		locked	w
+EditableImage	Size	Vector2		locked	-
+EditableMesh	FixedSize	bool		locked	-
+EqualizerSoundEffect	HighGain	float		locked	w
+EqualizerSoundEffect	LowGain	float		locked	w
+EqualizerSoundEffect	MidGain	float		locked	w
+EulerRotationCurve	RotationOrder	Enum	RotationOrder	locked	w
+ExperienceInviteOptions	InviteMessageId	string		locked	locked
+ExperienceInviteOptions	InviteUser	int64		locked	locked
+ExperienceInviteOptions	LaunchData	string		locked	locked
+ExperienceInviteOptions	PromptMessage	string		locked	locked
+Explosion	BlastPressure	float		locked	w
+Explosion	BlastRadius	float		locked	w
+Explosion	DestroyJointRadiusPercent	float		locked	w
+Explosion	ExplosionType	Enum	ExplosionType	locked	w
+Explosion	LocalTransparencyModifier	float		locked	w
+Explosion	Position	Vector3		locked	w
+Explosion	TimeScale	float		locked	w
+Explosion	Visible	bool		locked	w
+FaceControls	ChinRaiser	float		locked	w
+FaceControls	ChinRaiserUpperLip	float		locked	w
+FaceControls	Corrugator	float		locked	w
+FaceControls	EyesLookDown	float		locked	w
+FaceControls	EyesLookLeft	float		locked	w
+FaceControls	EyesLookRight	float		locked	w
+FaceControls	EyesLookUp	float		locked	w
+FaceControls	FlatPucker	float		locked	w
+FaceControls	Funneler	float		locked	w
+FaceControls	JawDrop	float		locked	w
+FaceControls	JawLeft	float		locked	w
+FaceControls	JawRight	float		locked	w
+FaceControls	LeftBrowLowerer	float		locked	w
+FaceControls	LeftCheekPuff	float		locked	w
+FaceControls	LeftCheekRaiser	float		locked	w
+FaceControls	LeftDimpler	float		locked	w
+FaceControls	LeftEyeClosed	float		locked	w
+FaceControls	LeftEyeUpperLidRaiser	float		locked	w
+FaceControls	LeftInnerBrowRaiser	float		locked	w
+FaceControls	LeftLipCornerDown	float		locked	w
+FaceControls	LeftLipCornerPuller	float		locked	w
+FaceControls	LeftLipStretcher	float		locked	w
+FaceControls	LeftLowerLipDepressor	float		locked	w
+FaceControls	LeftNoseWrinkler	float		locked	w
+FaceControls	LeftOuterBrowRaiser	float		locked	w
+FaceControls	LeftUpperLipRaiser	float		locked	w
+FaceControls	LipPresser	float		locked	w
+FaceControls	LipsTogether	float		locked	w
+FaceControls	LowerLipSuck	float		locked	w
+FaceControls	MouthLeft	float		locked	w
+FaceControls	MouthRight	float		locked	w
+FaceControls	Pucker	float		locked	w
+FaceControls	RightBrowLowerer	float		locked	w
+FaceControls	RightCheekPuff	float		locked	w
+FaceControls	RightCheekRaiser	float		locked	w
+FaceControls	RightDimpler	float		locked	w
+FaceControls	RightEyeClosed	float		locked	w
+FaceControls	RightEyeUpperLidRaiser	float		locked	w
+FaceControls	RightInnerBrowRaiser	float		locked	w
+FaceControls	RightLipCornerDown	float		locked	w
+FaceControls	RightLipCornerPuller	float		locked	w
+FaceControls	RightLipStretcher	float		locked	w
+FaceControls	RightLowerLipDepressor	float		locked	w
+FaceControls	RightNoseWrinkler	float		locked	w
+FaceControls	RightOuterBrowRaiser	float		locked	w
+FaceControls	RightUpperLipRaiser	float		locked	w
+FaceControls	TongueDown	float		locked	w
+FaceControls	TongueOut	float		locked	w
+FaceControls	TongueUp	float		locked	w
+FaceControls	UpperLipSuck	float		locked	w
+FaceInstance	Face	Enum	NormalId	locked	w
+Feature	FaceId	Enum	NormalId	locked	locked
+Feature	InOut	Enum	InOut	locked	locked
+Feature	LeftRight	Enum	LeftRight	locked	locked
+Feature	TopBottom	Enum	TopBottom	locked	locked
+FeatureMatchingTable	Data	SharedString		-	-
+FeatureMatchingTable	SchemaName	string		r	-
+FileMesh	MeshContent	Content		locked	locked
+FileMesh	MeshId	ContentId		locked	w
+FileMesh	TextureContent	Content		locked	locked
+FileMesh	TextureId	ContentId		locked	w
+Fire	Color	Color3		locked	locked
+Fire	Enabled	bool		locked	locked
+Fire	Heat	float		locked	locked
+Fire	LocalTransparencyModifier	float		locked	locked
+Fire	SecondaryColor	Color3		locked	locked
+Fire	Size	float		locked	locked
+Fire	TimeScale	float		locked	locked
+Fire	heat_xml	float		-	-
+Fire	size	float		locked	locked
+Fire	size_xml	float		-	-
+Flag	TeamColor	BrickColor		locked	w
+FlagStand	TeamColor	BrickColor		locked	w
+FlangeSoundEffect	Depth	float		locked	w
+FlangeSoundEffect	Mix	float		locked	w
+FlangeSoundEffect	Rate	float		locked	w
+FloatCurve	Length	int		locked	-
+FloatCurve	ValuesAndTimes	BinaryString		-	-
+FloorWire	CycleOffset	float		locked	w
+FloorWire	From	RefType	BasePart	locked	w
+FloorWire	StudsBetweenTextures	float		locked	w
+FloorWire	Texture	ContentId		locked	w
+FloorWire	TextureSize	Vector2		locked	w
+FloorWire	To	RefType	BasePart	locked	w
+FloorWire	Velocity	float		locked	w
+FloorWire	WireRadius	float		locked	w
+FluidForceSensor	BuoyancyForce	Vector3		locked	-
+FluidForceSensor	BuoyancyTorque	Vector3		locked	-
+FluidForceSensor	CenterOfPressure	Vector3		locked	-
+FluidForceSensor	Force	Vector3		locked	-
+FluidForceSensor	Torque	Vector3		locked	-
+Folder	ExplorerIconContent	Content		locked	locked
+Folder	IconTint	Color3		locked	locked
+ForceField	Visible	bool		locked	w
+FormFactorPart	FormFactor	Enum	FormFactor	r	w
+FormFactorPart	formFactor	Enum	FormFactor	r	w
+FormFactorPart	formFactorRaw	Enum	FormFactor	-	-
+Frame	Style	Enum	FrameStyle	locked	w
+FunctionalTest	AllowSleep	bool		-	-
+FunctionalTest	Description	string		r	w
+FunctionalTest	HasMigratedSettingsToTestService	bool		-	-
+FunctionalTest	Is30FpsThrottleEnabled	bool		-	-
+FunctionalTest	PhysicsEnvironmentalThrottle	bool		-	-
+FunctionalTest	Timeout	double		-	-
+GamepadService	GamepadCursorEnabled	bool		locked	-
+GetTextBoundsParams	Font	Font		locked	w
+GetTextBoundsParams	RichText	bool		locked	w
+GetTextBoundsParams	Size	float		locked	w
+GetTextBoundsParams	Text	string		locked	w
+GetTextBoundsParams	Width	float		locked	w
+Glue	F0	Vector3		locked	w
+Glue	F1	Vector3		locked	w
+Glue	F2	Vector3		locked	w
+Glue	F3	Vector3		locked	w
+GroundController	AccelerationLean	float		locked	w
+GroundController	AccelerationTime	float		locked	w
+GroundController	BalanceMaxTorque	float		locked	w
+GroundController	BalanceSpeed	float		locked	w
+GroundController	DecelerationTime	float		locked	w
+GroundController	Friction	float		locked	w
+GroundController	FrictionWeight	float		locked	w
+GroundController	GroundOffset	float		locked	w
+GroundController	StandForce	float		locked	w
+GroundController	StandSpeed	float		locked	w
+GroundController	TurnSpeedFactor	float		locked	w
+GuiBase2d	AbsolutePosition	Vector2		locked	-
+GuiBase2d	AbsoluteRotation	float		locked	-
+GuiBase2d	AbsoluteSize	Vector2		locked	-
+GuiBase2d	AutoLocalize	bool		locked	w
+GuiBase2d	Localize	bool		locked	w
+GuiBase2d	RootLocalizationTable	RefType	LocalizationTable	locked	w
+GuiBase2d	SelectionBehaviorDown	Enum	SelectionBehavior	locked	w
+GuiBase2d	SelectionBehaviorLeft	Enum	SelectionBehavior	locked	w
+GuiBase2d	SelectionBehaviorRight	Enum	SelectionBehavior	locked	w
+GuiBase2d	SelectionBehaviorUp	Enum	SelectionBehavior	locked	w
+GuiBase2d	SelectionGroup	bool		locked	w
+GuiBase3d	Color	BrickColor		locked	w
+GuiBase3d	Color3	Color3		locked	w
+GuiBase3d	Transparency	float		locked	w
+GuiBase3d	Visible	bool		locked	w
+GuiButton	AutoButtonColor	bool		locked	w
+GuiButton	HoverHapticEffect	RefType	HapticEffect	locked	w
+GuiButton	Modal	bool		locked	w
+GuiButton	MouseButton1ClickConnectionCount	int		-	-
+GuiButton	MouseButton1DownConnectionCount	int		-	-
+GuiButton	MouseButton1UpConnectionCount	int		-	-
+GuiButton	MouseButton2ClickConnectionCount	int		-	-
+GuiButton	MouseButton2DownConnectionCount	int		-	-
+GuiButton	MouseButton2UpConnectionCount	int		-	-
+GuiButton	PressHapticEffect	RefType	HapticEffect	locked	w
+GuiButton	Selected	bool		locked	w
+GuiButton	Style	Enum	ButtonStyle	locked	w
+GuiObject	Active	bool		locked	w
+GuiObject	AnchorPoint	Vector2		locked	w
+GuiObject	AutomaticSize	Enum	AutomaticSize	locked	w
+GuiObject	BackgroundColor	BrickColor		locked	w
+GuiObject	BackgroundColor3	Color3		locked	w
+GuiObject	BackgroundTransparency	float		locked	w
+GuiObject	BorderColor	BrickColor		locked	w
+GuiObject	BorderColor3	Color3		locked	w
+GuiObject	BorderMode	Enum	BorderMode	locked	w
+GuiObject	BorderSizePixel	int		locked	w
+GuiObject	ClipsDescendants	bool		locked	w
+GuiObject	DragBeginConnectionCount	int		-	-
+GuiObject	DragStoppedConnectionCount	int		-	-
+GuiObject	Draggable	bool		locked	w
+GuiObject	GuiState	Enum	GuiState	locked	-
+GuiObject	InputSink	Enum	InputSink	locked	w
+GuiObject	Interactable	bool		locked	w
+GuiObject	LayoutOrder	int		locked	w
+GuiObject	MouseEnterConnectionCount	int		-	-
+GuiObject	MouseLeaveConnectionCount	int		-	-
+GuiObject	MouseMovedConnectionCount	int		-	-
+GuiObject	MouseWheelBackwardConnectionCount	int		-	-
+GuiObject	MouseWheelForwardConnectionCount	int		-	-
+GuiObject	NextSelectionDown	RefType	GuiObject	locked	w
+GuiObject	NextSelectionLeft	RefType	GuiObject	locked	w
+GuiObject	NextSelectionRight	RefType	GuiObject	locked	w
+GuiObject	NextSelectionUp	RefType	GuiObject	locked	w
+GuiObject	Position	UDim2		locked	w
+GuiObject	Rotation	float		locked	w
+GuiObject	Selectable	bool		locked	w
+GuiObject	SelectionImageObject	RefType	GuiObject	locked	w
+GuiObject	SelectionOrder	int		locked	w
+GuiObject	Size	UDim2		locked	w
+GuiObject	SizeConstraint	Enum	SizeConstraint	locked	w
+GuiObject	Transparency	float		locked	w
+GuiObject	Visible	bool		locked	w
+GuiObject	ZIndex	int		locked	w
+GuiService	AutoSelectGuiEnabled	bool		locked	locked
+GuiService	GuiNavigationEnabled	bool		locked	locked
+GuiService	IsModalDialog	bool		locked	-
+GuiService	IsWindows	bool		locked	-
+GuiService	MenuIsOpen	bool		locked	-
+GuiService	PreferredTextSize	Enum	PreferredTextSize	locked	-
+GuiService	PreferredTransparency	float		locked	-
+GuiService	ReducedMotionEnabled	bool		locked	-
+GuiService	SelectedObject	RefType	GuiObject	locked	locked
+GuiService	TopbarInset	Rect2D		locked	-
+GuiService	TouchControlsEnabled	bool		locked	locked
+GuiService	ViewportDisplaySize	Enum	DisplaySize	locked	-
+HandleAdornment	AdornCullingMode	Enum	AdornCullingMode	locked	w
+HandleAdornment	AlwaysOnTop	bool		locked	w
+HandleAdornment	CFrame	CoordinateFrame		locked	w
+HandleAdornment	SizeRelativeOffset	Vector3		locked	w
+HandleAdornment	ZIndex	int		locked	w
+Handles	Faces	Faces		locked	w
+Handles	MouseButton1DownConnectionCount	int		-	-
+Handles	MouseButton1UpConnectionCount	int		-	-
+Handles	MouseDragConnectionCount	int		-	-
+Handles	MouseEnterConnectionCount	int		-	-
+Handles	MouseLeaveConnectionCount	int		-	-
+Handles	Style	Enum	HandlesStyle	locked	w
+HapticEffect	Looped	bool		locked	locked
+HapticEffect	Position	Vector3		locked	locked
+HapticEffect	Radius	float		locked	locked
+HapticEffect	Type	Enum	HapticEffectType	locked	locked
+Highlight	Adornee	RefType	Instance	locked	locked
+Highlight	DepthMode	Enum	HighlightDepthMode	locked	locked
+Highlight	Enabled	bool		locked	locked
+Highlight	FillColor	Color3		locked	locked
+Highlight	FillTransparency	float		locked	locked
+Highlight	OutlineColor	Color3		locked	locked
+Highlight	OutlineTransparency	float		locked	locked
+HingeConstraint	ActuatorType	Enum	ActuatorType	locked	w
+HingeConstraint	AngularResponsiveness	float		locked	w
+HingeConstraint	AngularSpeed	float		locked	w
+HingeConstraint	AngularVelocity	float		locked	w
+HingeConstraint	CurrentAngle	float		locked	-
+HingeConstraint	LimitsEnabled	bool		locked	w
+HingeConstraint	LowerAngle	float		locked	w
+HingeConstraint	MotorMaxAcceleration	float		locked	w
+HingeConstraint	MotorMaxTorque	float		locked	w
+HingeConstraint	Radius	float		locked	w
+HingeConstraint	Restitution	float		locked	w
+HingeConstraint	ServoMaxTorque	float		locked	w
+HingeConstraint	SoftlockServoUponReachingTarget	bool		locked	w
+HingeConstraint	TargetAngle	float		locked	w
+HingeConstraint	UpperAngle	float		locked	w
+HopperBin	Active	bool		locked	w
+HopperBin	BinType	Enum	BinType	locked	w
+HopperBin	Command	string		-	-
+HopperBin	TextureName	string		-	-
+HttpService	HttpEnabled	bool		locked	-
+Humanoid	AutoJumpEnabled	bool		locked	locked
+Humanoid	AutoRotate	bool		locked	locked
+Humanoid	AutomaticScalingEnabled	bool		locked	locked
+Humanoid	BreakJointsOnDeath	bool		locked	locked
+Humanoid	CameraMaxDistance	float		-	-
+Humanoid	CameraMinDistance	float		-	-
+Humanoid	CameraMode	Enum	CameraMode	-	-
+Humanoid	CameraOffset	Vector3		locked	locked
+Humanoid	CollisionType	Enum	HumanoidCollisionType	r	-
+Humanoid	DisplayDistanceType	Enum	HumanoidDisplayDistanceType	locked	locked
+Humanoid	DisplayName	string		locked	locked
+Humanoid	EvaluateStateMachine	bool		locked	locked
+Humanoid	FinishedState	bool		-	-
+Humanoid	FloorMaterial	Enum	Material	locked	-
+Humanoid	Health	float		locked	locked
+Humanoid	HealthDisplayDistance	float		locked	locked
+Humanoid	HealthDisplayType	Enum	HumanoidHealthDisplayType	locked	locked
+Humanoid	Health_XML	float		-	-
+Humanoid	HipHeight	float		locked	locked
+Humanoid	InternalAvatarRulesRootPartSize	Vector3		-	-
+Humanoid	InternalAvatarRulesRootPartSizeScalesWithBody	bool		-	-
+Humanoid	InternalBodyScale	Vector3		-	-
+Humanoid	InternalHeadScale	float		-	-
+Humanoid	InternalOriginalHipHeight	float		-	-
+Humanoid	Jump	bool		locked	locked
+Humanoid	JumpHeight	float		locked	locked
+Humanoid	JumpPower	float		locked	locked
+Humanoid	JumpReplicate	bool		-	-
+Humanoid	LeftLeg	RefType	BasePart	locked	locked
+Humanoid	MaxHealth	float		locked	locked
+Humanoid	MaxSlopeAngle	float		locked	locked
+Humanoid	MoveDirection	Vector3		locked	-
+Humanoid	MoveDirectionInternal	Vector3		-	-
+Humanoid	NameDisplayDistance	float		locked	locked
+Humanoid	NameOcclusion	Enum	NameOcclusion	locked	locked
+Humanoid	NetworkHumanoidState	Enum	HumanoidStateType	-	-
+Humanoid	NoFloorTimerState	float		-	-
+Humanoid	PlatformStand	bool		locked	locked
+Humanoid	RequiresNeck	bool		locked	locked
+Humanoid	RigType	Enum	HumanoidRigType	locked	locked
+Humanoid	RightLeg	RefType	BasePart	locked	locked
+Humanoid	RootPart	RefType	BasePart	locked	-
+Humanoid	SeatPart	RefType	BasePart	locked	-
+Humanoid	Sit	bool		locked	locked
+Humanoid	Strafe	bool		-	-
+Humanoid	TargetPoint	Vector3		locked	locked
+Humanoid	TimerState	float		-	-
+Humanoid	Torso	RefType	BasePart	locked	locked
+Humanoid	UseJumpPower	bool		locked	locked
+Humanoid	UsesAvatarCollider	bool		locked	-
+Humanoid	WalkAngleError	float		-	-
+Humanoid	WalkDirection	Vector3		-	-
+Humanoid	WalkSpeed	float		locked	locked
+Humanoid	WalkToPart	RefType	BasePart	locked	locked
+Humanoid	WalkToPoint	Vector3		locked	locked
+Humanoid	maxHealth	float		locked	locked
+HumanoidDescription	AccessoryBlob	string		-	-
+HumanoidDescription	BackAccessory	string		locked	w
+HumanoidDescription	BodyTypeScale	float		locked	w
+HumanoidDescription	ClimbAnimation	int64		locked	w
+HumanoidDescription	DepthScale	float		locked	w
+HumanoidDescription	EmotesDataInternal	string		-	-
+HumanoidDescription	EquippedEmotesDataInternal	string		-	-
+HumanoidDescription	Face	int64		locked	w
+HumanoidDescription	FaceAccessory	string		locked	w
+HumanoidDescription	FallAnimation	int64		locked	w
+HumanoidDescription	FrontAccessory	string		locked	w
+HumanoidDescription	GraphicTShirt	int64		locked	w
+HumanoidDescription	HairAccessory	string		locked	w
+HumanoidDescription	HatAccessory	string		locked	w
+HumanoidDescription	Head	int64		locked	w
+HumanoidDescription	HeadColor	Color3		locked	w
+HumanoidDescription	HeadScale	float		locked	w
+HumanoidDescription	HeightScale	float		locked	w
+HumanoidDescription	IdleAnimation	int64		locked	w
+HumanoidDescription	JumpAnimation	int64		locked	w
+HumanoidDescription	LeftArm	int64		locked	w
+HumanoidDescription	LeftArmColor	Color3		locked	w
+HumanoidDescription	LeftLeg	int64		locked	w
+HumanoidDescription	LeftLegColor	Color3		locked	w
+HumanoidDescription	MoodAnimation	int64		locked	w
+HumanoidDescription	NeckAccessory	string		locked	w
+HumanoidDescription	Pants	int64		locked	w
+HumanoidDescription	ProportionScale	float		locked	w
+HumanoidDescription	RightArm	int64		locked	w
+HumanoidDescription	RightArmColor	Color3		locked	w
+HumanoidDescription	RightLeg	int64		locked	w
+HumanoidDescription	RightLegColor	Color3		locked	w
+HumanoidDescription	RunAnimation	int64		locked	w
+HumanoidDescription	Shirt	int64		locked	w
+HumanoidDescription	ShouldersAccessory	string		locked	w
+HumanoidDescription	StaticFacialAnimation	bool		locked	locked
+HumanoidDescription	SwimAnimation	int64		locked	w
+HumanoidDescription	Torso	int64		locked	w
+HumanoidDescription	TorsoColor	Color3		locked	w
+HumanoidDescription	UseAvatarSettings	bool		locked	w
+HumanoidDescription	WaistAccessory	string		locked	w
+HumanoidDescription	WalkAnimation	int64		locked	w
+HumanoidDescription	WidthScale	float		locked	w
+HumanoidRigDescription	Chest	RefType	Instance	locked	w
+HumanoidRigDescription	ChestRangeMax	Vector3		locked	w
+HumanoidRigDescription	ChestRangeMin	Vector3		locked	w
+HumanoidRigDescription	ChestSize	float		locked	w
+HumanoidRigDescription	ChestTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	HeadBase	RefType	Instance	locked	w
+HumanoidRigDescription	HeadBaseRangeMax	Vector3		locked	w
+HumanoidRigDescription	HeadBaseRangeMin	Vector3		locked	w
+HumanoidRigDescription	HeadBaseSize	float		locked	w
+HumanoidRigDescription	HeadBaseTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	LeftAnkle	RefType	Instance	locked	w
+HumanoidRigDescription	LeftAnkleRangeMax	Vector3		locked	w
+HumanoidRigDescription	LeftAnkleRangeMin	Vector3		locked	w
+HumanoidRigDescription	LeftAnkleSize	float		locked	w
+HumanoidRigDescription	LeftAnkleTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	LeftClavicle	RefType	Instance	locked	w
+HumanoidRigDescription	LeftClavicleRangeMax	Vector3		locked	w
+HumanoidRigDescription	LeftClavicleRangeMin	Vector3		locked	w
+HumanoidRigDescription	LeftClavicleSize	float		locked	w
+HumanoidRigDescription	LeftClavicleTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	LeftElbow	RefType	Instance	locked	w
+HumanoidRigDescription	LeftElbowRangeMax	Vector3		locked	w
+HumanoidRigDescription	LeftElbowRangeMin	Vector3		locked	w
+HumanoidRigDescription	LeftElbowSize	float		locked	w
+HumanoidRigDescription	LeftElbowTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	LeftHip	RefType	Instance	locked	w
+HumanoidRigDescription	LeftHipRangeMax	Vector3		locked	w
+HumanoidRigDescription	LeftHipRangeMin	Vector3		locked	w
+HumanoidRigDescription	LeftHipSize	float		locked	w
+HumanoidRigDescription	LeftHipTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	LeftKnee	RefType	Instance	locked	w
+HumanoidRigDescription	LeftKneeRangeMax	Vector3		locked	w
+HumanoidRigDescription	LeftKneeRangeMin	Vector3		locked	w
+HumanoidRigDescription	LeftKneeSize	float		locked	w
+HumanoidRigDescription	LeftKneeTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	LeftShoulder	RefType	Instance	locked	w
+HumanoidRigDescription	LeftShoulderRangeMax	Vector3		locked	w
+HumanoidRigDescription	LeftShoulderRangeMin	Vector3		locked	w
+HumanoidRigDescription	LeftShoulderSize	float		locked	w
+HumanoidRigDescription	LeftShoulderTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	LeftToeBase	RefType	Instance	locked	w
+HumanoidRigDescription	LeftToeBaseRangeMax	Vector3		locked	w
+HumanoidRigDescription	LeftToeBaseRangeMin	Vector3		locked	w
+HumanoidRigDescription	LeftToeBaseSize	float		locked	w
+HumanoidRigDescription	LeftToeBaseTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	LeftWrist	RefType	Instance	locked	w
+HumanoidRigDescription	LeftWristRangeMax	Vector3		locked	w
+HumanoidRigDescription	LeftWristRangeMin	Vector3		locked	w
+HumanoidRigDescription	LeftWristSize	float		locked	w
+HumanoidRigDescription	LeftWristTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	Neck	RefType	Instance	locked	w
+HumanoidRigDescription	NeckRangeMax	Vector3		locked	w
+HumanoidRigDescription	NeckRangeMin	Vector3		locked	w
+HumanoidRigDescription	NeckSize	float		locked	w
+HumanoidRigDescription	NeckTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	RightAnkle	RefType	Instance	locked	w
+HumanoidRigDescription	RightAnkleRangeMax	Vector3		locked	w
+HumanoidRigDescription	RightAnkleRangeMin	Vector3		locked	w
+HumanoidRigDescription	RightAnkleSize	float		locked	w
+HumanoidRigDescription	RightAnkleTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	RightClavicle	RefType	Instance	locked	w
+HumanoidRigDescription	RightClavicleRangeMax	Vector3		locked	w
+HumanoidRigDescription	RightClavicleRangeMin	Vector3		locked	w
+HumanoidRigDescription	RightClavicleSize	float		locked	w
+HumanoidRigDescription	RightClavicleTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	RightElbow	RefType	Instance	locked	w
+HumanoidRigDescription	RightElbowRangeMax	Vector3		locked	w
+HumanoidRigDescription	RightElbowRangeMin	Vector3		locked	w
+HumanoidRigDescription	RightElbowSize	float		locked	w
+HumanoidRigDescription	RightElbowTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	RightHip	RefType	Instance	locked	w
+HumanoidRigDescription	RightHipRangeMax	Vector3		locked	w
+HumanoidRigDescription	RightHipRangeMin	Vector3		locked	w
+HumanoidRigDescription	RightHipSize	float		locked	w
+HumanoidRigDescription	RightHipTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	RightKnee	RefType	Instance	locked	w
+HumanoidRigDescription	RightKneeRangeMax	Vector3		locked	w
+HumanoidRigDescription	RightKneeRangeMin	Vector3		locked	w
+HumanoidRigDescription	RightKneeSize	float		locked	w
+HumanoidRigDescription	RightKneeTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	RightShoulder	RefType	Instance	locked	w
+HumanoidRigDescription	RightShoulderRangeMax	Vector3		locked	w
+HumanoidRigDescription	RightShoulderRangeMin	Vector3		locked	w
+HumanoidRigDescription	RightShoulderSize	float		locked	w
+HumanoidRigDescription	RightShoulderTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	RightToeBase	RefType	Instance	locked	w
+HumanoidRigDescription	RightToeBaseRangeMax	Vector3		locked	w
+HumanoidRigDescription	RightToeBaseRangeMin	Vector3		locked	w
+HumanoidRigDescription	RightToeBaseSize	float		locked	w
+HumanoidRigDescription	RightToeBaseTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	RightWrist	RefType	Instance	locked	w
+HumanoidRigDescription	RightWristRangeMax	Vector3		locked	w
+HumanoidRigDescription	RightWristRangeMin	Vector3		locked	w
+HumanoidRigDescription	RightWristSize	float		locked	w
+HumanoidRigDescription	RightWristTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	Root	RefType	Instance	locked	w
+HumanoidRigDescription	RootRangeMax	Vector3		locked	w
+HumanoidRigDescription	RootRangeMin	Vector3		locked	w
+HumanoidRigDescription	RootSize	float		locked	w
+HumanoidRigDescription	RootTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	Spine	RefType	Instance	locked	w
+HumanoidRigDescription	SpineRangeMax	Vector3		locked	w
+HumanoidRigDescription	SpineRangeMin	Vector3		locked	w
+HumanoidRigDescription	SpineSize	float		locked	w
+HumanoidRigDescription	SpineTposeAdjustment	CoordinateFrame		locked	w
+HumanoidRigDescription	Waist	RefType	Instance	locked	w
+HumanoidRigDescription	WaistRangeMax	Vector3		locked	w
+HumanoidRigDescription	WaistRangeMin	Vector3		locked	w
+HumanoidRigDescription	WaistSize	float		locked	w
+HumanoidRigDescription	WaistTposeAdjustment	CoordinateFrame		locked	w
+IKControl	ChainRoot	RefType	Instance	locked	w
+IKControl	Enabled	bool		locked	w
+IKControl	EndEffector	RefType	Instance	locked	w
+IKControl	EndEffectorOffset	CoordinateFrame		locked	w
+IKControl	Offset	CoordinateFrame		locked	w
+IKControl	Pole	RefType	Instance	locked	w
+IKControl	Priority	int		locked	w
+IKControl	SmoothTime	float		locked	w
+IKControl	Target	RefType	Instance	locked	w
+IKControl	Type	Enum	IKControlType	locked	w
+IKControl	Weight	float		locked	w
+ImageButton	HoverImage	ContentId		locked	w
+ImageButton	HoverImageContent	Content		locked	w
+ImageButton	Image	ContentId		locked	w
+ImageButton	ImageColor3	Color3		locked	w
+ImageButton	ImageContent	Content		locked	w
+ImageButton	ImageRectOffset	Vector2		locked	w
+ImageButton	ImageRectSize	Vector2		locked	w
+ImageButton	ImageTransparency	float		locked	w
+ImageButton	IsLoaded	bool		locked	-
+ImageButton	PressedImage	ContentId		locked	w
+ImageButton	PressedImageContent	Content		locked	w
+ImageButton	ResampleMode	Enum	ResamplerMode	locked	w
+ImageButton	ScaleType	Enum	ScaleType	locked	w
+ImageButton	SliceCenter	Rect2D		locked	w
+ImageButton	SliceScale	float		locked	w
+ImageButton	TileSize	UDim2		locked	w
+ImageHandleAdornment	DoubleSided	bool		locked	w
+ImageHandleAdornment	Image	ContentId		locked	locked
+ImageHandleAdornment	ImageContent	Content		locked	locked
+ImageHandleAdornment	Size	Vector2		locked	w
+ImageLabel	Image	ContentId		locked	w
+ImageLabel	ImageColor3	Color3		locked	w
+ImageLabel	ImageContent	Content		locked	w
+ImageLabel	ImageRectOffset	Vector2		locked	w
+ImageLabel	ImageRectSize	Vector2		locked	w
+ImageLabel	ImageTransparency	float		locked	w
+ImageLabel	IsLoaded	bool		locked	-
+ImageLabel	ResampleMode	Enum	ResamplerMode	locked	w
+ImageLabel	ScaleType	Enum	ScaleType	locked	w
+ImageLabel	SliceCenter	Rect2D		locked	w
+ImageLabel	SliceScale	float		locked	w
+ImageLabel	TileSize	UDim2		locked	w
+IncrementalPatchBuilder	AddPathsToBundle	bool		r	w
+IncrementalPatchBuilder	BuildDebouncePeriod	double		r	w
+IncrementalPatchBuilder	HighCompression	bool		r	w
+IncrementalPatchBuilder	SerializePatch	bool		r	w
+IncrementalPatchBuilder	UseFileLevelCompressionInsteadOfChunk	bool		r	w
+IncrementalPatchBuilder	ZstdCompression	bool		r	w
+InputAction	DisplayName	string		locked	locked
+InputAction	Enabled	bool		locked	w
+InputAction	PreferredBinding	RefType	InputBinding	locked	-
+InputAction	Type	Enum	InputActionType	locked	w
+InputActionLabel	FontFace	Font		locked	w
+InputActionLabel	ImageColor3	Color3		locked	w
+InputActionLabel	ImageTransparency	float		locked	w
+InputActionLabel	InputAction	RefType	InputAction	locked	w
+InputActionLabel	ResolvedImageContent	Content		locked	-
+InputActionLabel	ResolvedText	string		locked	-
+InputActionLabel	TextColor3	Color3		locked	w
+InputActionLabel	TextSize	float		locked	w
+InputActionLabel	TextTransparency	float		locked	w
+InputActionLabel	TextWrapped	bool		locked	w
+InputActionLabel	TextXAlignment	Enum	TextXAlignment	locked	w
+InputActionLabel	TextYAlignment	Enum	TextYAlignment	locked	w
+InputBinding	Backward	Enum	KeyCode	locked	w
+InputBinding	ClampMagnitudeToOne	bool		locked	locked
+InputBinding	Deadzone	NumberRange		locked	locked
+InputBinding	DisplayImage	Content		locked	locked
+InputBinding	DisplayName	string		locked	locked
+InputBinding	Down	Enum	KeyCode	locked	w
+InputBinding	Forward	Enum	KeyCode	locked	w
+InputBinding	KeyCode	Enum	KeyCode	locked	w
+InputBinding	Left	Enum	KeyCode	locked	w
+InputBinding	PointerIndex	int		locked	w
+InputBinding	PressedThreshold	float		locked	w
+InputBinding	PrimaryModifier	Enum	KeyCode	locked	w
+InputBinding	ReleasedThreshold	float		locked	w
+InputBinding	ResponseCurve	float		locked	w
+InputBinding	Right	Enum	KeyCode	locked	w
+InputBinding	Scale	float		locked	w
+InputBinding	SecondaryModifier	Enum	KeyCode	locked	w
+InputBinding	Type	Enum	InputBindingType	locked	locked
+InputBinding	UIButton	RefType	GuiButton	locked	w
+InputBinding	UIModifier	RefType	GuiButton	locked	locked
+InputBinding	Up	Enum	KeyCode	locked	w
+InputBinding	Vector2Scale	Vector2		locked	w
+InputBinding	Vector3Scale	Vector3		locked	w
+InputContext	Enabled	bool		locked	w
+InputContext	Priority	int		locked	w
+InputContext	Sink	bool		locked	w
+InputObject	Delta	Vector3		locked	w
+InputObject	KeyCode	Enum	KeyCode	locked	w
+InputObject	Position	Vector3		locked	w
+InputObject	UserInputState	Enum	UserInputState	locked	w
+InputObject	UserInputType	Enum	UserInputType	locked	w
+InsertService	AllowInsertFreeModels	bool		locked	locked
+Instance	Archivable	bool		r	w
+Instance	Capabilities	SecurityCapabilities		locked	locked
+Instance	IsInSandbox	bool		-	-
+Instance	Name	string		r	w
+Instance	Parent	RefType	Instance	r	w
+Instance	PredictionMode	Enum	PredictionMode	-	-
+Instance	Sandboxed	bool		locked	locked
+Instance	archivable	bool		r	w
+Instance	numExpectedDirectChildren	int		-	-
+InstanceAdornment	Adornee	RefType	Instance	locked	w
+IntConstrainedValue	ConstrainedValue	int64		r	w
+IntConstrainedValue	MaxValue	int64		r	w
+IntConstrainedValue	MinValue	int64		r	w
+IntConstrainedValue	Value	int64		r	w
+IntValue	Value	int64		r	w
+JointInstance	Active	bool		locked	-
+JointInstance	C0	CoordinateFrame		locked	w
+JointInstance	C1	CoordinateFrame		locked	w
+JointInstance	Enabled	bool		locked	w
+JointInstance	Part0	RefType	BasePart	locked	w
+JointInstance	Part1	RefType	BasePart	locked	w
+JointInstance	part1	RefType	BasePart	locked	w
+Keyframe	Time	float		locked	w
+KeyframeMarker	Value	string		locked	w
+LayerCollector	Enabled	bool		locked	w
+LayerCollector	ResetOnSpawn	bool		locked	w
+LayerCollector	ZIndexBehavior	Enum	ZIndexBehavior	locked	w
+Light	Brightness	float		locked	w
+Light	Color	Color3		locked	w
+Light	Enabled	bool		locked	w
+Light	Shadows	bool		locked	w
+Lighting	Ambient	Color3		locked	w
+Lighting	Brightness	float		locked	w
+Lighting	ClockTime	float		locked	w
+Lighting	ColorShift_Bottom	Color3		locked	w
+Lighting	ColorShift_Top	Color3		locked	w
+Lighting	EnvironmentDiffuseScale	float		locked	w
+Lighting	EnvironmentSpecularScale	float		locked	w
+Lighting	ExposureCompensation	float		locked	w
+Lighting	ExtendLightRangeTo120	Enum	RolloutState	-	-
+Lighting	FogColor	Color3		locked	w
+Lighting	FogEnd	float		locked	w
+Lighting	FogStart	float		locked	w
+Lighting	GeographicLatitude	float		locked	w
+Lighting	GlobalShadows	bool		locked	w
+Lighting	LightAttenuationMode	Enum	LightAttenuationMode	locked	-
+Lighting	LightingStyle	Enum	LightingStyle	locked	-
+Lighting	OutdoorAmbient	Color3		locked	w
+Lighting	Outlines	bool		locked	w
+Lighting	PrioritizeLightingQuality	bool		locked	-
+Lighting	ShadowColor	Color3		locked	w
+Lighting	ShadowSoftness	float		locked	w
+Lighting	TimeOfDay	string		locked	w
+LineForce	ApplyAtCenterOfMass	bool		locked	w
+LineForce	InverseSquareLaw	bool		locked	w
+LineForce	Magnitude	float		locked	w
+LineForce	MaxForce	float		locked	w
+LineForce	ReactionForceEnabled	bool		locked	w
+LineHandleAdornment	Length	float		locked	w
+LineHandleAdornment	Thickness	float		locked	w
+LinearVelocity	ForceLimitMode	Enum	ForceLimitMode	locked	w
+LinearVelocity	ForceLimitsEnabled	bool		locked	w
+LinearVelocity	LineDirection	Vector3		locked	w
+LinearVelocity	LineVelocity	float		locked	w
+LinearVelocity	MaxAxesForce	Vector3		locked	w
+LinearVelocity	MaxForce	float		locked	w
+LinearVelocity	MaxPlanarAxesForce	Vector2		locked	w
+LinearVelocity	PlaneVelocity	Vector2		locked	w
+LinearVelocity	PrimaryTangentAxis	Vector3		locked	w
+LinearVelocity	ReactionForceEnabled	bool		locked	w
+LinearVelocity	RelativeTo	Enum	ActuatorRelativeTo	locked	w
+LinearVelocity	SecondaryTangentAxis	Vector3		locked	w
+LinearVelocity	VectorVelocity	Vector3		locked	w
+LinearVelocity	VelocityConstraintMode	Enum	VelocityConstraintMode	locked	w
+LocalizationService	GameSourceLanguageId	string		-	-
+LocalizationService	LocaleManifest	string		-	-
+LocalizationService	RobloxLocaleId	string		locked	-
+LocalizationService	SystemLocaleId	string		locked	-
+LocalizationTable	Contents	string		-	-
+LocalizationTable	DevelopmentLanguage	string		locked	w
+LocalizationTable	IsExemptFromUGCAnalytics	bool		-	-
+LocalizationTable	Root	RefType	Instance	locked	locked
+LocalizationTable	SourceLocaleId	string		locked	w
+Logger	FullPath	string		locked	-
+Logger	Name	string		locked	-
+LuaSourceContainer	CachedRemoteSource	ProtectedString		-	-
+LuaSourceContainer	CachedRemoteSourceLoadState	int		-	-
+LuaSourceContainer	ScriptGuid	string		-	-
+MakeupDescription	AssetId	int64		locked	w
+MakeupDescription	Instance	RefType	Instance	locked	w
+MakeupDescription	MakeupType	Enum	MakeupType	locked	w
+MakeupDescription	Order	int		locked	w
+MarkerCurve	Length	int		locked	-
+MarkerCurve	ValuesAndTimes	BinaryString		-	-
+MaterialService	Use2022MaterialsXml	bool		-	-
+MaterialVariant	AlphaMode	Enum	AlphaMode	locked	w
+MaterialVariant	AvgMetalness	int		-	-
+MaterialVariant	AvgRoughness	int		-	-
+MaterialVariant	BaseMaterial	Enum	Material	locked	-
+MaterialVariant	CustomPhysicalProperties	PhysicalProperties		locked	locked
+MaterialVariant	EmissiveStrength	float		locked	locked
+MaterialVariant	EmissiveTint	Color3		locked	locked
+MaterialVariant	MaterialPattern	Enum	MaterialPattern	locked	w
+MaterialVariant	StudsPerTile	float		locked	locked
+MaterialVariant	TexturePack	ContentId		-	-
+MaterialVariant	TexturePackContent	Content		-	-
+MeshPart	DoubleSided	bool		locked	w
+MeshPart	HasJointOffset	bool		locked	-
+MeshPart	HasSkinnedMesh	bool		locked	-
+MeshPart	JointOffset	Vector3		locked	-
+MeshPart	MeshContent	Content		locked	-
+MeshPart	MeshID	ContentId		-	-
+MeshPart	MeshId	ContentId		locked	-
+MeshPart	RenderFidelity	Enum	RenderFidelity	locked	-
+MeshPart	RenderFidelityReplicate	Enum	RenderFidelity	-	-
+MeshPart	SolidMeshHolder	NetAssetRef		-	-
+MeshPart	TextureContent	Content		locked	w
+MeshPart	TextureID	ContentId		locked	w
+Message	Text	string		locked	locked
+Model	ExplorerIconContent	Content		locked	locked
+Model	LodEntity	RefType	LodDataEntity	-	-
+Model	ModelMeshCFrame	CoordinateFrame		-	-
+Model	ModelMeshData	SharedString		-	-
+Model	ModelMeshSize	Vector3		-	-
+Model	ModelStreamingMode	Enum	ModelStreamingMode	r	w
+Model	NeedsPivotMigration	bool		-	-
+Model	PrimaryPart	RefType	BasePart	r	w
+Model	Scale	float		-	-
+Model	ScaleFactor	float		-	-
+Model	SlimAnimationTarget	RefType	SlimAnimationDataEntity	-	-
+Model	WorldPivot	CoordinateFrame		r	w
+Model	WorldPivotData	OptionalCoordinateFrame		-	-
+ModuleScript	LinkedSource	ContentId		locked	locked
+Motor	CurrentAngle	float		locked	w
+Motor	DesiredAngle	float		locked	w
+Motor	MaxVelocity	float		locked	w
+Motor6D	ChildName	string		-	-
+Motor6D	ParentName	string		-	-
+Motor6D	Transform	CoordinateFrame		locked	w
+Mouse	Hit	CoordinateFrame		locked	-
+Mouse	Icon	ContentId		locked	w
+Mouse	IconContent	Content		locked	w
+Mouse	Origin	CoordinateFrame		locked	-
+Mouse	Target	RefType	BasePart	locked	-
+Mouse	TargetFilter	RefType	Instance	locked	w
+Mouse	TargetSurface	Enum	NormalId	locked	-
+Mouse	UnitRay	Ray		locked	-
+Mouse	ViewSizeX	int		locked	-
+Mouse	ViewSizeY	int		locked	-
+Mouse	X	int		locked	-
+Mouse	Y	int		locked	-
+Mouse	hit	CoordinateFrame		locked	-
+Mouse	target	RefType	BasePart	locked	-
+NoCollisionConstraint	Enabled	bool		locked	w
+NoCollisionConstraint	Part0	RefType	BasePart	locked	w
+NoCollisionConstraint	Part1	RefType	BasePart	locked	w
+NumberPose	Value	double		locked	w
+NumberValue	Value	double		r	w
+Object	ClassName	string		r	-
+Object	className	string		r	-
+ObjectValue	Value	RefType	Instance	r	w
+PVAdornment	Adornee	RefType	PVInstance	locked	w
+PVInstance	Origin	CoordinateFrame		-	-
+PVInstance	Pivot Offset	CoordinateFrame		-	-
+PackageLink	Creator	string		-	-
+PackageLink	DefaultName	string		locked	-
+PackageLink	PackageAssetName	string		-	-
+PackageLink	PackageContent	Content		locked	-
+PackageLink	PackageContentSerialize	Content		-	-
+PackageLink	PackageGuid	int64		-	-
+PackageLink	PackageId	ContentId		locked	-
+PackageLink	PackageIdSerialize	ContentId		-	-
+PackageLink	PermissionLevel	Enum	PackagePermission	-	-
+PackageLink	SerializedDefaultAttributes	BinaryString		locked	-
+PackageLink	VersionIdSerialize	int64		-	-
+PackageLink	VersionNumber	int64		locked	-
+Pages	IsFinished	bool		r	-
+Pants	PantsTemplate	ContentId		locked	w
+Pants	PantsTemplateContent	Content		locked	locked
+Part	Shape	Enum	PartType	locked	w
+Part	shape	Enum	PartType	-	-
+PartAdornment	Adornee	RefType	BasePart	locked	w
+PartOperation	RenderFidelity	Enum	RenderFidelity	locked	-
+PartOperation	SmoothingAngle	float		locked	-
+PartOperation	SolidMeshHolder	NetAssetRef		-	-
+PartOperation	TriangleCount	int		locked	-
+PartOperation	UsePartColor	bool		locked	w
+ParticleEmitter	Acceleration	Vector3		locked	w
+ParticleEmitter	Brightness	float		locked	w
+ParticleEmitter	Color	ColorSequence		locked	w
+ParticleEmitter	Drag	float		locked	w
+ParticleEmitter	EmissionDirection	Enum	NormalId	locked	w
+ParticleEmitter	Enabled	bool		locked	w
+ParticleEmitter	FlipbookBlendFrames	bool		locked	locked
+ParticleEmitter	FlipbookFramerate	NumberRange		locked	w
+ParticleEmitter	FlipbookIncompatible	string		locked	w
+ParticleEmitter	FlipbookLayout	Enum	ParticleFlipbookLayout	locked	w
+ParticleEmitter	FlipbookMode	Enum	ParticleFlipbookMode	locked	w
+ParticleEmitter	FlipbookSizeX	int		locked	w
+ParticleEmitter	FlipbookSizeY	int		locked	w
+ParticleEmitter	FlipbookStartRandom	bool		locked	w
+ParticleEmitter	Lifetime	NumberRange		locked	w
+ParticleEmitter	LightEmission	float		locked	w
+ParticleEmitter	LightInfluence	float		locked	w
+ParticleEmitter	LocalTransparencyModifier	float		locked	w
+ParticleEmitter	LockedToPart	bool		locked	w
+ParticleEmitter	Orientation	Enum	ParticleOrientation	locked	w
+ParticleEmitter	Rate	float		locked	w
+ParticleEmitter	RotSpeed	NumberRange		locked	w
+ParticleEmitter	Rotation	NumberRange		locked	w
+ParticleEmitter	Shape	Enum	ParticleEmitterShape	locked	w
+ParticleEmitter	ShapeInOut	Enum	ParticleEmitterShapeInOut	locked	w
+ParticleEmitter	ShapePartial	float		locked	w
+ParticleEmitter	ShapeStyle	Enum	ParticleEmitterShapeStyle	locked	w
+ParticleEmitter	Size	NumberSequence		locked	w
+ParticleEmitter	Speed	NumberRange		locked	w
+ParticleEmitter	SpreadAngle	Vector2		locked	w
+ParticleEmitter	Squash	NumberSequence		locked	w
+ParticleEmitter	Texture	ContentId		locked	w
+ParticleEmitter	TextureContent	Content		locked	locked
+ParticleEmitter	TimeScale	float		locked	w
+ParticleEmitter	Transparency	NumberSequence		locked	w
+ParticleEmitter	VelocityInheritance	float		locked	w
+ParticleEmitter	VelocitySpread	float		locked	w
+ParticleEmitter	WindAffectsDrag	bool		locked	w
+ParticleEmitter	ZOffset	float		locked	w
+ParticleEmitter2D	Acceleration	Vector2		locked	locked
+ParticleEmitter2D	Blend	float		locked	locked
+ParticleEmitter2D	Brightness	float		locked	locked
+ParticleEmitter2D	Color	ColorSequence		locked	locked
+ParticleEmitter2D	Drag	float		locked	locked
+ParticleEmitter2D	EmissionAngle	float		locked	locked
+ParticleEmitter2D	EmissionMode	Enum	ParticleEmitter2DEmissionMode	locked	locked
+ParticleEmitter2D	EmissionOffset	Vector2		locked	locked
+ParticleEmitter2D	EmissionSpread	Vector2		locked	locked
+ParticleEmitter2D	Enabled	bool		locked	locked
+ParticleEmitter2D	FlipbookBlendFrames	bool		locked	locked
+ParticleEmitter2D	FlipbookFramerate	NumberRange		locked	locked
+ParticleEmitter2D	FlipbookLayout	Enum	ParticleFlipbookLayout	locked	locked
+ParticleEmitter2D	FlipbookMode	Enum	ParticleFlipbookMode	locked	locked
+ParticleEmitter2D	FlipbookSizeX	int		locked	locked
+ParticleEmitter2D	FlipbookSizeY	int		locked	locked
+ParticleEmitter2D	FlipbookStartRandom	bool		locked	locked
+ParticleEmitter2D	Lifetime	NumberRange		locked	locked
+ParticleEmitter2D	LightInfluence	float		locked	locked
+ParticleEmitter2D	LockedToParent	bool		locked	locked
+ParticleEmitter2D	Rate	float		locked	locked
+ParticleEmitter2D	RotSpeed	NumberRange		locked	locked
+ParticleEmitter2D	Rotation	NumberRange		locked	locked
+ParticleEmitter2D	Size	NumberSequence		locked	locked
+ParticleEmitter2D	Speed	NumberRange		locked	locked
+ParticleEmitter2D	SpreadAngle	float		locked	locked
+ParticleEmitter2D	Squash	NumberSequence		locked	locked
+ParticleEmitter2D	TextureContent	Content		locked	locked
+ParticleEmitter2D	TimeScale	float		locked	locked
+ParticleEmitter2D	Transparency	NumberSequence		locked	locked
+ParticleEmitter2D	ZIndex	int		locked	locked
+PatchMapping	FlattenTree	bool		r	w
+PatchMapping	PatchId	string		r	w
+PatchMapping	TargetPath	string		r	w
+Path	Status	Enum	PathStatus	locked	-
+Path2D	Closed	bool		locked	w
+Path2D	Color3	Color3		locked	w
+Path2D	Thickness	float		locked	w
+Path2D	Visible	bool		locked	w
+Path2D	ZIndex	int		locked	w
+PathfindingLink	Attachment0	RefType	Attachment	locked	w
+PathfindingLink	Attachment1	RefType	Attachment	locked	w
+PathfindingLink	IsBidirectional	bool		locked	w
+PathfindingLink	Label	string		locked	w
+PathfindingModifier	Label	string		locked	w
+PathfindingModifier	PassThrough	bool		locked	w
+PathfindingService	EmptyCutoff	float		locked	w
+PhysicsActivitySensor	Active	bool		locked	-
+PhysicsActivitySensor	Position	Vector3		locked	locked
+PhysicsActivitySensor	Size	Vector3		locked	locked
+PitchShiftSoundEffect	Octave	float		locked	w
+Player	AccountAge	int		r	-
+Player	AgeChecked	Enum	AgeCheckStatus	locked	w
+Player	AutoJumpEnabled	bool		locked	w
+Player	CameraMaxZoomDistance	float		locked	w
+Player	CameraMinZoomDistance	float		locked	w
+Player	CameraMode	Enum	CameraMode	locked	w
+Player	CanLoadCharacterAppearance	bool		locked	w
+Player	Character	RefType	Model	locked	w
+Player	CharacterAppearanceId	int64		locked	w
+Player	DevCameraOcclusionMode	Enum	DevCameraOcclusionMode	locked	w
+Player	DevComputerCameraMode	Enum	DevComputerCameraMovementMode	locked	w
+Player	DevComputerMovementMode	Enum	DevComputerMovementMode	locked	w
+Player	DevEnableMouseLock	bool		locked	w
+Player	DevTouchCameraMode	Enum	DevTouchCameraMovementMode	locked	w
+Player	DevTouchMovementMode	Enum	DevTouchMovementMode	locked	w
+Player	DeviceTrustLevel	Enum	PlayerDeviceTrustLevel	locked	-
+Player	DisplayName	string		locked	w
+Player	FollowUserId	int64		locked	-
+Player	FrustumStreaming	Enum	FrustumStreamingMode	locked	w
+Player	GameplayPaused	bool		locked	w
+Player	HasRobloxSubscription	bool		locked	w
+Player	HasVerifiedBadge	bool		locked	-
+Player	HealthDisplayDistance	float		locked	w
+Player	LocaleId	string		locked	-
+Player	MembershipType	Enum	MembershipType	locked	-
+Player	NameDisplayDistance	float		locked	w
+Player	Neutral	bool		locked	w
+Player	PartyId	string		locked	w
+Player	ReplicationFocus	RefType	Instance	locked	w
+Player	RespawnLocation	RefType	SpawnLocation	locked	w
+Player	Team	RefType	Team	locked	w
+Player	TeamColor	BrickColor		locked	w
+Player	UserId	int64		locked	w
+Player	userId	int64		locked	w
+PlayerGui	CurrentScreenOrientation	Enum	ScreenOrientation	locked	-
+PlayerGui	ScreenOrientation	Enum	ScreenOrientation	locked	w
+PlayerGui	SelectionImageObject	RefType	GuiObject	locked	w
+PlayerListConfiguration	Open	bool		locked	locked
+Players	BubbleChat	bool		locked	-
+Players	CharacterAutoLoads	bool		locked	w
+Players	ClassicChat	bool		locked	-
+Players	LocalPlayer	RefType	Player	locked	-
+Players	MaxPlayers	int		locked	-
+Players	NumPlayers	int		locked	-
+Players	PreferredPlayers	int		locked	-
+Players	RespawnTime	float		locked	w
+Players	localPlayer	RefType	Player	locked	-
+Players	numPlayers	int		locked	-
+PointLight	Range	float		locked	w
+Pose	CFrame	CoordinateFrame		locked	w
+Pose	MaskWeight	float		locked	w
+PoseBase	EasingDirection	Enum	PoseEasingDirection	locked	w
+PoseBase	EasingStyle	Enum	PoseEasingStyle	locked	w
+PoseBase	Weight	float		locked	w
+PostEffect	Enabled	bool		locked	w
+ProceduralModel	Dirty	bool		-	-
+ProceduralModel	GenerationError	string		locked	-
+ProceduralModel	Generator	RefType	ModuleScript	locked	locked
+ProceduralModel	Size	Vector3		locked	locked
+ProximityPrompt	ActionText	string		locked	w
+ProximityPrompt	AutoLocalize	bool		locked	w
+ProximityPrompt	ClickablePrompt	bool		locked	w
+ProximityPrompt	Enabled	bool		locked	w
+ProximityPrompt	Exclusivity	Enum	ProximityPromptExclusivity	locked	w
+ProximityPrompt	GamepadKeyCode	Enum	KeyCode	locked	w
+ProximityPrompt	HoldDuration	float		locked	w
+ProximityPrompt	KeyboardKeyCode	Enum	KeyCode	locked	w
+ProximityPrompt	MaxActivationDistance	float		locked	w
+ProximityPrompt	MaxIndicatorDistance	float		locked	w
+ProximityPrompt	ObjectText	string		locked	w
+ProximityPrompt	RequiresLineOfSight	bool		locked	w
+ProximityPrompt	RootLocalizationTable	RefType	LocalizationTable	locked	w
+ProximityPrompt	Style	Enum	ProximityPromptStyle	locked	w
+ProximityPrompt	UIOffset	Vector2		locked	w
+ProximityPromptService	Enabled	bool		locked	locked
+ProximityPromptService	MaxIndicatorsVisible	int		locked	locked
+ProximityPromptService	MaxPromptsVisible	int		locked	locked
+PyramidHandleAdornment	DoubleSided	bool		locked	w
+PyramidHandleAdornment	Height	float		locked	w
+PyramidHandleAdornment	Shading	Enum	AdornShading	locked	w
+PyramidHandleAdornment	Sides	int		locked	w
+PyramidHandleAdornment	Size	float		locked	w
+RayValue	Value	Ray		r	w
+ReflectionMetadataClass	ExplorerImageIndex	int		r	w
+ReflectionMetadataClass	ExplorerOrder	int		r	w
+ReflectionMetadataClass	Insertable	bool		r	w
+ReflectionMetadataClass	PreferredParent	string		r	w
+ReflectionMetadataItem	Browsable	bool		r	w
+ReflectionMetadataItem	ClassCategory	string		r	w
+ReflectionMetadataItem	ClientOnly	bool		r	w
+ReflectionMetadataItem	Constraint	string		r	w
+ReflectionMetadataItem	Deprecated	bool		r	w
+ReflectionMetadataItem	EditingDisabled	bool		r	w
+ReflectionMetadataItem	EditorType	string		r	w
+ReflectionMetadataItem	FFlag	string		r	w
+ReflectionMetadataItem	IsBackend	bool		r	w
+ReflectionMetadataItem	PropertyOrder	int		r	w
+ReflectionMetadataItem	ScriptContext	string		r	w
+ReflectionMetadataItem	ServerOnly	bool		r	w
+ReflectionMetadataItem	SliderScaling	string		r	w
+ReflectionMetadataItem	UIMaximum	double		r	w
+ReflectionMetadataItem	UIMinimum	double		r	w
+ReflectionMetadataItem	UINumTicks	double		r	w
+RenderingTest	CFrame	CoordinateFrame		locked	locked
+RenderingTest	ComparisonDiffThreshold	int		locked	locked
+RenderingTest	ComparisonMethod	Enum	RenderingTestComparisonMethod	locked	locked
+RenderingTest	ComparisonPsnrThreshold	float		locked	locked
+RenderingTest	Description	string		locked	locked
+RenderingTest	FieldOfView	float		locked	locked
+RenderingTest	Orientation	Vector3		locked	locked
+RenderingTest	PerfTest	bool		locked	locked
+RenderingTest	Position	Vector3		locked	locked
+RenderingTest	QualityAuto	bool		locked	locked
+RenderingTest	QualityLevel	int		locked	locked
+RenderingTest	RenderingTestFrameCount	int		locked	locked
+RenderingTest	ShouldSkip	bool		locked	locked
+RenderingTest	Ticket	string		locked	locked
+RenderingTest	Timeout	int		locked	locked
+ReverbSoundEffect	DecayTime	float		locked	w
+ReverbSoundEffect	Density	float		locked	w
+ReverbSoundEffect	Diffusion	float		locked	w
+ReverbSoundEffect	DryLevel	float		locked	w
+ReverbSoundEffect	WetLevel	float		locked	w
+RocketPropulsion	Active	bool		-	-
+RocketPropulsion	CartoonFactor	float		locked	w
+RocketPropulsion	MaxSpeed	float		locked	w
+RocketPropulsion	MaxThrust	float		locked	w
+RocketPropulsion	MaxTorque	Vector3		locked	w
+RocketPropulsion	Target	RefType	BasePart	locked	w
+RocketPropulsion	TargetOffset	Vector3		locked	w
+RocketPropulsion	TargetRadius	float		locked	w
+RocketPropulsion	ThrustD	float		locked	w
+RocketPropulsion	ThrustP	float		locked	w
+RocketPropulsion	TurnD	float		locked	w
+RocketPropulsion	TurnP	float		locked	w
+RodConstraint	CurrentDistance	float		locked	-
+RodConstraint	Length	float		locked	w
+RodConstraint	LimitAngle0	float		locked	w
+RodConstraint	LimitAngle1	float		locked	w
+RodConstraint	LimitsEnabled	bool		locked	w
+RodConstraint	Thickness	float		locked	w
+RopeConstraint	CurrentDistance	float		locked	-
+RopeConstraint	Length	float		locked	w
+RopeConstraint	Restitution	float		locked	w
+RopeConstraint	Thickness	float		locked	w
+RopeConstraint	WinchEnabled	bool		locked	w
+RopeConstraint	WinchForce	float		locked	w
+RopeConstraint	WinchResponsiveness	float		locked	w
+RopeConstraint	WinchSpeed	float		locked	w
+RopeConstraint	WinchTarget	float		locked	w
+RotationCurve	Length	int		locked	-
+RotationCurve	ValuesAndTimes	BinaryString		-	-
+ScreenGui	ClipToDeviceSafeArea	bool		locked	w
+ScreenGui	DisplayOrder	int		locked	w
+ScreenGui	IgnoreGuiInset	bool		locked	w
+ScreenGui	SafeAreaCompatibility	Enum	SafeAreaCompatibility	locked	w
+ScreenGui	ScreenInsets	Enum	ScreenInsets	locked	w
+ScreenshotHud	CameraButtonIcon	ContentId		locked	locked
+ScreenshotHud	CameraButtonIconContent	Content		locked	locked
+ScreenshotHud	CameraButtonPosition	UDim2		locked	locked
+ScreenshotHud	CloseButtonPosition	UDim2		locked	locked
+ScreenshotHud	CloseWhenScreenshotTaken	bool		locked	locked
+ScreenshotHud	ExperienceNameOverlayEnabled	bool		locked	locked
+ScreenshotHud	HideCoreGuiForCaptures	bool		locked	locked
+ScreenshotHud	HidePlayerGuiForCaptures	bool		locked	locked
+ScreenshotHud	OverlayFont	Enum	Font	locked	locked
+ScreenshotHud	UsernameOverlayEnabled	bool		locked	locked
+ScreenshotHud	Visible	bool		locked	locked
+ScrollingFrame	AbsoluteCanvasSize	Vector2		locked	-
+ScrollingFrame	AbsoluteWindowSize	Vector2		locked	-
+ScrollingFrame	AutomaticCanvasSize	Enum	AutomaticSize	locked	w
+ScrollingFrame	BottomImage	ContentId		locked	w
+ScrollingFrame	BottomImageContent	Content		locked	w
+ScrollingFrame	CanvasPosition	Vector2		locked	w
+ScrollingFrame	CanvasSize	UDim2		locked	w
+ScrollingFrame	ElasticBehavior	Enum	ElasticBehavior	locked	w
+ScrollingFrame	HorizontalScrollBarInset	Enum	ScrollBarInset	locked	w
+ScrollingFrame	MidImage	ContentId		locked	w
+ScrollingFrame	MidImageContent	Content		locked	w
+ScrollingFrame	ScrollBarImageColor3	Color3		locked	w
+ScrollingFrame	ScrollBarImageTransparency	float		locked	w
+ScrollingFrame	ScrollBarThickness	int		locked	w
+ScrollingFrame	ScrollingDirection	Enum	ScrollingDirection	locked	w
+ScrollingFrame	ScrollingEnabled	bool		locked	w
+ScrollingFrame	TopImage	ContentId		locked	w
+ScrollingFrame	TopImageContent	Content		locked	w
+ScrollingFrame	VerticalScrollBarInset	Enum	ScrollBarInset	locked	w
+ScrollingFrame	VerticalScrollBarPosition	Enum	VerticalScrollBarPosition	locked	w
+Seat	Disabled	bool		locked	w
+Seat	Occupant	RefType	Humanoid	locked	-
+Selection	SelectionThickness	float		locked	-
+SelectionBox	LineThickness	float		locked	w
+SelectionBox	SurfaceColor	BrickColor		locked	w
+SelectionBox	SurfaceColor3	Color3		locked	w
+SelectionBox	SurfaceTransparency	float		locked	w
+SelectionLasso	Humanoid	RefType	Humanoid	locked	w
+SelectionPartLasso	Part	RefType	BasePart	locked	w
+SelectionPointLasso	Point	Vector3		locked	w
+SelectionSphere	SurfaceColor	BrickColor		locked	w
+SelectionSphere	SurfaceColor3	Color3		locked	w
+SelectionSphere	SurfaceTransparency	float		locked	w
+SelfViewConfiguration	Open	bool		locked	locked
+SensorBase	UpdateType	Enum	SensorUpdateType	r	w
+ServerScriptService	LoadStringEnabled	bool		-	-
+Shirt	ShirtTemplate	ContentId		locked	w
+Shirt	ShirtTemplateContent	Content		locked	locked
+ShirtGraphic	Color3	Color3		locked	w
+ShirtGraphic	Graphic	ContentId		locked	w
+ShirtGraphic	TextureContent	Content		locked	locked
+SkateboardController	Steer	float		locked	-
+SkateboardController	Throttle	float		locked	-
+SkateboardPlatform	Controller	RefType	SkateboardController	locked	-
+SkateboardPlatform	ControllingHumanoid	RefType	Humanoid	locked	-
+SkateboardPlatform	MoveState	Enum	MoveState	-	-
+SkateboardPlatform	Steer	int		locked	w
+SkateboardPlatform	StickyWheels	bool		locked	w
+SkateboardPlatform	Throttle	int		locked	w
+Skin	SkinColor	BrickColor		locked	w
+Sky	CelestialBodiesShown	bool		locked	w
+Sky	MoonAngularSize	float		locked	w
+Sky	MoonTextureContent	Content		locked	w
+Sky	MoonTextureId	ContentId		locked	w
+Sky	SkyboxBackContent	Content		locked	w
+Sky	SkyboxBk	ContentId		locked	w
+Sky	SkyboxDn	ContentId		locked	w
+Sky	SkyboxDownContent	Content		locked	w
+Sky	SkyboxFrontContent	Content		locked	w
+Sky	SkyboxFt	ContentId		locked	w
+Sky	SkyboxLeftContent	Content		locked	w
+Sky	SkyboxLf	ContentId		locked	w
+Sky	SkyboxOrientation	Vector3		locked	w
+Sky	SkyboxRightContent	Content		locked	w
+Sky	SkyboxRt	ContentId		locked	w
+Sky	SkyboxUp	ContentId		locked	w
+Sky	SkyboxUpContent	Content		locked	w
+Sky	StarCount	int		locked	w
+Sky	SunAngularSize	float		locked	w
+Sky	SunTextureContent	Content		locked	w
+Sky	SunTextureId	ContentId		locked	w
+SlidingBallConstraint	ActuatorType	Enum	ActuatorType	locked	w
+SlidingBallConstraint	CurrentPosition	float		locked	-
+SlidingBallConstraint	LimitsEnabled	bool		locked	w
+SlidingBallConstraint	LinearResponsiveness	float		locked	w
+SlidingBallConstraint	LowerLimit	float		locked	w
+SlidingBallConstraint	MotorMaxAcceleration	float		locked	w
+SlidingBallConstraint	MotorMaxForce	float		locked	w
+SlidingBallConstraint	Restitution	float		locked	w
+SlidingBallConstraint	ServoMaxForce	float		locked	w
+SlidingBallConstraint	Size	float		locked	w
+SlidingBallConstraint	SoftlockServoUponReachingTarget	bool		locked	w
+SlidingBallConstraint	Speed	float		locked	w
+SlidingBallConstraint	TargetPosition	float		locked	w
+SlidingBallConstraint	UpperLimit	float		locked	w
+SlidingBallConstraint	Velocity	float		locked	w
+Smoke	Color	Color3		locked	w
+Smoke	Enabled	bool		locked	w
+Smoke	LocalTransparencyModifier	float		locked	w
+Smoke	Opacity	float		locked	w
+Smoke	RiseVelocity	float		locked	w
+Smoke	Size	float		locked	w
+Smoke	TimeScale	float		locked	w
+Smoke	opacity_xml	float		-	-
+Smoke	riseVelocity_xml	float		-	-
+Smoke	size_xml	float		-	-
+Sound	AcousticSimulationEnabled	bool		locked	locked
+Sound	AudioContent	Content		locked	w
+Sound	EmitterSize	float		locked	w
+Sound	IsLoaded	bool		locked	-
+Sound	IsPaused	bool		locked	-
+Sound	IsPlaying	bool		locked	-
+Sound	LoopRegion	NumberRange		locked	w
+Sound	Looped	bool		locked	w
+Sound	MaxDistance	float		locked	w
+Sound	MinDistance	float		locked	w
+Sound	Pitch	float		locked	w
+Sound	PlayOnRemove	bool		locked	w
+Sound	PlaybackLoudness	double		locked	-
+Sound	PlaybackRegion	NumberRange		locked	w
+Sound	PlaybackRegionsEnabled	bool		locked	w
+Sound	PlaybackSpeed	float		locked	w
+Sound	Playing	bool		locked	w
+Sound	PlayingReplicator	bool		-	-
+Sound	RollOffMaxDistance	float		locked	w
+Sound	RollOffMinDistance	float		locked	w
+Sound	RollOffMode	Enum	RollOffMode	locked	w
+Sound	SoundGroup	RefType	SoundGroup	locked	w
+Sound	SoundId	ContentId		locked	w
+Sound	TimeLength	double		locked	-
+Sound	TimePosition	double		locked	w
+Sound	TimePositionReplicator	double		-	-
+Sound	Volume	float		locked	w
+Sound	isPlaying	bool		locked	-
+Sound	xmlRead_MaxDistance_3	float		-	-
+Sound	xmlRead_MinDistance_3	float		-	-
+SoundEffect	Enabled	bool		locked	w
+SoundEffect	Priority	int		locked	w
+SoundGroup	Volume	float		locked	w
+SoundService	AcousticSimulationEnabled	bool		locked	locked
+SoundService	AmbientReverb	Enum	ReverbType	locked	locked
+SoundService	CharacterSoundsUseNewApi	Enum	RolloutState	locked	-
+SoundService	DiffractionEnabled	bool		locked	locked
+SoundService	DistanceFactor	float		locked	locked
+SoundService	DopplerScale	float		locked	locked
+SoundService	ListenerCFrame	CoordinateFrame		locked	locked
+SoundService	ListenerObject	RefType	Instance	locked	locked
+SoundService	ListenerType	Enum	ListenerType	locked	locked
+SoundService	OcclusionEnabled	bool		locked	locked
+SoundService	RespectFilteringEnabled	bool		locked	locked
+SoundService	ReverbEnabled	bool		locked	locked
+SoundService	RolloffScale	float		locked	locked
+SoundService	VolumetricAudio	Enum	VolumetricAudio	-	-
+Sparkles	Color	Color3		locked	w
+Sparkles	Enabled	bool		locked	w
+Sparkles	LocalTransparencyModifier	float		locked	w
+Sparkles	SparkleColor	Color3		locked	w
+Sparkles	TimeScale	float		locked	w
+SpawnLocation	AllowTeamChangeOnTouch	bool		locked	w
+SpawnLocation	Duration	int		locked	w
+SpawnLocation	Enabled	bool		locked	w
+SpawnLocation	Neutral	bool		locked	w
+SpawnLocation	TeamColor	BrickColor		locked	w
+SpecialMesh	MeshType	Enum	MeshType	locked	w
+SphereHandleAdornment	DoubleSided	bool		locked	w
+SphereHandleAdornment	Radius	float		locked	w
+SphereHandleAdornment	Shading	Enum	AdornShading	locked	w
+SpotLight	Angle	float		locked	w
+SpotLight	Face	Enum	NormalId	locked	w
+SpotLight	Range	float		locked	w
+SpringConstraint	Coils	float		locked	w
+SpringConstraint	CurrentLength	float		locked	-
+SpringConstraint	Damping	float		locked	w
+SpringConstraint	FreeLength	float		locked	w
+SpringConstraint	LimitsEnabled	bool		locked	w
+SpringConstraint	MaxForce	float		locked	w
+SpringConstraint	MaxLength	float		locked	w
+SpringConstraint	MinLength	float		locked	w
+SpringConstraint	Radius	float		locked	w
+SpringConstraint	Stiffness	float		locked	w
+SpringConstraint	Thickness	float		locked	w
+StarterGear	Loaded	bool		locked	-
+StarterGui	ClipsDescendantsSupportsRotation	Enum	RolloutState	-	-
+StarterGui	ResetPlayerGuiOnSpawn	bool		locked	w
+StarterGui	RtlTextSupport	Enum	RtlTextSupport	-	-
+StarterGui	ScreenOrientation	Enum	ScreenOrientation	locked	w
+StarterGui	ShowDevelopmentGui	bool		locked	w
+StarterGui	VirtualCursorMode	Enum	VirtualCursorMode	-	-
+StarterPlayer	AllowCustomAnimations	bool		locked	-
+StarterPlayer	AutoJumpEnabled	bool		locked	w
+StarterPlayer	AvatarJointUpgrade_SerializedRollout	Enum	RolloutState	-	-
+StarterPlayer	CameraMaxZoomDistance	float		locked	w
+StarterPlayer	CameraMinZoomDistance	float		locked	w
+StarterPlayer	CameraMode	Enum	CameraMode	locked	w
+StarterPlayer	CharacterBreakJointsOnDeath	bool		locked	w
+StarterPlayer	CharacterJumpHeight	float		locked	w
+StarterPlayer	CharacterJumpPower	float		locked	w
+StarterPlayer	CharacterMaxSlopeAngle	float		locked	w
+StarterPlayer	CharacterUseJumpPower	bool		locked	w
+StarterPlayer	CharacterWalkSpeed	float		locked	w
+StarterPlayer	ClassicDeath	bool		locked	w
+StarterPlayer	DevCameraOcclusionMode	Enum	DevCameraOcclusionMode	locked	w
+StarterPlayer	DevComputerCameraMovementMode	Enum	DevComputerCameraMovementMode	locked	w
+StarterPlayer	DevComputerMovementMode	Enum	DevComputerMovementMode	locked	w
+StarterPlayer	DevTouchCameraMovementMode	Enum	DevTouchCameraMovementMode	locked	w
+StarterPlayer	DevTouchMovementMode	Enum	DevTouchMovementMode	locked	w
+StarterPlayer	EnableDynamicHeads	Enum	LoadDynamicHeads	-	-
+StarterPlayer	EnableMouseLockOption	bool		locked	w
+StarterPlayer	HealthDisplayDistance	float		locked	w
+StarterPlayer	LoadCharacterAppearance	bool		locked	w
+StarterPlayer	LoadCharacterLayeredClothing	Enum	LoadCharacterLayeredClothing	-	-
+StarterPlayer	LoadCharacterLayeredClothing 	Enum	LoadCharacterLayeredClothing	-	-
+StarterPlayer	LuaCharacterController	Enum	CharacterControlMode	locked	w
+StarterPlayer	NameDisplayDistance	float		locked	w
+StarterPlayer	PlaceAvatarRules	RefType	Instance	locked	locked
+StarterPlayer	UserEmotesEnabled	bool		locked	w
+StateMachineTransitionDefinition	From	RefType	Instance	locked	locked
+StateMachineTransitionDefinition	Priority	int		locked	locked
+StateMachineTransitionDefinition	To	RefType	Instance	locked	locked
+StateMachineTransitionDefinition	TransitionId	string		locked	locked
+Stats	ContactsCount	int		r	-
+Stats	DataReceiveKbps	float		r	-
+Stats	DataSendKbps	float		r	-
+Stats	FrameTime	float		r	-
+Stats	HeartbeatTime	float		r	-
+Stats	HeartbeatTimeMs	float		r	-
+Stats	InstanceCount	int		r	-
+Stats	MemoryTrackingEnabled	bool		r	-
+Stats	MovingPrimitivesCount	int		r	-
+Stats	PhysicsReceiveKbps	float		r	-
+Stats	PhysicsSendKbps	float		r	-
+Stats	PhysicsStepTime	float		r	-
+Stats	PhysicsStepTimeMs	float		r	-
+Stats	PrimitivesCount	int		r	-
+Stats	RenderCPUFrameTime	float		r	-
+Stats	RenderGPUFrameTime	float		r	-
+Stats	SceneDrawcallCount	int		r	-
+Stats	SceneTriangleCount	int		r	-
+Stats	ShadowsDrawcallCount	int		r	-
+Stats	ShadowsTriangleCount	int		r	-
+Stats	UI2DDrawcallCount	int		r	-
+Stats	UI2DTriangleCount	int		r	-
+Stats	UI3DDrawcallCount	int		r	-
+Stats	UI3DTriangleCount	int		r	-
+StringValue	Value	string		r	w
+StyleDerive	Index	int		-	-
+StyleDerive	Priority	int		locked	locked
+StyleDerive	StyleSheet	RefType	StyleSheet	locked	locked
+StyleLink	StyleSheet	RefType	StyleSheet	locked	locked
+StyleQuery	IsActive	bool		locked	-
+StyleRule	Index	int		-	-
+StyleRule	Priority	int		locked	locked
+StyleRule	PropertiesSerialize	BinaryString		-	-
+StyleRule	PropertyTransitionsSerialize	BinaryString		-	-
+StyleRule	Selector	string		locked	locked
+StyleRule	SelectorError	string		locked	-
+SunRaysEffect	Intensity	float		locked	w
+SunRaysEffect	Spread	float		locked	w
+SurfaceAppearance	AlphaMode	Enum	AlphaMode	locked	w
+SurfaceAppearance	Color	Color3		locked	w
+SurfaceAppearance	ColorMapContent	Content		locked	-
+SurfaceAppearance	EmissiveMaskContent	Content		locked	-
+SurfaceAppearance	EmissiveStrength	float		locked	w
+SurfaceAppearance	EmissiveTint	Color3		locked	w
+SurfaceAppearance	MetalnessMapContent	Content		locked	-
+SurfaceAppearance	NormalMapContent	Content		locked	-
+SurfaceAppearance	ResampleMode	Enum	ResamplerMode	locked	w
+SurfaceAppearance	RoughnessMapContent	Content		locked	-
+SurfaceAppearance	SurfaceSlot	int		locked	w
+SurfaceGui	AlwaysOnTop	bool		locked	w
+SurfaceGui	Brightness	float		locked	w
+SurfaceGui	CanvasSize	Vector2		locked	w
+SurfaceGui	ClipsDescendants	bool		locked	w
+SurfaceGui	LightInfluence	float		locked	w
+SurfaceGui	MaxDistance	float		locked	w
+SurfaceGui	PixelsPerStud	float		locked	w
+SurfaceGui	SizingMode	Enum	SurfaceGuiSizingMode	locked	w
+SurfaceGui	ToolPunchThroughDistance	float		locked	w
+SurfaceGui	ZOffset	float		locked	w
+SurfaceGuiBase	Active	bool		locked	w
+SurfaceGuiBase	Adornee	RefType	Instance	locked	w
+SurfaceGuiBase	Face	Enum	NormalId	locked	w
+SurfaceLight	Angle	float		locked	w
+SurfaceLight	Face	Enum	NormalId	locked	w
+SurfaceLight	Range	float		locked	w
+SurfaceSelection	TargetSurface	Enum	NormalId	locked	w
+SwimController	AccelerationTime	float		locked	w
+SwimController	PitchMaxTorque	float		locked	w
+SwimController	PitchSpeedFactor	float		locked	w
+SwimController	RollMaxTorque	float		locked	w
+SwimController	RollSpeedFactor	float		locked	w
+SyncScriptBuilder	CompileTarget	Enum	CompileTarget	r	w
+SyncScriptBuilder	CoverageInfo	bool		r	w
+SyncScriptBuilder	DebugInfo	bool		r	w
+SyncScriptBuilder	PackAsSource	bool		r	w
+SyncScriptBuilder	RawBytecode	bool		r	w
+Team	AutoAssignable	bool		locked	w
+Team	AutoColorCharacters	bool		locked	w
+Team	Score	int		locked	w
+Team	TeamColor	BrickColor		locked	w
+TeleportAsyncResult	PrivateServerId	string		locked	-
+TeleportAsyncResult	ReservedServerAccessCode	string		locked	-
+TeleportOptions	ForcePublicServer	bool		locked	locked
+TeleportOptions	ReservedServerAccessCode	string		locked	locked
+TeleportOptions	ReservedServerId	string		locked	locked
+TeleportOptions	ServerInstanceId	string		locked	locked
+TeleportOptions	ShouldReserveServer	bool		locked	locked
+TeleportOptions	VipServerId	string		locked	locked
+TeleportService	CustomizedTeleportUI	bool		locked	w
+Terrain	ClusterGrid	string		-	-
+Terrain	ClusterGridV2	string		-	-
+Terrain	ClusterGridV3	BinaryString		-	-
+Terrain	Decoration	bool		locked	-
+Terrain	GrassLength	float		locked	-
+Terrain	IsSmooth	bool		locked	-
+Terrain	MaterialColors	BinaryString		-	-
+Terrain	Materials	SharedString		-	-
+Terrain	MaxExtents	Region3Int16		locked	-
+Terrain	PhysicsGrid	BinaryString		-	-
+Terrain	SmoothGrid	BinaryString		-	-
+Terrain	WaterColor	Color3		locked	locked
+Terrain	WaterReflectance	float		locked	locked
+Terrain	WaterTransparency	float		locked	locked
+Terrain	WaterWaveSize	float		locked	locked
+Terrain	WaterWaveSpeed	float		locked	locked
+TerrainDetail	EmissiveStrength	float		locked	w
+TerrainDetail	EmissiveTint	Color3		locked	w
+TerrainDetail	Face	Enum	TerrainFace	locked	locked
+TerrainDetail	MaterialPattern	Enum	MaterialPattern	locked	locked
+TerrainDetail	StudsPerTile	float		locked	w
+TerrainDetail	TexturePack	ContentId		-	-
+TerrainDetail	TexturePackContent	Content		-	-
+TerrainRegion	ExtentsMax	Vector3Int16		-	-
+TerrainRegion	ExtentsMin	Vector3Int16		-	-
+TerrainRegion	GridV3	BinaryString		-	-
+TerrainRegion	IsSmooth	bool		locked	-
+TerrainRegion	SizeInCells	Vector3		locked	-
+TerrainRegion	SmoothGrid	BinaryString		-	-
+TestCase	SuiteName	string		r	-
+TestCase	TestId	string		r	-
+TestCase	TestName	string		r	-
+TestCase	TimeoutSec	double		r	-
+TestFailure	Line	int		r	-
+TestFailure	Matcher	string		r	-
+TestFailure	Message	string		r	-
+TestFailure	StackTrace	string		r	-
+TestResult	Duration	double		r	-
+TestResult	FailedChecks	int		r	-
+TestResult	PassedChecks	int		r	-
+TestResult	SkipReason	string		r	-
+TestResult	Status	Enum	TestCaseStatus	r	-
+TestResult	SuiteName	string		r	-
+TestResult	TestId	string		r	-
+TestResult	TestName	string		r	-
+TestResult	UncaughtError	string		r	-
+TestRunResult	Duration	double		r	-
+TestRunResult	Failed	int		r	-
+TestRunResult	Passed	int		r	-
+TestRunResult	Skipped	int		r	-
+TestRunResult	Status	Enum	TestRunStatus	r	-
+TestRunResult	Summary	string		r	-
+TestRunResult	Total	int		r	-
+TestService	AutoRuns	bool		r	w
+TestService	Description	string		r	w
+TestService	Enabled	bool		r	-
+TestService	ErrorCount	int		r	-
+TestService	ExecuteWithStudioRun	bool		r	w
+TestService	Is30FpsThrottleEnabled	bool		r	w
+TestService	IsPhysicsEnvironmentalThrottled	bool		r	w
+TestService	IsSleepAllowed	bool		r	w
+TestService	NumberOfPlayers	int		r	w
+TestService	SimulateSecondsLag	double		r	w
+TestService	TestCount	int		r	-
+TestService	ThrottlePhysicsToRealtime	bool		r	w
+TestService	Timeout	double		r	w
+TestService	WarnCount	int		r	-
+TestSuite	SuiteName	string		r	-
+TestSuite	TimeoutSec	double		r	-
+TextBox	ClearTextOnFocus	bool		locked	w
+TextBox	ContentText	string		locked	-
+TextBox	CursorPosition	int		locked	w
+TextBox	Font	Enum	Font	locked	w
+TextBox	FontFace	Font		locked	w
+TextBox	FontSize	Enum	FontSize	locked	w
+TextBox	LineHeight	float		locked	w
+TextBox	MaxVisibleGraphemes	int		locked	w
+TextBox	MultiLine	bool		locked	w
+TextBox	OpenTypeFeatures	string		locked	w
+TextBox	OpenTypeFeaturesError	string		locked	-
+TextBox	PlaceholderColor3	Color3		locked	w
+TextBox	PlaceholderText	string		locked	w
+TextBox	RichText	bool		locked	w
+TextBox	SelectionStart	int		locked	w
+TextBox	ShowNativeInput	bool		locked	w
+TextBox	Text	string		locked	w
+TextBox	TextBounds	Vector2		locked	-
+TextBox	TextColor	BrickColor		locked	w
+TextBox	TextColor3	Color3		locked	w
+TextBox	TextDirection	Enum	TextDirection	locked	w
+TextBox	TextEditable	bool		locked	w
+TextBox	TextFits	bool		locked	-
+TextBox	TextScaled	bool		locked	w
+TextBox	TextSize	float		locked	w
+TextBox	TextStrokeColor3	Color3		locked	w
+TextBox	TextStrokeTransparency	float		locked	w
+TextBox	TextTransparency	float		locked	w
+TextBox	TextTruncate	Enum	TextTruncate	locked	w
+TextBox	TextWrap	bool		locked	w
+TextBox	TextWrapped	bool		locked	w
+TextBox	TextXAlignment	Enum	TextXAlignment	locked	w
+TextBox	TextYAlignment	Enum	TextYAlignment	locked	w
+TextButton	ContentText	string		locked	-
+TextButton	Font	Enum	Font	locked	w
+TextButton	FontFace	Font		locked	w
+TextButton	FontSize	Enum	FontSize	locked	w
+TextButton	LineHeight	float		locked	w
+TextButton	LocalizedText	string		locked	-
+TextButton	MaxVisibleGraphemes	int		locked	w
+TextButton	OpenTypeFeatures	string		locked	w
+TextButton	OpenTypeFeaturesError	string		locked	-
+TextButton	RichText	bool		locked	w
+TextButton	Text	string		locked	w
+TextButton	TextBounds	Vector2		locked	-
+TextButton	TextColor	BrickColor		locked	w
+TextButton	TextColor3	Color3		locked	w
+TextButton	TextDirection	Enum	TextDirection	locked	w
+TextButton	TextFits	bool		locked	-
+TextButton	TextScaled	bool		locked	w
+TextButton	TextSize	float		locked	w
+TextButton	TextStrokeColor3	Color3		locked	w
+TextButton	TextStrokeTransparency	float		locked	w
+TextButton	TextTransparency	float		locked	w
+TextButton	TextTruncate	Enum	TextTruncate	locked	w
+TextButton	TextWrap	bool		locked	w
+TextButton	TextWrapped	bool		locked	w
+TextButton	TextXAlignment	Enum	TextXAlignment	locked	w
+TextButton	TextYAlignment	Enum	TextYAlignment	locked	w
+TextChannel	AddPlayersOnJoin	bool		locked	w
+TextChannel	DirectChatRequester	RefType	Player	locked	-
+TextChannelWindow	FontFace	Font		locked	w
+TextChannelWindow	Target	RefType	TextChannel	locked	locked
+TextChannelWindow	UseDefaultFont	bool		locked	w
+TextChatCommand	AutocompleteVisible	bool		locked	w
+TextChatCommand	Enabled	bool		locked	w
+TextChatCommand	PrimaryAlias	string		locked	w
+TextChatCommand	SecondaryAlias	string		locked	w
+TextChatMessage	BubbleChatMessageProperties	RefType	BubbleChatMessageProperties	locked	w
+TextChatMessage	ChatWindowMessageProperties	RefType	ChatWindowMessageProperties	locked	w
+TextChatMessage	MessageId	string		locked	w
+TextChatMessage	Metadata	string		locked	w
+TextChatMessage	PrefixText	string		locked	w
+TextChatMessage	Status	Enum	TextChatMessageStatus	locked	w
+TextChatMessage	Text	string		locked	w
+TextChatMessage	TextChannel	RefType	TextChannel	locked	w
+TextChatMessage	TextSource	RefType	TextSource	locked	w
+TextChatMessage	Timestamp	DateTime		locked	w
+TextChatMessage	Translation	string		locked	w
+TextChatMessageProperties	PrefixText	string		locked	w
+TextChatMessageProperties	Text	string		locked	w
+TextChatMessageProperties	Translation	string		locked	w
+TextChatService	ChatTranslationEnabled	bool		locked	-
+TextChatService	ChatVersion	Enum	ChatVersion	locked	-
+TextChatService	CreateDefaultCommands	bool		locked	-
+TextChatService	CreateDefaultTextChannels	bool		locked	-
+TextFilterTranslatedResult	SourceLanguage	string		locked	-
+TextFilterTranslatedResult	SourceText	RefType	TextFilterResult	locked	-
+TextGenerator	Seed	int		locked	locked
+TextGenerator	SystemPrompt	string		locked	locked
+TextGenerator	Temperature	float		locked	locked
+TextGenerator	TopP	float		locked	locked
+TextLabel	ContentText	string		locked	-
+TextLabel	Font	Enum	Font	locked	w
+TextLabel	FontFace	Font		locked	w
+TextLabel	FontSize	Enum	FontSize	locked	w
+TextLabel	LineHeight	float		locked	w
+TextLabel	LocalizedText	string		locked	-
+TextLabel	MaxVisibleGraphemes	int		locked	w
+TextLabel	OpenTypeFeatures	string		locked	w
+TextLabel	OpenTypeFeaturesError	string		locked	-
+TextLabel	RichText	bool		locked	w
+TextLabel	Text	string		locked	w
+TextLabel	TextBounds	Vector2		locked	-
+TextLabel	TextColor	BrickColor		locked	w
+TextLabel	TextColor3	Color3		locked	w
+TextLabel	TextDirection	Enum	TextDirection	locked	w
+TextLabel	TextFits	bool		locked	-
+TextLabel	TextScaled	bool		locked	w
+TextLabel	TextSize	float		locked	w
+TextLabel	TextStrokeColor3	Color3		locked	w
+TextLabel	TextStrokeTransparency	float		locked	w
+TextLabel	TextTransparency	float		locked	w
+TextLabel	TextTruncate	Enum	TextTruncate	locked	w
+TextLabel	TextWrap	bool		locked	w
+TextLabel	TextWrapped	bool		locked	w
+TextLabel	TextXAlignment	Enum	TextXAlignment	locked	w
+TextLabel	TextYAlignment	Enum	TextYAlignment	locked	w
+TextSource	CanSend	bool		locked	w
+TextSource	UserId	int64		locked	-
+TextSource	UserIdReplicated	int64		-	-
+Texture	OffsetStudsU	float		locked	w
+Texture	OffsetStudsV	float		locked	w
+Texture	StudsPerTileU	float		locked	w
+Texture	StudsPerTileV	float		locked	w
+Tool	CanBeDropped	bool		locked	w
+Tool	Enabled	bool		locked	w
+Tool	Grip	CoordinateFrame		locked	w
+Tool	GripForward	Vector3		locked	w
+Tool	GripPos	Vector3		locked	w
+Tool	GripRight	Vector3		locked	w
+Tool	GripUp	Vector3		locked	w
+Tool	ManualActivationOnly	bool		locked	w
+Tool	RequiresHandle	bool		locked	w
+Tool	ToolTip	string		locked	w
+Torque	RelativeTo	Enum	ActuatorRelativeTo	locked	w
+Torque	Torque	Vector3		locked	w
+TorsionSpringConstraint	Coils	float		locked	w
+TorsionSpringConstraint	CurrentAngle	float		locked	-
+TorsionSpringConstraint	Damping	float		locked	w
+TorsionSpringConstraint	LimitEnabled	bool		locked	w
+TorsionSpringConstraint	LimitsEnabled	bool		locked	w
+TorsionSpringConstraint	MaxAngle	float		locked	w
+TorsionSpringConstraint	MaxTorque	float		locked	w
+TorsionSpringConstraint	Radius	float		locked	w
+TorsionSpringConstraint	Restitution	float		locked	w
+TorsionSpringConstraint	Stiffness	float		locked	w
+Trail	Attachment0	RefType	Attachment	locked	w
+Trail	Attachment1	RefType	Attachment	locked	w
+Trail	Brightness	float		locked	w
+Trail	Color	ColorSequence		locked	w
+Trail	Enabled	bool		locked	w
+Trail	FaceCamera	bool		locked	w
+Trail	Lifetime	float		locked	w
+Trail	LightEmission	float		locked	w
+Trail	LightInfluence	float		locked	w
+Trail	LocalTransparencyModifier	float		locked	w
+Trail	MaxLength	float		locked	w
+Trail	MinLength	float		locked	w
+Trail	Texture	ContentId		locked	w
+Trail	TextureContent	Content		locked	locked
+Trail	TextureLength	float		locked	w
+Trail	TextureMode	Enum	TextureMode	locked	w
+Trail	Transparency	NumberSequence		locked	w
+Trail	WidthScale	NumberSequence		locked	w
+Translator	LocaleId	string		locked	-
+TremoloSoundEffect	Depth	float		locked	w
+TremoloSoundEffect	Duty	float		locked	w
+TremoloSoundEffect	Frequency	float		locked	w
+TriangleMeshPart	CollisionFidelity	Enum	CollisionFidelity	locked	-
+TriangleMeshPart	CollisionPrecision	float		locked	-
+TriangleMeshPart	FluidFidelity	Enum	FluidFidelity	locked	-
+TriangleMeshPart	MeshSize	Vector3		locked	-
+TrussPart	Style	Enum	Style	locked	w
+TrussPart	style	Enum	Style	-	-
+Tween	Instance	RefType	Instance	locked	-
+Tween	TweenInfo	TweenInfo		locked	-
+TweenBase	PlaybackState	Enum	PlaybackState	r	-
+UIAspectRatioConstraint	AspectRatio	float		locked	w
+UIAspectRatioConstraint	AspectType	Enum	AspectType	locked	w
+UIAspectRatioConstraint	DominantAxis	Enum	DominantAxis	locked	w
+UIBlur	Color	Color3		locked	w
+UIBlur	Enabled	bool		locked	w
+UIBlur	Strength	Enum	UIBlurStrength	locked	w
+UIBlur	Transparency	float		locked	w
+UICorner	BottomLeftRadius	UDim		locked	w
+UICorner	BottomRightRadius	UDim		locked	w
+UICorner	CornerRadius	UDim		locked	w
+UICorner	TopLeftRadius	UDim		locked	w
+UICorner	TopRightRadius	UDim		locked	w
+UIDragDetector	ActivatedCursorIcon	ContentId		locked	w
+UIDragDetector	ActivatedCursorIconContent	Content		locked	w
+UIDragDetector	BoundingBehavior	Enum	UIDragDetectorBoundingBehavior	locked	w
+UIDragDetector	BoundingUI	RefType	GuiBase2d	locked	w
+UIDragDetector	CursorIcon	ContentId		locked	w
+UIDragDetector	CursorIconContent	Content		locked	w
+UIDragDetector	DragAxis	Vector2		locked	w
+UIDragDetector	DragRelativity	Enum	UIDragDetectorDragRelativity	locked	w
+UIDragDetector	DragRotation	float		locked	w
+UIDragDetector	DragSpace	Enum	UIDragDetectorDragSpace	locked	w
+UIDragDetector	DragStyle	Enum	UIDragDetectorDragStyle	locked	w
+UIDragDetector	DragUDim2	UDim2		locked	w
+UIDragDetector	Enabled	bool		locked	w
+UIDragDetector	MaxDragAngle	float		locked	w
+UIDragDetector	MaxDragTranslation	UDim2		locked	w
+UIDragDetector	MinDragAngle	float		locked	w
+UIDragDetector	MinDragTranslation	UDim2		locked	w
+UIDragDetector	ReferenceUIInstance	RefType	GuiObject	locked	w
+UIDragDetector	ResponseStyle	Enum	UIDragDetectorResponseStyle	locked	w
+UIDragDetector	Selectable	bool		locked	locked
+UIDragDetector	SelectionModeDragSpeed	UDim2		locked	w
+UIDragDetector	SelectionModeRotateSpeed	float		locked	w
+UIDragDetector	UIDragSpeedAxisMapping	Enum	UIDragSpeedAxisMapping	locked	w
+UIFlexItem	FlexMode	Enum	UIFlexMode	locked	w
+UIFlexItem	GrowRatio	float		locked	w
+UIFlexItem	ItemLineAlignment	Enum	ItemLineAlignment	locked	w
+UIFlexItem	ShrinkRatio	float		locked	w
+UIGradient	Color	ColorSequence		locked	w
+UIGradient	Enabled	bool		locked	w
+UIGradient	Offset	Vector2		locked	w
+UIGradient	Rotation	float		locked	w
+UIGradient	Scale	float		locked	w
+UIGradient	TileMode	Enum	GradientTileMode	locked	w
+UIGradient	Transparency	NumberSequence		locked	w
+UIGradient	Type	Enum	GradientType	locked	w
+UIGridLayout	AbsoluteCellCount	Vector2		locked	-
+UIGridLayout	AbsoluteCellSize	Vector2		locked	-
+UIGridLayout	CellPadding	UDim2		locked	w
+UIGridLayout	CellSize	UDim2		locked	w
+UIGridLayout	FillDirectionMaxCells	int		locked	w
+UIGridLayout	StartCorner	Enum	StartCorner	locked	w
+UIGridStyleLayout	AbsoluteContentSize	Vector2		locked	-
+UIGridStyleLayout	FillDirection	Enum	FillDirection	locked	w
+UIGridStyleLayout	HorizontalAlignment	Enum	HorizontalAlignment	locked	w
+UIGridStyleLayout	SortOrder	Enum	SortOrder	locked	w
+UIGridStyleLayout	VerticalAlignment	Enum	VerticalAlignment	locked	w
+UIListLayout	HorizontalFlex	Enum	UIFlexAlignment	locked	w
+UIListLayout	HorizontalPadding	UDim		-	-
+UIListLayout	ItemLineAlignment	Enum	ItemLineAlignment	locked	w
+UIListLayout	Padding	UDim		locked	w
+UIListLayout	VerticalFlex	Enum	UIFlexAlignment	locked	w
+UIListLayout	VerticalPadding	UDim		-	-
+UIListLayout	Wraps	bool		locked	w
+UIPadding	PaddingBottom	UDim		locked	w
+UIPadding	PaddingLeft	UDim		locked	w
+UIPadding	PaddingRight	UDim		locked	w
+UIPadding	PaddingTop	UDim		locked	w
+UIPageLayout	Animated	bool		locked	w
+UIPageLayout	Circular	bool		locked	w
+UIPageLayout	CurrentPage	RefType	GuiObject	locked	-
+UIPageLayout	EasingDirection	Enum	EasingDirection	locked	w
+UIPageLayout	EasingStyle	Enum	EasingStyle	locked	w
+UIPageLayout	GamepadInputEnabled	bool		locked	w
+UIPageLayout	Padding	UDim		locked	w
+UIPageLayout	ScrollWheelInputEnabled	bool		locked	w
+UIPageLayout	TouchInputEnabled	bool		locked	w
+UIPageLayout	TweenTime	float		locked	w
+UIScale	Scale	float		locked	w
+UIShadow	BlurRadius	UDim		locked	w
+UIShadow	Color	Color3		locked	w
+UIShadow	Enabled	bool		locked	w
+UIShadow	Inset	bool		locked	w
+UIShadow	Mode	Enum	ApplyShadowMode	locked	w
+UIShadow	Offset	UDim2		locked	w
+UIShadow	ShowBehindParent	bool		locked	w
+UIShadow	Spread	UDim2		locked	w
+UIShadow	Transparency	float		locked	w
+UIShadow	ZIndex	int		locked	w
+UISizeConstraint	MaxSize	Vector2		locked	w
+UISizeConstraint	MinSize	Vector2		locked	w
+UIStroke	ApplyStrokeMode	Enum	ApplyStrokeMode	locked	w
+UIStroke	BorderOffset	UDim		locked	w
+UIStroke	BorderStrokePosition	Enum	BorderStrokePosition	locked	w
+UIStroke	Color	Color3		locked	w
+UIStroke	Enabled	bool		locked	w
+UIStroke	LineJoinMode	Enum	LineJoinMode	locked	w
+UIStroke	StrokeSizingMode	Enum	StrokeSizingMode	locked	w
+UIStroke	Thickness	float		locked	w
+UIStroke	Transparency	float		locked	w
+UIStroke	ZIndex	int		locked	w
+UITableLayout	FillEmptySpaceColumns	bool		locked	w
+UITableLayout	FillEmptySpaceRows	bool		locked	w
+UITableLayout	MajorAxis	Enum	TableMajorAxis	locked	w
+UITableLayout	Padding	UDim2		locked	w
+UITextSizeConstraint	MaxTextSize	int		locked	w
+UITextSizeConstraint	MinTextSize	int		locked	w
+UniversalConstraint	LimitsEnabled	bool		locked	w
+UniversalConstraint	MaxAngle	float		locked	w
+UniversalConstraint	Radius	float		locked	w
+UniversalConstraint	Restitution	float		locked	w
+UserInputService	AccelerometerEnabled	bool		locked	-
+UserInputService	GamepadEnabled	bool		locked	-
+UserInputService	GyroscopeEnabled	bool		locked	-
+UserInputService	KeyboardEnabled	bool		locked	-
+UserInputService	ModalEnabled	bool		locked	w
+UserInputService	MouseBehavior	Enum	MouseBehavior	locked	w
+UserInputService	MouseDeltaSensitivity	float		locked	w
+UserInputService	MouseEnabled	bool		locked	-
+UserInputService	MouseIcon	ContentId		locked	w
+UserInputService	MouseIconContent	Content		locked	w
+UserInputService	MouseIconEnabled	bool		locked	w
+UserInputService	OnScreenKeyboardPosition	Vector2		locked	-
+UserInputService	OnScreenKeyboardSize	Vector2		locked	-
+UserInputService	OnScreenKeyboardVisible	bool		locked	-
+UserInputService	PreferredInput	Enum	PreferredInput	locked	-
+UserInputService	TouchEnabled	bool		locked	-
+UserInputService	UserHeadCFrame	CoordinateFrame		locked	-
+UserInputService	VREnabled	bool		locked	-
+VRService	AutomaticScaling	Enum	VRScaling	locked	locked
+VRService	AvatarGestures	bool		locked	locked
+VRService	ControllerModels	Enum	VRControllerModelMode	locked	locked
+VRService	FadeOutViewOnCollision	bool		locked	w
+VRService	GuiInputUserCFrame	Enum	UserCFrame	locked	locked
+VRService	LaserPointer	Enum	VRLaserPointerMode	locked	locked
+VRService	ThirdPersonFollowCamEnabled	bool		locked	-
+VRService	VREnabled	bool		locked	-
+ValueCurve	Length	int		locked	-
+ValueCurve	ValueType	string		locked	-
+ValueCurve	ValuesAndTimes	BinaryString		-	-
+Vector3Value	Value	Vector3		r	w
+VectorForce	ApplyAtCenterOfMass	bool		locked	w
+VectorForce	Force	Vector3		locked	w
+VectorForce	RelativeTo	Enum	ActuatorRelativeTo	locked	w
+VehicleSeat	AreHingesDetected	int		locked	-
+VehicleSeat	Disabled	bool		locked	w
+VehicleSeat	HeadsUpDisplay	bool		locked	w
+VehicleSeat	MaxSpeed	float		locked	w
+VehicleSeat	Occupant	RefType	Humanoid	locked	-
+VehicleSeat	Steer	int		locked	w
+VehicleSeat	SteerFloat	float		locked	w
+VehicleSeat	Throttle	int		locked	w
+VehicleSeat	ThrottleFloat	float		locked	w
+VehicleSeat	Torque	float		locked	w
+VehicleSeat	TurnSpeed	float		locked	w
+VelocityMotor	CurrentAngle	float		locked	w
+VelocityMotor	DesiredAngle	float		locked	w
+VelocityMotor	Hole	RefType	Hole	locked	w
+VelocityMotor	MaxVelocity	float		locked	w
+VideoCapture	TimeLength	double		locked	-
+VideoDisplay	ResampleMode	Enum	ResamplerMode	locked	w
+VideoDisplay	ScaleType	Enum	ScaleType	locked	w
+VideoDisplay	TileSize	UDim2		locked	w
+VideoDisplay	VideoColor3	Color3		locked	w
+VideoDisplay	VideoRectOffset	Vector2		locked	w
+VideoDisplay	VideoRectSize	Vector2		locked	w
+VideoDisplay	VideoTransparency	float		locked	w
+VideoFrame	IsLoaded	bool		locked	-
+VideoFrame	Looped	bool		locked	w
+VideoFrame	Playing	bool		locked	w
+VideoFrame	PlayingReplicating	bool		-	-
+VideoFrame	Resolution	Vector2		locked	-
+VideoFrame	RollOffMaxDistance	float		locked	locked
+VideoFrame	RollOffMinDistance	float		locked	locked
+VideoFrame	RollOffMode	Enum	RollOffMode	locked	locked
+VideoFrame	TimeLength	double		locked	-
+VideoFrame	TimePosition	double		locked	w
+VideoFrame	TimePositionReplicating	double		-	-
+VideoFrame	Video	ContentId		locked	w
+VideoFrame	VideoContent	Content		locked	w
+VideoFrame	Volume	float		locked	w
+VideoPlayer	AutoLoadInStudio	bool		-	-
+VideoPlayer	AutoPlayInStudio	bool		-	-
+VideoPlayer	IsLoaded	bool		locked	-
+VideoPlayer	IsPlaying	bool		locked	-
+VideoPlayer	Looping	bool		locked	locked
+VideoPlayer	PlaybackSpeed	float		locked	locked
+VideoPlayer	PlayingReplicating	bool		-	-
+VideoPlayer	Resolution	Vector2		locked	-
+VideoPlayer	TimeLength	double		locked	-
+VideoPlayer	TimePosition	double		locked	locked
+VideoPlayer	VideoContent	Content		locked	locked
+VideoPlayer	Volume	float		locked	locked
+VideoSampler	TimeLength	double		locked	-
+VideoSampler	VideoContent	Content		locked	-
+ViewportFrame	Ambient	Color3		locked	w
+ViewportFrame	CameraCFrame	CoordinateFrame		-	-
+ViewportFrame	CameraFieldOfView	float		-	-
+ViewportFrame	CurrentCamera	RefType	Camera	locked	w
+ViewportFrame	ImageColor3	Color3		locked	w
+ViewportFrame	ImageTransparency	float		locked	w
+ViewportFrame	LightColor	Color3		locked	w
+ViewportFrame	LightDirection	Vector3		locked	w
+WebStreamClient	ConnectionState	Enum	WebStreamClientState	locked	-
+WeldConstraint	Active	bool		locked	-
+WeldConstraint	CFrame0	CoordinateFrame		-	-
+WeldConstraint	CFrame1	CoordinateFrame		-	-
+WeldConstraint	Enabled	bool		locked	w
+WeldConstraint	Part0	RefType	BasePart	locked	w
+WeldConstraint	Part0Internal	RefType	BasePart	-	-
+WeldConstraint	Part1	RefType	BasePart	locked	w
+WeldConstraint	Part1Internal	RefType	BasePart	-	-
+WeldConstraint	State	int		-	-
+Wire	Connected	bool		locked	-
+Wire	SourceInstance	RefType	Instance	locked	w
+Wire	SourceName	string		locked	w
+Wire	TargetInstance	RefType	Instance	locked	w
+Wire	TargetName	string		locked	w
+WireframeHandleAdornment	Scale	Vector3		locked	w
+WireframeHandleAdornment	Thickness	float		locked	w
+Workspace	AirDensity	float		locked	locked
+Workspace	AirTurbulenceIntensity	float		locked	locked
+Workspace	AllowThirdPartySales	bool		locked	locked
+Workspace	AuthorityMode	Enum	AuthorityMode	locked	-
+Workspace	AvatarUnificationMode	Enum	AvatarUnificationMode	-	-
+Workspace	ClientAnimatorThrottling	Enum	ClientAnimatorThrottlingMode	locked	locked
+Workspace	CollisionGroups	string		-	-
+Workspace	CurrentCamera	RefType	Camera	locked	locked
+Workspace	DataModelPlaceVersion	int		-	-
+Workspace	DistributedGameTime	double		locked	locked
+Workspace	EnableSLIMAvatars	Enum	RolloutState	-	-
+Workspace	ExpandedTerrain	Enum	RolloutState	-	-
+Workspace	ExplicitAutoJoints	bool		-	-
+Workspace	FallHeightEnabled	bool		locked	-
+Workspace	FallenPartsDestroyHeight	float		locked	-
+Workspace	FilteringEnabled	bool		locked	-
+Workspace	FluidForces	Enum	FluidForces	-	-
+Workspace	GlobalWind	Vector3		locked	locked
+Workspace	Gravity	float		locked	locked
+Workspace	IKControlConstraintSupport	Enum	IKControlConstraintSupport	-	-
+Workspace	ImprovedPhysicsReplication	Enum	RolloutState	-	-
+Workspace	InsertPoint	Vector3		r	w
+Workspace	InterpolationThrottling	Enum	InterpolationThrottlingMode	locked	-
+Workspace	LayeredClothingCacheOptimizations	Enum	RolloutState	-	-
+Workspace	MapTVRemoteToGamepadKeycodes	Enum	RolloutState	-	-
+Workspace	MeshPartHeadsAndAccessories	Enum	MeshPartHeadsAndAccessories	-	-
+Workspace	MeshStreamingAndImprovedLods	Enum	RolloutState	-	-
+Workspace	ModelStreamingBehavior	Enum	ModelStreamingBehavior	-	-
+Workspace	NextGenerationReplication	Enum	RolloutState	-	-
+Workspace	ParticlesUseDynamicWind	Enum	RolloutState	-	-
+Workspace	PathfindingUseImprovedSearch	Enum	PathfindingUseImprovedSearch	-	-
+Workspace	PhysicsSteppingMethod	Enum	PhysicsSteppingMethod	-	-
+Workspace	PlayerCharacterDestroyBehavior	Enum	PlayerCharacterDestroyBehavior	-	-
+Workspace	RejectCharacterDeletions	Enum	RejectCharacterDeletions	-	-
+Workspace	RenderingCacheOptimizations	Enum	RenderingCacheOptimizationMode	-	-
+Workspace	ReplicateInstanceDestroySetting	Enum	ReplicateInstanceDestroySetting	-	-
+Workspace	Retargeting	Enum	AnimatorRetargetingMode	locked	locked
+Workspace	SandboxedInstanceMode	Enum	SandboxedInstanceMode	-	-
+Workspace	SignalBehavior	Enum	SignalBehavior	-	-
+Workspace	SignalBehavior2	Enum	SignalBehavior	-	-
+Workspace	StreamingEnabled	bool		r	-
+Workspace	StreamingPauseMode	Enum	StreamingPauseMode	-	-
+Workspace	Terrain	RefType	Terrain	r	-
+Workspace	TerrainWeldsFixed	bool		-	-
+Workspace	TouchEventsUseCollisionGroups	Enum	RolloutState	-	-
+Workspace	TouchesUseCollisionGroups	bool		-	-
+Workspace	UseFixedSimulation	Enum	RolloutState	-	-
+Workspace	UseNewLuauTypeSolver	Enum	RolloutState	-	-
+Workspace	ValidateEnabledProximityPrompt	Enum	RolloutState	-	-
+WorldModel	UseWorkspaceCollisionGroups	bool		locked	w
+WrapLayer	AutoSkin	Enum	WrapLayerAutoSkin	locked	w
+WrapLayer	BindOffset	CoordinateFrame		locked	-
+WrapLayer	Color	Color3		-	-
+WrapLayer	DebugMode	Enum	WrapLayerDebugMode	-	-
+WrapLayer	Enabled	bool		locked	w
+WrapLayer	NonUniformScaleContent	Content		locked	locked
+WrapLayer	Order	int		locked	w
+WrapLayer	Puffiness	float		locked	w
+WrapLayer	ReferenceMeshContent	Content		locked	-
+WrapLayer	ReferenceMeshId	ContentId		locked	-
+WrapLayer	ReferenceOrigin	CoordinateFrame		locked	-
+WrapLayer	ReferenceOriginWorld	CoordinateFrame		locked	-
+WrapLayer	RotateUniformScaleContent	Content		locked	locked
+WrapLayer	ShrinkFactor	float		locked	-
+WrapLayer	TargetShaping	float		locked	locked
+WrapLayer	UniformScaleContent	Content		locked	locked
+WrapTarget	Color	Color3		-	-
+WrapTarget	DebugMode	Enum	WrapTargetDebugMode	-	-
+WrapTarget	Stiffness	float		locked	-
+WrapTextureTransfer	ReferenceCageMeshContent	Content		locked	w
+WrapTextureTransfer	UVMaxBound	Vector2		locked	w
+WrapTextureTransfer	UVMinBound	Vector2		locked	w

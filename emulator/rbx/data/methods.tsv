@@ -1,0 +1,2414 @@
+method	AccessoryDescription	GetAppliedInstance	Call=AvatarAppearance
+method	Actor	BindToMessage	Call=Basic;CallParallel=Basic
+method	Actor	BindToMessageParallel	Call=Basic;CallParallel=Basic
+method	Actor	SendMessage	Call=Basic;CallParallel=Basic
+method	AdGui	GetSingleReportAdInfo	
+method	AdGui	HandleLuaUIEvent	
+method	AdGui	forwardStateToLuaUI	
+method	AdService	CompleteRewardedVideoGrant	
+method	AdService	CreateAdRewardFromDevProductId	Call=Monetization
+method	AdService	GetAdTeleportInfo	
+method	AdService	GetReportAdInfo	
+method	AdService	GetUniversalAppAdsEligibility	
+method	AdService	HandleWhyThisAdClicked	
+method	AdService	HideEudsaDisclosure	
+method	AdService	IsAdLoaded	
+method	AdService	OnDemandVideoCompleteFromUI	
+method	AdService	PlayRewardedVideoAdOnClient	
+method	AdService	RegisterDisclosureButton	Call=Monetization
+method	AdService	RegisterImpressionSource	Call=Monetization
+method	AdService	ReturnToPublisherExperience	
+method	AdService	SetAdGuiInteractivityHandlerInitialized	
+method	AdService	ShowVideoAd	Call=Monetization
+method	AdService	SubmitAdNotification	
+method	AdService	UnregisterAdOpportunity	Call=Monetization
+method	AdService	GetAdAvailabilityNowAsync	Call=Monetization
+method	AdService	GetAdAvailabilityNowForUniverseAsync	
+method	AdService	GetCampaignEligibilityAsync	Call=Monetization
+method	AdService	RegisterAdOpportunityAsync	Call=Monetization
+method	AdService	ShowRewardedVideoAdAsync	Call=UI | Monetization
+method	AdService	ShowRewardedVideoAdAtClientAsync	
+method	AnalyticsService	FireCustomEvent	Call=Basic
+method	AnalyticsService	FireEvent	Call=Basic
+method	AnalyticsService	FireInGameEconomyEvent	Call=Basic
+method	AnalyticsService	FireLogEvent	Call=Basic
+method	AnalyticsService	FirePlayerProgressionEvent	Call=Basic
+method	AnalyticsService	GetDurationLoggerTimestamp	
+method	AnalyticsService	LogCustomEvent	Call=Basic
+method	AnalyticsService	LogEconomyEvent	Call=Basic
+method	AnalyticsService	LogFunnelStepEvent	Call=Basic
+method	AnalyticsService	LogJourneyEvent	Call=Basic
+method	AnalyticsService	LogOnboardingFunnelStepEvent	Call=Basic
+method	AnalyticsService	LogProgressionCompleteEvent	Call=Basic
+method	AnalyticsService	LogProgressionEvent	Call=Basic
+method	AnalyticsService	LogProgressionFailEvent	Call=Basic
+method	AnalyticsService	LogProgressionStartEvent	Call=Basic
+method	AnalyticsService	GetPlayerSegmentsAsync	Call=Basic
+method	AnimationClipProvider	GetAnimatedImageClipsChangedSignal	
+method	AnimationClipProvider	GetAnimationClip	
+method	AnimationClipProvider	GetAnimationClipById	
+method	AnimationClipProvider	GetAnimationNodeDefinition	
+method	AnimationClipProvider	GetAnimationNodeTypes	
+method	AnimationClipProvider	GetAnimationValueNodeDefinition	
+method	AnimationClipProvider	GetAnimationValueNodeTypes	
+method	AnimationClipProvider	GetMemStats	
+method	AnimationClipProvider	RegisterActiveAnimationClip	Call=Animation
+method	AnimationClipProvider	RegisterAnimationClip	Call=Animation
+method	AnimationClipProvider	AddAnimatedImageClipAsync	
+method	AnimationClipProvider	GetAnimatedImageClipFramesAsync	
+method	AnimationClipProvider	GetAnimatedImageClipsAsync	
+method	AnimationClipProvider	GetAnimatedImageFrameIndexAtTimeAsync	
+method	AnimationClipProvider	GetAnimationClipAsync	Call=Animation
+method	AnimationClipProvider	GetAnimations	Call=Animation
+method	AnimationClipProvider	GetAnimationsAsync	Call=Animation
+method	AnimationClipProvider	GetClipEvaluatorAsync	Call=Animation
+method	AnimationClipProvider	ReloadAnimationClipAsync	
+method	AnimationController	GetPlayingAnimationTracks	Call=Animation
+method	AnimationController	LoadAnimation	Call=Animation
+method	AnimationFromVideoCreatorService	CreateJob	
+method	AnimationFromVideoCreatorService	DownloadJobResult	
+method	AnimationFromVideoCreatorService	FullProcess	
+method	AnimationFromVideoCreatorService	GetJobStatus	
+method	AnimationNodeDefinition	AddInputPin	Call=Animation
+method	AnimationNodeDefinition	GetOrderedInputPinNames	Call=Animation
+method	AnimationNodeDefinition	RemoveInputPin	Call=Animation
+method	AnimationNodeDefinition	SetOrderedInputPinNames	Call=Animation
+method	AnimationRigData	Dump	
+method	AnimationRigData	GetLabels	
+method	AnimationRigData	GetNames	
+method	AnimationRigData	GetParents	
+method	AnimationRigData	GetPostTransforms	
+method	AnimationRigData	GetPreTransforms	
+method	AnimationRigData	GetTransforms	
+method	AnimationRigData	Inspect	
+method	AnimationRigData	IsValidR15	
+method	AnimationRigData	IsValidR15Plus	
+method	AnimationRigData	LoadFromModel	
+method	AnimationTrack	AdjustSpeed	Call=Animation
+method	AnimationTrack	AdjustWeight	Call=Animation
+method	AnimationTrack	GetDebugData	
+method	AnimationTrack	GetMarkerReachedSignal	Call=Animation
+method	AnimationTrack	GetParameter	Call=Animation
+method	AnimationTrack	GetParameterDefaults	Call=Animation
+method	AnimationTrack	GetTargetInstance	Call=Animation
+method	AnimationTrack	GetTargetNames	Call=Animation
+method	AnimationTrack	GetTimeOfKeyframe	Call=Animation
+method	AnimationTrack	Play	Call=Animation
+method	AnimationTrack	ResetGraph	
+method	AnimationTrack	SetParameter	Call=Animation
+method	AnimationTrack	SetTargetInstance	Call=Animation
+method	AnimationTrack	Stop	Call=Animation
+method	AnimationTrack	UpdateGraphNodeDefinition	
+method	AnimationTrack	UpdateGraphNodeProperty	
+method	Animator	ApplyJointVelocities	Call=Animation
+method	Animator	GetPlayingAnimationTracks	Call=Animation
+method	Animator	GetPlayingAnimationTracksCoreScript	
+method	Animator	GetTrackByAnimationId	Call=Animation
+method	Animator	LoadAnimation	Call=Animation
+method	Animator	LoadAnimationCoreScript	
+method	Animator	LoadStreamAnimation	
+method	Animator	LoadStreamAnimationForSelfieView_deprecated	
+method	Animator	LoadStreamAnimationV2	
+method	Animator	RegisterEvaluationParallelCallback	Call=Animation
+method	Animator	StepAnimations	
+method	Animator	StepAnimationsInternal	
+method	Animator	SynchronizeWith	
+method	Annotation	GetRequests	
+method	Annotation	GetStringUniqueId	
+method	Annotation	IsThreadParent	
+method	AssetService	CreateEditableImage	Call=DynamicGeneration
+method	AssetService	CreateEditableMesh	Call=DynamicGeneration
+method	AssetService	DeserializeInstance	
+method	AssetService	GetOpaqueContentMetadataMap	
+method	AssetService	CachePartOperationsAsync	
+method	AssetService	CanEditAssetAsync	
+method	AssetService	ComposeDecalAsync	Call=
+method	AssetService	CreateAssetAsync	Call=AssetCreateUpdate
+method	AssetService	CreateAssetVersionAsync	Call=AssetCreateUpdate
+method	AssetService	CreateDataModelContentAsync	Call=DynamicGeneration
+method	AssetService	CreateDecalAsync	Call=Basic
+method	AssetService	CreateEditableImageAsync	Call=AssetRead
+method	AssetService	CreateEditableImageFromDownloadAsync	
+method	AssetService	CreateEditableMeshAsync	Call=AssetRead
+method	AssetService	CreateMeshPartAsync	Call=Basic
+method	AssetService	CreatePlaceAsync	Call=AssetCreateUpdate
+method	AssetService	CreatePlaceInPlayerInventoryAsync	Call=AssetCreateUpdate
+method	AssetService	CreateSurfaceAppearanceAsync	Call=Basic
+method	AssetService	CreateTextContentAsync	
+method	AssetService	CreateTextureAsync	Call=Basic
+method	AssetService	FetchAssetWithFormat	
+method	AssetService	GetAssetIdsForPackage	Call=AssetRead
+method	AssetService	GetAssetIdsForPackageAsync	Call=AssetRead
+method	AssetService	GetAudioMetadataAsync	Call=AssetRead
+method	AssetService	GetBundleDetailsAsync	Call=AssetRead
+method	AssetService	GetCreatorAssetID	Call=AssetRead
+method	AssetService	GetGamePlacesAsync	Call=AssetRead
+method	AssetService	GetLatestVersionUriAsync	Call=AssetRead
+method	AssetService	LoadAssetAsync	Call=LoadUnownedAsset
+method	AssetService	PromptCreatePlatformContentAsync	Call=AssetCreateUpdate
+method	AssetService	PromptImportAnimationClipFromVideoAsync	Call=AssetManagement
+method	AssetService	ReadTextContentAsync	
+method	AssetService	SavePlaceAsync	Call=AssetCreateUpdate
+method	AssetService	SearchAudio	Call=AssetRead
+method	AssetService	SearchAudioAsync	Call=AssetRead
+method	Attachment	GetAxis	Call=Basic
+method	Attachment	GetConstraints	Call=Basic
+method	Attachment	GetSecondaryAxis	Call=Basic
+method	Attachment	SetAxis	Call=Basic
+method	Attachment	SetSecondaryAxis	Call=Basic
+method	AudioAnalyzer	GetConnectedWires	Call=Audio
+method	AudioAnalyzer	GetInputPins	Call=Audio
+method	AudioAnalyzer	GetOutputPins	Call=Audio
+method	AudioAnalyzer	GetSpectrum	Call=Audio
+method	AudioChannelMixer	GetConnectedWires	Call=Audio
+method	AudioChannelMixer	GetInputPins	Call=Audio
+method	AudioChannelMixer	GetOutputPins	Call=Audio
+method	AudioChannelSplitter	GetConnectedWires	Call=Audio
+method	AudioChannelSplitter	GetInputPins	Call=Audio
+method	AudioChannelSplitter	GetOutputPins	Call=Audio
+method	AudioChorus	GetConnectedWires	Call=Audio
+method	AudioChorus	GetInputPins	Call=Audio
+method	AudioChorus	GetOutputPins	Call=Audio
+method	AudioCompressor	GetConnectedWires	Call=Audio
+method	AudioCompressor	GetInputPins	Call=Audio
+method	AudioCompressor	GetOutputPins	Call=Audio
+method	AudioDeviceInput	GetConnectedWires	Call=Audio | Input
+method	AudioDeviceInput	GetInputPins	Call=Audio | Input
+method	AudioDeviceInput	GetOutputPins	Call=Audio | Input
+method	AudioDeviceInput	GetUserIdAccessList	Call=Audio | Input
+method	AudioDeviceInput	SetUserIdAccessList	Call=Audio | Input
+method	AudioDeviceOutput	GetConnectedWires	Call=Audio
+method	AudioDeviceOutput	GetInputPins	Call=Audio
+method	AudioDeviceOutput	GetOutputPins	Call=Audio
+method	AudioDistortion	GetConnectedWires	Call=Audio
+method	AudioDistortion	GetInputPins	Call=Audio
+method	AudioDistortion	GetOutputPins	Call=Audio
+method	AudioEcho	GetConnectedWires	Call=Audio
+method	AudioEcho	GetInputPins	Call=Audio
+method	AudioEcho	GetOutputPins	Call=Audio
+method	AudioEcho	Reset	
+method	AudioEmitter	GetAngleAttenuation	Call=Audio
+method	AudioEmitter	GetAudibilityFor	Call=Audio
+method	AudioEmitter	GetConnectedWires	Call=Audio
+method	AudioEmitter	GetDistanceAttenuation	Call=Audio
+method	AudioEmitter	GetInputPins	Call=Audio
+method	AudioEmitter	GetInteractingListeners	Call=Audio
+method	AudioEmitter	GetOutputPins	Call=Audio
+method	AudioEmitter	GetWorldCFrame	
+method	AudioEmitter	SetAngleAttenuation	Call=Audio
+method	AudioEmitter	SetDistanceAttenuation	Call=Audio
+method	AudioEqualizer	GetConnectedWires	Call=Audio
+method	AudioEqualizer	GetInputPins	Call=Audio
+method	AudioEqualizer	GetOutputPins	Call=Audio
+method	AudioFader	GetConnectedWires	Call=Audio
+method	AudioFader	GetInputPins	Call=Audio
+method	AudioFader	GetOutputPins	Call=Audio
+method	AudioFilter	GetConnectedWires	Call=Audio
+method	AudioFilter	GetGainAt	Call=Audio
+method	AudioFilter	GetInputPins	Call=Audio
+method	AudioFilter	GetOutputPins	Call=Audio
+method	AudioFlanger	GetConnectedWires	Call=Audio
+method	AudioFlanger	GetInputPins	Call=Audio
+method	AudioFlanger	GetOutputPins	Call=Audio
+method	AudioGate	GetConnectedWires	Call=Audio
+method	AudioGate	GetInputPins	Call=Audio
+method	AudioGate	GetOutputPins	Call=Audio
+method	AudioGate	Reset	
+method	AudioLimiter	GetConnectedWires	Call=Audio
+method	AudioLimiter	GetInputPins	Call=Audio
+method	AudioLimiter	GetOutputPins	Call=Audio
+method	AudioListener	GetAngleAttenuation	Call=Audio
+method	AudioListener	GetAudibilityFor	Call=Audio
+method	AudioListener	GetConnectedWires	Call=Audio
+method	AudioListener	GetDistanceAttenuation	Call=Audio
+method	AudioListener	GetInputPins	Call=Audio
+method	AudioListener	GetInteractingEmitters	Call=Audio
+method	AudioListener	GetOutputPins	Call=Audio
+method	AudioListener	GetWorldCFrame	
+method	AudioListener	Reset	
+method	AudioListener	SetAngleAttenuation	Call=Audio
+method	AudioListener	SetDistanceAttenuation	Call=Audio
+method	AudioPitchShifter	GetConnectedWires	Call=Audio
+method	AudioPitchShifter	GetInputPins	Call=Audio
+method	AudioPitchShifter	GetOutputPins	Call=Audio
+method	AudioPlayer	Cancel	Call=Audio
+method	AudioPlayer	GetConnectedWires	Call=Audio
+method	AudioPlayer	GetInputPins	Call=Audio
+method	AudioPlayer	GetOutputPins	Call=Audio
+method	AudioPlayer	GetPlaybackState	
+method	AudioPlayer	Play	Call=Audio
+method	AudioPlayer	Stop	Call=Audio
+method	AudioPlayer	GetWaveformAsync	Call=Audio
+method	AudioRecorder	Clear	Call=Audio
+method	AudioRecorder	GetConnectedWires	Call=Audio
+method	AudioRecorder	GetInputPins	Call=Audio
+method	AudioRecorder	GetOutputPins	Call=Audio
+method	AudioRecorder	GetTemporaryContent	Call=Audio
+method	AudioRecorder	Stop	Call=Audio
+method	AudioRecorder	CanRecordAsync	Call=Audio
+method	AudioRecorder	GetUnrecordableInstancesAsync	Call=Audio
+method	AudioRecorder	RecordAsync	Call=Audio
+method	AudioReverb	GetConnectedWires	Call=Audio
+method	AudioReverb	GetInputPins	Call=Audio
+method	AudioReverb	GetOutputPins	Call=Audio
+method	AudioReverb	Reset	
+method	AudioSpeechToText	GetConnectedWires	Call=Audio
+method	AudioSpeechToText	GetInputPins	Call=Audio
+method	AudioSpeechToText	GetOutputPins	Call=Audio
+method	AudioStreamReader	GetConnectedWires	Call=Audio
+method	AudioStreamReader	GetInputPins	Call=Audio
+method	AudioStreamReader	GetOutputPins	Call=Audio
+method	AudioStreamReader	Peek	Call=Audio;CallParallel=Audio
+method	AudioStreamReader	Read	Call=Audio;CallParallel=Audio
+method	AudioStreamWriter	GetConnectedWires	Call=Audio
+method	AudioStreamWriter	GetInputPins	Call=Audio
+method	AudioStreamWriter	GetOutputPins	Call=Audio
+method	AudioStreamWriter	Space	Call=Audio;CallParallel=Audio
+method	AudioStreamWriter	Write	Call=Audio;CallParallel=Audio
+method	AudioTextToSpeech	GetConnectedWires	Call=Audio
+method	AudioTextToSpeech	GetInputPins	Call=Audio
+method	AudioTextToSpeech	GetOutputPins	Call=Audio
+method	AudioTextToSpeech	Pause	Call=Audio
+method	AudioTextToSpeech	Play	Call=Audio
+method	AudioTextToSpeech	Unload	Call=Audio
+method	AudioTextToSpeech	GetWaveformAsync	Call=Audio
+method	AudioTextToSpeech	LoadAsync	Call=Audio
+method	AudioTextToSpeech	LoadPlatformAsync	
+method	AudioTremolo	GetConnectedWires	Call=Audio
+method	AudioTremolo	GetInputPins	Call=Audio
+method	AudioTremolo	GetOutputPins	Call=Audio
+method	AudioWindSynthesizer	GetConnectedWires	Call=Audio
+method	AudioWindSynthesizer	GetInputPins	Call=Audio
+method	AudioWindSynthesizer	GetOutputPins	Call=Audio
+method	AuroraScriptService	FindBinding	Call=Basic;CallParallel=Basic
+method	AuroraScriptService	FindBindings	Call=Basic;CallParallel=Basic
+method	AuroraScriptService	GetAllCollections	Call=Basic
+method	AuroraScriptService	GetLocalFrameId	Call=Basic;CallParallel=Basic
+method	AuroraScriptService	SendMessage	Call=Basic;CallParallel=Basic
+method	AuroraScriptService	getBehaviorObjects	
+method	AuroraScriptService	getBehaviors	Call=Basic
+method	AuroraScriptService	getBehaviorsForInstance	Call=Basic
+method	AuroraScriptService	getInstancesForBehavior	Call=Basic
+method	AvatarAccessoryRules	willRemoveAccessory	
+method	AvatarClothingRules	WillLimitLayeredAccessoryAsync	
+method	AvatarCreationService	DeserializeAvatarModel	
+method	AvatarCreationService	GetValidationRules	Call=
+method	AvatarCreationService	HandleSelfieConsentResult	
+method	AvatarCreationService	HandleSelfieQRResult	
+method	AvatarCreationService	AutoSetupAvatarAsync	Call=DynamicGeneration
+method	AvatarCreationService	CreateCageMeshPartsWithScaleForExportAsync	
+method	AvatarCreationService	GenerateAvatar2DPreviewAsync	Call=DynamicGeneration
+method	AvatarCreationService	GenerateAvatarAsync	Call=DynamicGeneration
+method	AvatarCreationService	GetBatchTokenDetailsAsync	Call=Monetization
+method	AvatarCreationService	LoadAvatar2DPreviewAsync	Call=DynamicGeneration
+method	AvatarCreationService	LoadGeneratedAvatarAsync	Call=DynamicGeneration
+method	AvatarCreationService	PrepareAvatarForPreviewAsync	Call=AvatarAppearance
+method	AvatarCreationService	PromptCreateAvatarAssetAsync	Call=
+method	AvatarCreationService	PromptCreateAvatarAsync	Call=AssetCreateUpdate | Monetization
+method	AvatarCreationService	PromptCreateMakeupAsync	Call=AssetCreateUpdate | Monetization
+method	AvatarCreationService	PromptSelectAvatarGenerationImageAsync	Call=SensitiveInput
+method	AvatarCreationService	RequestAvatarGenerationSessionAsync	Call=DynamicGeneration
+method	AvatarCreationService	ValidateUGCAccessoryAsync	Call=
+method	AvatarCreationService	ValidateUGCBodyPartAsync	Call=
+method	AvatarCreationService	ValidateUGCFullBodyAsync	Call=
+method	AvatarEditorService	BustAvatarFetchCache	
+method	AvatarEditorService	GetAccessoryType	Call=
+method	AvatarEditorService	NoPromptApplyProfileConfiguration	
+method	AvatarEditorService	NoPromptCreateOutfit	
+method	AvatarEditorService	NoPromptDeleteOutfit	
+method	AvatarEditorService	NoPromptRenameOutfit	
+method	AvatarEditorService	NoPromptSaveAvatar	
+method	AvatarEditorService	NoPromptSaveAvatarThumbnailCustomization	
+method	AvatarEditorService	NoPromptSetFavorite	
+method	AvatarEditorService	NoPromptUpdateOutfit	
+method	AvatarEditorService	PerformCreateOutfitWithDescription	
+method	AvatarEditorService	PerformDeleteOutfit	
+method	AvatarEditorService	PerformRenameOutfit	
+method	AvatarEditorService	PerformSaveAvatarWithDescription	
+method	AvatarEditorService	PerformSetFavorite	
+method	AvatarEditorService	PerformUpdateOutfit	
+method	AvatarEditorService	PromptAllowInventoryReadAccess	Call=Players | AssetRead
+method	AvatarEditorService	PromptCreateOutfit	Call=Players | PlatformAvatarEditing
+method	AvatarEditorService	PromptDeleteOutfit	Call=Players | PlatformAvatarEditing
+method	AvatarEditorService	PromptRenameOutfit	Call=Players | PlatformAvatarEditing
+method	AvatarEditorService	PromptSaveAvatar	Call=Players | PlatformAvatarEditing
+method	AvatarEditorService	PromptSetFavorite	Call=Players | PlatformAvatarEditing
+method	AvatarEditorService	PromptUpdateOutfit	Call=Players | PlatformAvatarEditing
+method	AvatarEditorService	SetAllowInventoryReadAccess	
+method	AvatarEditorService	SignalCreateOutfitFailed	
+method	AvatarEditorService	SignalCreateOutfitPermissionDenied	
+method	AvatarEditorService	SignalDeleteOutfitFailed	
+method	AvatarEditorService	SignalDeleteOutfitPermissionDenied	
+method	AvatarEditorService	SignalRenameOutfitFailed	
+method	AvatarEditorService	SignalRenameOutfitPermissionDenied	
+method	AvatarEditorService	SignalSaveAvatarFailed	
+method	AvatarEditorService	SignalSaveAvatarPermissionDenied	
+method	AvatarEditorService	SignalSetFavoriteFailed	
+method	AvatarEditorService	SignalSetFavoritePermissionDenied	
+method	AvatarEditorService	SignalUpdateOutfitFailed	
+method	AvatarEditorService	SignalUpdateOutfitPermissionDenied	
+method	AvatarEditorService	refreshAvatarThumbnails	
+method	AvatarEditorService	CheckApplyDefaultClothing	Call=AvatarAppearance
+method	AvatarEditorService	CheckApplyDefaultClothingAsync	Call=AvatarAppearance
+method	AvatarEditorService	ConformToAvatarRules	Call=AvatarAppearance
+method	AvatarEditorService	ConformToAvatarRulesAsync	Call=AvatarAppearance
+method	AvatarEditorService	GetAvatarRules	Call=
+method	AvatarEditorService	GetAvatarRulesAsync	Call=
+method	AvatarEditorService	GetBatchItemDetails	Call=AssetRead
+method	AvatarEditorService	GetBatchItemDetailsAsync	Call=AssetRead
+method	AvatarEditorService	GetBundlesByAssetIdAsync	Call=AssetRead
+method	AvatarEditorService	GetFavorite	Call=Players | AssetRead
+method	AvatarEditorService	GetFavoriteAsync	Call=Players | AssetRead
+method	AvatarEditorService	GetHeadShapesAsync	Call=Players | AssetRead
+method	AvatarEditorService	GetInventory	Call=Players | AssetRead
+method	AvatarEditorService	GetInventoryAsync	Call=Players | AssetRead
+method	AvatarEditorService	GetItemDetails	Call=AssetRead
+method	AvatarEditorService	GetItemDetailsAsync	Call=AssetRead
+method	AvatarEditorService	GetOutfitDetails	Call=AssetRead
+method	AvatarEditorService	GetOutfitDetailsAsync	Call=AssetRead
+method	AvatarEditorService	GetOutfits	Call=Players | AssetRead
+method	AvatarEditorService	GetOutfitsAsync	Call=Players | AssetRead
+method	AvatarEditorService	GetRecommendedAssets	Call=AssetRead
+method	AvatarEditorService	GetRecommendedAssetsAsync	Call=AssetRead
+method	AvatarEditorService	GetRecommendedBundles	Call=AssetRead
+method	AvatarEditorService	GetRecommendedBundlesAsync	Call=AssetRead
+method	AvatarEditorService	SearchCatalog	Call=AssetRead
+method	AvatarEditorService	SearchCatalogAsync	Call=AssetRead
+method	BadgeService	AwardBadge	Call=AssetManagement
+method	BadgeService	AwardBadgeAsync	Call=AssetManagement
+method	BadgeService	CheckUserBadgesAsync	Call=AssetManagement
+method	BadgeService	GetBadgeInfoAsync	Call=AssetManagement
+method	BadgeService	GetUserBadgesAsync	Call=AssetManagement
+method	BadgeService	IsDisabled	Call=AssetManagement
+method	BadgeService	IsLegal	Call=AssetManagement
+method	BadgeService	UserHasBadge	Call=AssetManagement
+method	BadgeService	UserHasBadgeAsync	Call=AssetManagement
+method	BasePart	AngularAccelerationToTorque	Call=
+method	BasePart	ApplyAngularImpulse	Call=
+method	BasePart	ApplyImpulse	Call=
+method	BasePart	ApplyImpulseAtPosition	Call=
+method	BasePart	BindToCollisionSummaries	Call=Basic
+method	BasePart	BreakJoints	Call=
+method	BasePart	CanCollideWith	Call=;CallParallel=
+method	BasePart	CanSetNetworkOwnership	Call=
+method	BasePart	GetClosestPointOnSurface	Call=
+method	BasePart	GetConnectedParts	Call=;CallParallel=
+method	BasePart	GetJoints	Call=;CallParallel=
+method	BasePart	GetMass	Call=;CallParallel=
+method	BasePart	GetNetworkOwner	Call=;CallParallel=
+method	BasePart	GetNetworkOwnershipAuto	Call=;CallParallel=
+method	BasePart	GetNoCollisionConstraints	Call=
+method	BasePart	GetPhysicsCost	
+method	BasePart	GetRenderCFrame	Call=
+method	BasePart	GetRootPart	Call=;CallParallel=
+method	BasePart	GetTouchingParts	Call=
+method	BasePart	GetVelocityAtPosition	Call=;CallParallel=
+method	BasePart	IsGrounded	Call=;CallParallel=
+method	BasePart	MakeJoints	Call=
+method	BasePart	Resize	Call=
+method	BasePart	SetNetworkOwner	Call=
+method	BasePart	SetNetworkOwnershipAuto	Call=
+method	BasePart	TorqueToAngularAcceleration	Call=
+method	BasePart	breakJoints	Call=
+method	BasePart	getMass	Call=
+method	BasePart	makeJoints	Call=
+method	BasePart	resize	Call=
+method	BasePart	IntersectAsync	Call=CSG
+method	BasePart	SubtractAsync	Call=CSG
+method	BasePart	UnionAsync	Call=CSG
+method	BasePlayerGui	GetGuiObjectsAtPosition	Call=UI
+method	BasePlayerGui	GetGuiObjectsInCircle	
+method	BaseWrap	GetCageOffset	
+method	BaseWrap	GetFaces	
+method	BaseWrap	GetUVs	
+method	BaseWrap	GetVertices	
+method	BaseWrap	IsHSRReady	
+method	BaseWrap	ModifyVertices	
+method	Beam	SetTextureOffset	Call=Basic
+method	BillboardGui	GetScreenSpaceBounds	
+method	BindableEvent	Fire	Call=;CallParallel=
+method	BindableFunction	Invoke	Call=
+method	BodyPosition	GetLastForce	Call=Physics
+method	BodyPosition	lastForce	Call=Physics
+method	BodyVelocity	GetLastForce	Call=Physics
+method	BodyVelocity	lastForce	Call=Physics
+method	BrowserService	CloseBrowserWindow	
+method	BrowserService	CopyAuthCookieFromBrowserToEngine	
+method	BrowserService	EmitHybridEvent	
+method	BrowserService	ExecuteJavaScript	
+method	BrowserService	OpenBrowserWindow	
+method	BrowserService	OpenNativeOverlay	
+method	BrowserService	OpenWeChatAuthWindow	
+method	BrowserService	ReturnToJavaScript	
+method	BrowserService	SendCommand	
+method	Camera	GetLargestCutoffDistance	Call=Basic
+method	Camera	GetPanSpeed	Call=Basic
+method	Camera	GetPartsObscuringTarget	Call=Basic
+method	Camera	GetRenderCFrame	Call=Basic
+method	Camera	GetRoll	Call=Basic
+method	Camera	GetTiltSpeed	Call=Basic
+method	Camera	Interpolate	Call=Basic
+method	Camera	PanUnits	Call=Basic
+method	Camera	ScreenPointToRay	Call=Basic;CallParallel=Basic
+method	Camera	SetCameraPanMode	Call=Basic
+method	Camera	SetImageServerView	
+method	Camera	SetRoll	Call=Basic
+method	Camera	TiltUnits	Call=Basic
+method	Camera	ViewportPointToRay	Call=Basic;CallParallel=Basic
+method	Camera	WorldToScreenPoint	Call=Basic;CallParallel=Basic
+method	Camera	WorldToViewportPoint	Call=Basic;CallParallel=Basic
+method	Camera	Zoom	
+method	Camera	ZoomToExtents	Call=Basic
+method	CaptureService	CanCaptureVideo	
+method	CaptureService	CaptureScreenshot	Call=Capture
+method	CaptureService	CloneForSnapshot	
+method	CaptureService	DeleteCapture	
+method	CaptureService	DeleteVideoCapture	
+method	CaptureService	GetDeviceInfo	
+method	CaptureService	GetScreenshotCaptureObject	
+method	CaptureService	IsCapturingVideo	
+method	CaptureService	OnCaptureBegan	
+method	CaptureService	OnCaptureEnded	
+method	CaptureService	OnCaptureObjectShared	
+method	CaptureService	OnCapturePermissionsPromptFinished	
+method	CaptureService	OnCaptureShared	
+method	CaptureService	OnSavePromptFinished	
+method	CaptureService	OnSharePromptFinished	
+method	CaptureService	OnVideoCaptureShared	
+method	CaptureService	PreCaptureShared	
+method	CaptureService	PreVideoCaptureShared	
+method	CaptureService	PromptSaveCapturesToGallery	Call=Capture
+method	CaptureService	PromptShareCapture	Call=Capture
+method	CaptureService	RetrieveCaptures	
+method	CaptureService	SaveCaptureObjectToExternalStorage	
+method	CaptureService	SaveCaptureToExternalStorage	
+method	CaptureService	SaveScreenshotCapture	
+method	CaptureService	SaveVideoCaptureToExternalStorage	
+method	CaptureService	StopVideoCapture	Call=Capture
+method	CaptureService	StopVideoCaptureForMCP	
+method	CaptureService	StopVideoCaptureInternal	
+method	CaptureService	TakeScreenshotCaptureAsync	Call=Capture
+method	CaptureService	UploadCaptureAndPostMoment	
+method	CaptureService	CheckMomentTextStatusAsync	
+method	CaptureService	CheckUploadCaptureStatusAsync	Call=Capture
+method	CaptureService	CheckUploadCaptureStatusForSupportTicketAsync	
+method	CaptureService	CreatePostAsync	
+method	CaptureService	DeleteCapturesAsync	
+method	CaptureService	DeleteVideoCaptureAsync	
+method	CaptureService	GenerateMomentTextAsync	
+method	CaptureService	GetCaptureFilePathAsync	
+method	CaptureService	GetCaptureSizeAsync	
+method	CaptureService	GetCaptureStorageSizeAsync	
+method	CaptureService	GetCaptureUploadDataAsync	
+method	CaptureService	InternalCheckPlayabilityAsync	
+method	CaptureService	InternalGetStartPlaceIdAsync	
+method	CaptureService	PromptCaptureGalleryPermissionAsync	Call=Capture
+method	CaptureService	ReadCapturesFromGalleryAsync	Call=Capture
+method	CaptureService	SaveCapturesToExternalStorageAsync	
+method	CaptureService	StartUploadCaptureAsync	Call=Capture
+method	CaptureService	StartUploadCaptureForSupportTicketAsync	
+method	CaptureService	StartVideoCaptureAsync	Call=Capture
+method	CaptureService	StartVideoCaptureForMCPAsync	
+method	CaptureService	StartVideoCaptureInternalAsync	
+method	CaptureService	UploadCaptureAsync	Call=Capture
+method	CaptureService	UploadPostAsync	
+method	ChangeHistoryService	FinishRecording	
+method	ChangeHistoryService	GetCanRedo	
+method	ChangeHistoryService	GetCanUndo	
+method	ChangeHistoryService	IsRecordingInProgress	
+method	ChangeHistoryService	Redo	
+method	ChangeHistoryService	ResetWaypoints	
+method	ChangeHistoryService	SetEnabled	
+method	ChangeHistoryService	SetWaypoint	
+method	ChangeHistoryService	TryBeginRecording	
+method	ChangeHistoryService	Undo	
+method	ChannelTabsConfiguration	SetAbsolutePosition	
+method	ChannelTabsConfiguration	SetAbsoluteSize	
+method	Chat	Chat	Call=Chat
+method	Chat	ChatLocal	
+method	Chat	GetShouldUseLuaChat	
+method	Chat	InvokeChatCallback	Call=Chat
+method	Chat	ReconcileCommunicationAccess	
+method	Chat	RegisterChatCallback	Call=Chat
+method	Chat	RequestModerationModeEnabled	
+method	Chat	SetBubbleChatSettings	Call=Chat
+method	Chat	CanUserChatAsync	Call=Chat
+method	Chat	CanUsersChatAsync	Call=Chat
+method	Chat	FilterStringAsync	Call=Chat
+method	Chat	FilterStringForBroadcast	Call=Chat
+method	Chat	FilterStringForPlayerAsync	Call=Chat
+method	ChatWindowConfiguration	DeriveNewMessageProperties	Call=Chat
+method	ClientReplicator	IsStreamedOut	
+method	ClientReplicator	RequestRCCProfilerData	
+method	ClientReplicator	RequestServerStats	
+method	CollectionService	AddTag	Call=Basic
+method	CollectionService	CreateCollection	Call=Basic
+method	CollectionService	GetAllCollections	
+method	CollectionService	GetAllTags	Call=Basic;CallParallel=Basic
+method	CollectionService	GetCollection	Call=Basic
+method	CollectionService	GetCollections	Call=Basic
+method	CollectionService	GetInstanceAddedSignal	Call=Basic
+method	CollectionService	GetInstanceRemovedSignal	Call=Basic
+method	CollectionService	GetTagAddedSignal	
+method	CollectionService	GetTagRemovedSignal	
+method	CollectionService	GetTagged	Call=Basic;CallParallel=Basic
+method	CollectionService	GetTags	Call=Basic;CallParallel=Basic
+method	CollectionService	HasTag	Call=Basic;CallParallel=Basic
+method	CollectionService	RemoveTag	Call=Basic
+method	CommerceService	PromptCommerceProductPurchase	Call=Monetization
+method	CommerceService	PromptRealWorldCommerceBrowser	Call=Monetization
+method	CommerceService	SignalPromptCommerceProductPurchaseFinished	
+method	CommerceService	GetCommerceProductInfoAsync	Call=Monetization
+method	CommerceService	PrepareCommerceProductPurchase	
+method	CommerceService	UserEligibleForRealWorldCommerceAsync	Call=Monetization
+method	CompositeValueCurve	GetComponentCurves	Call=Basic
+method	CompositeValueCurve	GetValueAtTime	Call=Basic
+method	ConfigService	ClearTestingValue	Call=
+method	ConfigService	SetTestingValue	Call=
+method	ConfigService	GetConfigAsync	Call=
+method	ConfigService	GetConfigForPlayerAsync	Call=
+method	ConfigSnapshot	GetValue	Call=Basic
+method	ConfigSnapshot	GetValueChangedSignal	Call=Basic
+method	ConfigSnapshot	Refresh	Call=Basic
+method	Constraint	GetDebugAppliedForce	Call=Physics
+method	Constraint	GetDebugAppliedTorque	Call=Physics
+method	ContentProvider	GetAssetFetchStatus	Call=AssetManagement
+method	ContentProvider	GetAssetFetchStatusChangedSignal	Call=AssetManagement
+method	ContentProvider	GetDependencyContentIds	
+method	ContentProvider	GetDetailedFailedRequests	
+method	ContentProvider	GetFailedRequests	
+method	ContentProvider	ListEncryptedAssets	Call=AssetManagement
+method	ContentProvider	Preload	Call=AssetManagement
+method	ContentProvider	RegisterDefaultEncryptionKey	Call=AssetManagement
+method	ContentProvider	RegisterDefaultSessionKey	Call=AssetManagement
+method	ContentProvider	RegisterEncryptedAsset	Call=AssetManagement
+method	ContentProvider	RegisterSessionEncryptedAsset	Call=AssetManagement
+method	ContentProvider	SetBaseUrl	
+method	ContentProvider	UnregisterDefaultEncryptionKey	Call=AssetManagement
+method	ContentProvider	UnregisterEncryptedAsset	Call=AssetManagement
+method	ContentProvider	PreloadAsync	Call=AssetManagement
+method	ContextActionService	BindAction	Call=Input
+method	ContextActionService	BindActionAtPriority	Call=Input
+method	ContextActionService	BindActionToInputTypes	Call=Input
+method	ContextActionService	BindActivate	Call=Input
+method	ContextActionService	BindCoreAction	
+method	ContextActionService	BindCoreActionAtPriority	
+method	ContextActionService	BindCoreActivate	
+method	ContextActionService	CallFunction	
+method	ContextActionService	FireActionButtonFoundSignal	
+method	ContextActionService	GetAllBoundActionInfo	Call=Input
+method	ContextActionService	GetAllBoundCoreActionInfo	
+method	ContextActionService	GetBoundActionInfo	Call=Input
+method	ContextActionService	GetBoundCoreActionInfo	
+method	ContextActionService	GetCurrentLocalToolIcon	Call=Input
+method	ContextActionService	GetInputContexts	
+method	ContextActionService	GetInputSchemaKeyCodeTree	
+method	ContextActionService	SetDescription	Call=Input
+method	ContextActionService	SetImage	Call=Input
+method	ContextActionService	SetPosition	Call=Input
+method	ContextActionService	SetTitle	Call=Input
+method	ContextActionService	UnbindAction	Call=Input
+method	ContextActionService	UnbindActivate	Call=Input
+method	ContextActionService	UnbindAllActions	Call=Input
+method	ContextActionService	UnbindCoreAction	
+method	ContextActionService	UnbindCoreActivate	
+method	ContextActionService	GetButton	Call=Input
+method	ControlState	AddBoolField	Call=
+method	ControlState	AddCFrameField	Call=
+method	ControlState	AddInstanceField	Call=
+method	ControlState	AddIntField	Call=
+method	ControlState	AddNumberField	Call=
+method	ControlState	AddUnitVector3Field	Call=
+method	ControlState	AddVector2Field	Call=
+method	ControlState	AddVector3Field	Call=
+method	ControlState	GetChangedState	Call=
+method	ControlState	GetReplicationWeight	Call=
+method	ControlState	GetState	Call=
+method	ControlState	HasField	Call=
+method	ControlState	SetField	Call=
+method	ControlState	UpdateFields	Call=
+method	Controller	BindButton	Call=
+method	Controller	GetButton	Call=
+method	Controller	UnbindButton	Call=
+method	Controller	bindButton	Call=
+method	Controller	getButton	Call=
+method	ControllerPartSensor	GetExtents	Call=Basic
+method	CreatorStoreService	GetAssetInfoAsync	
+method	CreatorStoreService	GetCreatorStoreProductInfoAsync	
+method	CreatorStoreService	PerformCreatorStorePurchase	
+method	CustomEvent	GetAttachedReceivers	Call=
+method	CustomEvent	SetValue	Call=
+method	CustomEventReceiver	GetCurrentValue	Call=
+method	DataModel	getGameTime	
+method	DataModel	SetPlaceId	
+method	DataModel	SetUniverseId	
+method	DataModel	GetObjects	
+method	DataModel	GetObjectsAllOrNone	
+method	DataModel	GetObjectsList	
+method	DataModel	BindToClose	Call=
+method	DataModel	DefineFastFlag	
+method	DataModel	DefineFastInt	
+method	DataModel	DefineFastString	
+method	DataModel	GetEngineFeature	
+method	DataModel	GetFastFlag	
+method	DataModel	GetFastInt	
+method	DataModel	GetFastString	
+method	DataModel	GetJobsInfo	
+method	DataModel	GetMessage	Call=
+method	DataModel	GetPioneerRootPlaceId	
+method	DataModel	GetPioneerSource	
+method	DataModel	GetPlaySessionId	
+method	DataModel	GetRemoteBuildMode	Call=
+method	DataModel	IsContentLoaded	
+method	DataModel	IsGearTypeAllowed	Call=
+method	DataModel	IsLoaded	Call=
+method	DataModel	IsPioneerApp	
+method	DataModel	IsUniverseMetadataLoaded	
+method	DataModel	Load	
+method	DataModel	OpenLogsFolder	
+method	DataModel	OpenScreenshotsFolder	
+method	DataModel	OpenVideosFolder	
+method	DataModel	SetFlagVersion	
+method	DataModel	SetIsLoaded	
+method	DataModel	Shutdown	
+method	DataModel	SetFastFlagForTesting	
+method	DataModel	SetFastIntForTesting	
+method	DataModel	SetFastStringForTesting	
+method	DataModel	GetObjectsAsync	
+method	DataModel	InsertObjectsAndJoinIfLegacyAsync	
+method	DataModel	SavePlace	Call=
+method	DataModel	HttpGetAsync	
+method	DataModel	HttpPostAsync	
+method	DataStore	GetVersionAsync	Call=DataStore
+method	DataStore	GetVersionAtTimeAsync	Call=DataStore
+method	DataStore	ListKeysAsync	Call=DataStore
+method	DataStore	ListVersionsAsync	Call=DataStore
+method	DataStore	RemoveVersionAsync	Call=DataStore
+method	DataStoreIncrementOptions	GetMetadata	Call=DataStore
+method	DataStoreIncrementOptions	SetMetadata	Call=DataStore
+method	DataStoreKeyInfo	GetMetadata	Call=DataStore
+method	DataStoreKeyInfo	GetUserIds	Call=DataStore
+method	DataStoreOptions	SetExperimentalFeatures	Call=DataStore
+method	DataStoreService	GetDataStore	Call=DataStore
+method	DataStoreService	GetGlobalDataStore	Call=DataStore
+method	DataStoreService	GetOrderedDataStore	Call=DataStore
+method	DataStoreService	GetRequestBudgetForRequestType	Call=DataStore
+method	DataStoreService	SetRateLimitForRequestType	Call=DataStore
+method	DataStoreService	ListDataStoresAsync	Call=DataStore
+method	DataStoreSetOptions	GetMetadata	Call=DataStore
+method	DataStoreSetOptions	SetMetadata	Call=DataStore
+method	Debris	AddItem	Call=Basic
+method	Debris	SetLegacyMaxItems	
+method	Debris	addItem	Call=Basic
+method	Dialog	GetCurrentPlayers	Call=UI
+method	Dialog	SetGuiObject	
+method	Dialog	SetPlayerIsUsing	
+method	Dialog	SignalDialogChoiceSelected	
+method	DigitsRigDescription	GetFingerControl	Call=Animation
+method	DigitsRigDescription	GetFingerTip	Call=Animation
+method	DigitsRigDescription	GetJoint	
+method	DigitsRigDescription	GetJointLabels	
+method	DigitsRigDescription	GetTposeAdjustment	
+method	DigitsRigDescription	SetFingerControl	Call=Animation
+method	DigitsRigDescription	SetFingerTip	Call=Animation
+method	DigitsRigDescription	SetJoint	
+method	DigitsRigDescription	SetTposeAdjustment	
+method	DragDetector	AddConstraintFunction	Call=Physics | Input
+method	DragDetector	GetReferenceFrame	Call=Physics | Input
+method	DragDetector	RestartDrag	Call=Physics | Input
+method	DragDetector	SetDragStyleFunction	Call=Physics | Input
+method	DragDetector	SetPermissionPolicyFunction	Call=Physics | Input
+method	Dragger	AxisRotate	Call=Physics
+method	Dragger	MouseDown	Call=Physics
+method	Dragger	MouseMove	Call=Physics
+method	Dragger	MouseUp	Call=Physics
+method	EditableImage	Destroy	Call=DynamicGeneration
+method	EditableImage	DrawCircle	Call=DynamicGeneration
+method	EditableImage	DrawImage	Call=DynamicGeneration
+method	EditableImage	DrawImageProjected	Call=DynamicGeneration
+method	EditableImage	DrawImageTransformed	Call=DynamicGeneration
+method	EditableImage	DrawLine	Call=DynamicGeneration
+method	EditableImage	DrawRectangle	Call=DynamicGeneration
+method	EditableImage	DrawTriangle	
+method	EditableImage	ReadPixelsBuffer	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableImage	SampleImageProjected	Call=DynamicGeneration
+method	EditableImage	WritePixelsBuffer	Call=DynamicGeneration
+method	EditableMesh	AddBone	Call=DynamicGeneration
+method	EditableMesh	AddColor	Call=DynamicGeneration
+method	EditableMesh	AddFace	Call=DynamicGeneration
+method	EditableMesh	AddNormal	Call=DynamicGeneration
+method	EditableMesh	AddTriangle	Call=DynamicGeneration
+method	EditableMesh	AddUV	Call=DynamicGeneration
+method	EditableMesh	AddVertex	Call=DynamicGeneration
+method	EditableMesh	BatchAdd	Call=DynamicGeneration
+method	EditableMesh	BatchGetFaceAttributes	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	BatchGetValues	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	BatchGetVertexAttributes	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	BatchGetVertexFaceAttributes	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	BatchRemove	Call=DynamicGeneration
+method	EditableMesh	BatchSetFaceAttributes	Call=DynamicGeneration
+method	EditableMesh	BatchSetValues	Call=DynamicGeneration
+method	EditableMesh	BatchSetVertexFaceAttributes	Call=DynamicGeneration
+method	EditableMesh	Clear	Call=DynamicGeneration
+method	EditableMesh	Destroy	Call=DynamicGeneration
+method	EditableMesh	FindClosestPointOnSurface	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	FindClosestVertex	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	FindVerticesWithinSphere	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetAdjacentFaces	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetAdjacentVertices	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetBoneByName	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetBoneCFrame	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetBoneIsVirtual	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetBoneName	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetBoneParent	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetBones	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetCenter	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetColor	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetColorAlpha	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetColors	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetFaceColors	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetFaceNormals	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetFaceUVs	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetFaceVertices	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetFaces	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetFacesWithAttribute	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetFacesWithColor	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetFacesWithNormal	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetFacesWithUV	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetFacsCorrectivePose	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetFacsCorrectivePoses	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetFacsPose	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetFacsPoses	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetNormal	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetNormals	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetPosition	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetSize	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetUV	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetUVs	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetVertexBoneWeights	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetVertexBones	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetVertexColors	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetVertexFaceColor	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetVertexFaceNormal	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetVertexFaceUV	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetVertexFaces	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetVertexNormals	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetVertexUVs	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetVertices	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetVerticesWithAttribute	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetVerticesWithColor	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetVerticesWithNormal	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	GetVerticesWithUV	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	IdDebugString	Call=DynamicGeneration
+method	EditableMesh	MergeVertices	Call=DynamicGeneration
+method	EditableMesh	RaycastLocal	Call=DynamicGeneration;CallParallel=DynamicGeneration
+method	EditableMesh	RemoveBone	Call=DynamicGeneration
+method	EditableMesh	RemoveFace	Call=DynamicGeneration
+method	EditableMesh	RemoveUnused	Call=DynamicGeneration
+method	EditableMesh	ResetNormal	Call=DynamicGeneration
+method	EditableMesh	SetBoneCFrame	Call=DynamicGeneration
+method	EditableMesh	SetBoneIsVirtual	Call=DynamicGeneration
+method	EditableMesh	SetBoneName	Call=DynamicGeneration
+method	EditableMesh	SetBoneParent	Call=DynamicGeneration
+method	EditableMesh	SetColor	Call=DynamicGeneration
+method	EditableMesh	SetColorAlpha	Call=DynamicGeneration
+method	EditableMesh	SetFaceColors	Call=DynamicGeneration
+method	EditableMesh	SetFaceNormals	Call=DynamicGeneration
+method	EditableMesh	SetFaceUVs	Call=DynamicGeneration
+method	EditableMesh	SetFaceVertices	Call=DynamicGeneration
+method	EditableMesh	SetFacsBonePose	Call=DynamicGeneration
+method	EditableMesh	SetFacsCorrectivePose	Call=DynamicGeneration
+method	EditableMesh	SetFacsPose	Call=DynamicGeneration
+method	EditableMesh	SetNormal	Call=DynamicGeneration
+method	EditableMesh	SetPosition	Call=DynamicGeneration
+method	EditableMesh	SetUV	Call=DynamicGeneration
+method	EditableMesh	SetVertexBoneWeights	Call=DynamicGeneration
+method	EditableMesh	SetVertexBones	Call=DynamicGeneration
+method	EditableMesh	SetVertexFaceColor	Call=DynamicGeneration
+method	EditableMesh	SetVertexFaceNormal	Call=DynamicGeneration
+method	EditableMesh	SetVertexFaceUV	Call=DynamicGeneration
+method	EditableMesh	Triangulate	Call=DynamicGeneration
+method	EncodingService	Base64Decode	Call=;CallParallel=
+method	EncodingService	Base64Encode	Call=;CallParallel=
+method	EncodingService	CompressBuffer	Call=;CallParallel=
+method	EncodingService	ComputeBufferHash	Call=;CallParallel=
+method	EncodingService	ComputeStringHash	Call=;CallParallel=
+method	EncodingService	DecompressBuffer	Call=;CallParallel=
+method	EncodingService	GetDecompressedBufferSize	Call=;CallParallel=
+method	EulerRotationCurve	GetAnglesAtTime	Call=Basic
+method	EulerRotationCurve	GetRotationAtTime	Call=Basic
+method	EulerRotationCurve	X	Call=Basic
+method	EulerRotationCurve	Y	Call=Basic
+method	EulerRotationCurve	Z	Call=Basic
+method	ExperienceNotificationService	InvokeOptInPromptClosed	
+method	ExperienceNotificationService	PromptOptIn	Call=Players | Social
+method	ExperienceNotificationService	CanPromptOptInAsync	Call=Players | Social
+method	FaceControls	HasOverrideFACSData	
+method	FeatureMatchingService	CreateSearchParams	
+method	FeatureMatchingService	CreateTable	Call=
+method	FeatureMatchingService	Load	
+method	FeatureMatchingService	LoadAsync	
+method	FeatureMatchingTable	GetSchema	Call=
+method	File	GetBinaryContents	
+method	File	GetTemporaryId	
+method	Fire	FastForward	
+method	FloatCurve	GetKeyAtIndex	Call=Basic
+method	FloatCurve	GetKeyIndicesAtTime	Call=Basic
+method	FloatCurve	GetKeys	Call=Basic
+method	FloatCurve	GetValueAtTime	Call=Basic
+method	FloatCurve	InsertKey	Call=Basic
+method	FloatCurve	RemoveKeyAtIndex	Call=Basic
+method	FloatCurve	SetKeys	Call=Basic
+method	FluidForceSensor	EvaluateAsync	Call=Basic
+method	FriendService	GetPlatformFriends	
+method	FunctionalTest	Error	Call=
+method	FunctionalTest	Failed	Call=
+method	FunctionalTest	Pass	Call=
+method	FunctionalTest	Passed	Call=
+method	FunctionalTest	Warn	Call=
+method	GamePassService	PlayerHasPass	Call=Monetization
+method	GamepadService	AutoSelectGui	
+method	GamepadService	DisableGamepadCursor	Call=Input
+method	GamepadService	EnableGamepadCursor	Call=Input
+method	GamepadService	GetGamepadCursorPosition	
+method	GamepadService	SetGamepadCursorPosition	
+method	GeneratedFolder	SetPrimaryPart	Call=Basic
+method	GenerationService	ConnectAsync	
+method	GenerationService	DisconnectAsync	
+method	GenerationService	ExportInstanceToGlbAsync	
+method	GenerationService	ExportMeshToGlbAsync	
+method	GenerationService	GenerateAnimationAsync	
+method	GenerationService	GenerateMeshAsync	Call=DynamicGeneration
+method	GenerationService	GenerateModelAsync	Call=DynamicGeneration
+method	GenerationService	GetVideoGenSessionAsync	
+method	GenerationService	GetVideoGenTriggersAsync	
+method	GenerationService	InternalGenerateMeshAsync	
+method	GenerationService	LoadGeneratedMeshAsync	Call=DynamicGeneration
+method	GenerationService	LoadModelFromGlbAsync	
+method	GenerationService	LoadModelFromUrlAsync	
+method	GenerationService	SegmentMeshAsync	Call=DynamicGeneration
+method	GenerationService	StartVideoGenSessionAsync	
+method	GenerationService	UpdateVideoGenSessionPromptAsync	
+method	GenerationService	UpdateVideoGenSessionTriggersAsync	
+method	GenericChallengeService	SignalChallengeAbandoned	
+method	GenericChallengeService	SignalChallengeCompleted	
+method	GenericChallengeService	SignalChallengeInvalidated	
+method	GenericChallengeService	SignalChallengeLoaded	
+method	GenericChallengeService	SignalChallengeRequired	
+method	GeometryService	CalculateConstraintsToPreserve	Call=CSG
+method	GeometryService	CreateBasicMeshPart	
+method	GeometryService	GenerateFragmentSites	Call=CSG
+method	GeometryService	TranscodeMesh	
+method	GeometryService	TranscodeModel	
+method	GeometryService	BakeToMeshAsync	Call=CSG
+method	GeometryService	FragmentAsync	Call=CSG
+method	GeometryService	HashMeshAsync	
+method	GeometryService	IntersectAsync	Call=CSG
+method	GeometryService	NegateAsync	
+method	GeometryService	SeparateAsync	
+method	GeometryService	SplitApartAsync	Call=CSG
+method	GeometryService	SubtractAsync	Call=CSG
+method	GeometryService	SweepPartAsync	Call=CSG
+method	GeometryService	UnionAsync	Call=CSG
+method	GlobalDataStore	OnUpdate	Call=DataStore
+method	GlobalDataStore	BatchGetAsync	Call=DataStore
+method	GlobalDataStore	GetAsync	Call=DataStore
+method	GlobalDataStore	IncrementAsync	Call=DataStore
+method	GlobalDataStore	RemoveAsync	Call=DataStore
+method	GlobalDataStore	SetAsync	Call=DataStore
+method	GlobalDataStore	UpdateAsync	Call=DataStore
+method	GroupService	PromptJoinCompleted	
+method	GroupService	GetAlliesAsync	Call=Groups
+method	GroupService	GetEnemiesAsync	Call=Groups
+method	GroupService	GetGroupInfoAsync	Call=Groups
+method	GroupService	GetGroupsAsync	Call=Groups
+method	GroupService	GetRolesInGroupAsync	Call=Groups
+method	GroupService	PromptJoinAsync	Call=Groups
+method	GuiObject	TweenPosition	Call=UI
+method	GuiObject	TweenPositionInternal	
+method	GuiObject	TweenSize	Call=UI
+method	GuiObject	TweenSizeAndPosition	Call=UI
+method	GuiObject	TweenSizeAndPositionInternal	
+method	GuiObject	TweenSizeInternal	
+method	GuiService	AddCenterDialog	
+method	GuiService	AddKey	
+method	GuiService	AddSelectionParent	Call=UI
+method	GuiService	AddSelectionTuple	Call=UI
+method	GuiService	AddSpecialKey	
+method	GuiService	BroadcastNotification	
+method	GuiService	ClearError	
+method	GuiService	CloseInspectMenu	Call=UI
+method	GuiService	CloseStatsBasedOnInputString	
+method	GuiService	DismissNotification	Call=UI
+method	GuiService	ForceTenFootInterface	
+method	GuiService	GetAutoUIScaleHundredths	
+method	GuiService	GetBrickCount	
+method	GuiService	GetClosestDialogToPosition	
+method	GuiService	GetClosestVisibleDialogToPosition	
+method	GuiService	GetEffectiveUIScaleHundredths	
+method	GuiService	GetEmotesMenuOpen	Call=UI
+method	GuiService	GetErrorCode	
+method	GuiService	GetErrorDetails	
+method	GuiService	GetErrorMessage	
+method	GuiService	GetErrorType	
+method	GuiService	GetGameplayPausedNotificationEnabled	Call=UI
+method	GuiService	GetGuiInset	Call=UI
+method	GuiService	GetGuiIsVisible	
+method	GuiService	GetHardwareSafeViewport	
+method	GuiService	GetInsetArea	Call=UI
+method	GuiService	GetInspectMenuEnabled	Call=UI
+method	GuiService	GetNotificationTypeList	
+method	GuiService	GetRawScreenScale	
+method	GuiService	GetResolutionScale	
+method	GuiService	GetSafeZoneOffsets	
+method	GuiService	GetUIScaleOptions	
+method	GuiService	GetUiMessage	
+method	GuiService	InspectPlayerFromHumanoidDescription	Call=UI | AvatarAppearance
+method	GuiService	InspectPlayerFromUserId	Call=UI | AvatarAppearance
+method	GuiService	InspectPlayerFromUserIdWithCtx	
+method	GuiService	IsMemoryTrackerEnabled	
+method	GuiService	IsTenFootInterface	Call=UI
+method	GuiService	OnNotificationDisplayed	
+method	GuiService	OnNotificationInteraction	
+method	GuiService	OpenBrowserWindow	
+method	GuiService	OpenNativeOverlay	
+method	GuiService	RemoveCenterDialog	
+method	GuiService	RemoveKey	
+method	GuiService	RemoveSelectionGroup	Call=UI
+method	GuiService	RemoveSpecialKey	
+method	GuiService	Select	Call=UI
+method	GuiService	SendNotification	Call=UI
+method	GuiService	SendUIOcclusionMetricsForQueryRegion	
+method	GuiService	SetEmotesMenuOpen	Call=UI
+method	GuiService	SetGameplayPausedNotificationEnabled	Call=UI
+method	GuiService	SetGlobalGuiInset	
+method	GuiService	SetHardwareSafeAreaInsets	
+method	GuiService	SetInspectMenuEnabled	Call=UI
+method	GuiService	SetMenuIsOpen	
+method	GuiService	SetPurchasePromptIsShown	
+method	GuiService	SetSafeZoneOffsets	
+method	GuiService	SetTopbarInset	
+method	GuiService	SetUIScaleMultiplier	
+method	GuiService	SetUiMessage	
+method	GuiService	ShowStatsBasedOnInputString	
+method	GuiService	ToggleFullscreen	
+method	GuiService	ToggleGuiIsVisibleForCaptures	
+method	GuiService	ToggleGuiIsVisibleIfAllowed	
+method	GuiService	GetScreenResolution	
+method	HapticEffect	GetWaveformKeys	Call=Input
+method	HapticEffect	Play	Call=Input
+method	HapticEffect	SetWaveformKeys	Call=Input
+method	HapticEffect	Stop	Call=Input
+method	HapticService	GetMotor	Call=Input
+method	HapticService	IsMotorSupported	Call=Input
+method	HapticService	IsVibrationSupported	Call=Input
+method	HapticService	SetMotor	Call=Input
+method	HeapProfilerService	ClientRequestDataAsync	
+method	HeapProfilerService	ServerRequestDataAsync	
+method	HeightmapImporterService	CancelImportHeightmap	
+method	HeightmapImporterService	IsValidColormap	
+method	HeightmapImporterService	IsValidHeightmap	
+method	HeightmapImporterService	SetImportHeightmapPaused	
+method	HeightmapImporterService	GetHeightmapPreviewAsync	
+method	HeightmapImporterService	ImportHeightmap	
+method	HeightmapImporterService	ImportHeightmapWithMaterialSlotsAsync	
+method	HopperBin	Disable	
+method	HopperBin	ToggleSelect	
+method	HttpRbxApiService	GetDocumentationUrl	
+method	HttpRbxApiService	GetAsync	
+method	HttpRbxApiService	GetAsyncFullUrl	
+method	HttpRbxApiService	PostAsync	
+method	HttpRbxApiService	PostAsyncFullUrl	
+method	HttpRbxApiService	RequestAsync	
+method	HttpRbxApiService	RequestLimitedAsync	Call=Network
+method	HttpService	CreateWebStreamClient	Call=Network
+method	HttpService	CreateWebStreamClientInternal	
+method	HttpService	GenerateGUID	Call=;CallParallel=
+method	HttpService	GetHttpEnabled	
+method	HttpService	GetSecret	Call=Network;CallParallel=Network
+method	HttpService	GetUserAgent	
+method	HttpService	JSONDecode	Call=;CallParallel=
+method	HttpService	JSONEncode	Call=;CallParallel=
+method	HttpService	RequestInternal	
+method	HttpService	SetHttpEnabled	
+method	HttpService	UrlEncode	Call=Network;CallParallel=Network
+method	HttpService	GetAsync	Call=Network
+method	HttpService	JSONDecodeAsync	
+method	HttpService	JSONEncodeAsync	
+method	HttpService	PostAsync	Call=Network
+method	HttpService	RequestAccessTokenScopesAsync	
+method	HttpService	RequestAsync	Call=Network
+method	Humanoid	AddAccessory	Call=AvatarAppearance
+method	Humanoid	AddCustomStatus	Call=
+method	Humanoid	AddStatus	Call=
+method	Humanoid	BuildRigFromAttachments	Call=AvatarBehavior
+method	Humanoid	ChangeState	Call=AvatarBehavior
+method	Humanoid	ComputeOriginalSizeForPart	
+method	Humanoid	ComputeR15BodyBoundingBox	
+method	Humanoid	EquipTool	Call=AvatarBehavior
+method	Humanoid	GetAccessories	Call=AvatarAppearance
+method	Humanoid	GetAccessoryHandleScale	
+method	Humanoid	GetAppliedDescription	Call=AvatarAppearance
+method	Humanoid	GetBodyPartR15	Call=AvatarBehavior
+method	Humanoid	GetCanCollideOnDeath	Call=AvatarBehavior;CallParallel=AvatarBehavior
+method	Humanoid	GetLimb	Call=AvatarBehavior
+method	Humanoid	GetMoveVelocity	Call=AvatarBehavior
+method	Humanoid	GetPlayingAnimationTracks	Call=Animation
+method	Humanoid	GetRelativeVelocityAtFloor	Call=AvatarBehavior
+method	Humanoid	GetState	Call=AvatarBehavior;CallParallel=AvatarBehavior
+method	Humanoid	GetStateEnabled	Call=AvatarBehavior;CallParallel=AvatarBehavior
+method	Humanoid	GetStatuses	Call=
+method	Humanoid	HasCustomStatus	Call=
+method	Humanoid	HasStatus	Call=
+method	Humanoid	LoadAnimation	Call=Animation
+method	Humanoid	Move	Call=AvatarBehavior
+method	Humanoid	MoveTo	Call=AvatarBehavior
+method	Humanoid	RemoveAccessories	Call=AvatarAppearance
+method	Humanoid	RemoveCustomStatus	Call=
+method	Humanoid	RemoveStatus	Call=
+method	Humanoid	ReplaceBodyPartR15	Call=AvatarAppearance
+method	Humanoid	SetClickToWalkEnabled	
+method	Humanoid	SetStateEnabled	Call=AvatarBehavior
+method	Humanoid	TakeDamage	Call=AvatarBehavior
+method	Humanoid	UnequipTools	Call=AvatarBehavior
+method	Humanoid	loadAnimation	Call=Animation
+method	Humanoid	takeDamage	Call=AvatarBehavior
+method	Humanoid	CacheDefaults	
+method	Humanoid	ApplyAvatarRules	
+method	Humanoid	ApplyAvatarRulesAsync	Call=AvatarAppearance
+method	Humanoid	ApplyDescription	Call=AvatarAppearance
+method	Humanoid	ApplyDescriptionAsync	Call=AvatarAppearance
+method	Humanoid	ApplyDescriptionReset	Call=AvatarAppearance
+method	Humanoid	ApplyDescriptionResetAsync	Call=AvatarAppearance
+method	Humanoid	PlayAvatarEffectAsync	
+method	Humanoid	PlayEmote	Call=AvatarBehavior
+method	Humanoid	PlayEmoteAndGetAnimTrackById	
+method	Humanoid	PlayEmoteAsync	Call=AvatarBehavior
+method	HumanoidDescription	AddEmote	Call=AvatarAppearance
+method	HumanoidDescription	GetAccessories	Call=AvatarAppearance
+method	HumanoidDescription	GetEmotes	Call=AvatarAppearance
+method	HumanoidDescription	GetEquippedEmotes	Call=AvatarAppearance
+method	HumanoidDescription	RemoveEmote	Call=AvatarAppearance
+method	HumanoidDescription	SetAccessories	Call=AvatarAppearance
+method	HumanoidDescription	SetEmotes	Call=AvatarAppearance
+method	HumanoidDescription	SetEquippedEmotes	Call=AvatarAppearance
+method	HumanoidRigDescription	AutoRig	
+method	HumanoidRigDescription	GetContainedJointLabels	
+method	HumanoidRigDescription	GetJoint	
+method	HumanoidRigDescription	GetJointFromName	Call=Animation;CallParallel=Animation
+method	HumanoidRigDescription	GetJointLabels	
+method	HumanoidRigDescription	GetJointNames	Call=Animation;CallParallel=Animation
+method	HumanoidRigDescription	GetJointRangeMax	
+method	HumanoidRigDescription	GetJointRangeMin	
+method	HumanoidRigDescription	GetJointSize	
+method	HumanoidRigDescription	GetR15JointLabels	
+method	HumanoidRigDescription	GetR15JointNames	Call=Animation;CallParallel=Animation
+method	HumanoidRigDescription	GetR6JointLabels	
+method	HumanoidRigDescription	GetR6JointNames	Call=Animation;CallParallel=Animation
+method	HumanoidRigDescription	GetTposeAdjustment	
+method	HumanoidRigDescription	SetJoint	
+method	HumanoidRigDescription	SetJointRangeMax	
+method	HumanoidRigDescription	SetJointRangeMin	
+method	HumanoidRigDescription	SetJointSize	
+method	HumanoidRigDescription	SetTposeAdjustment	
+method	HumanoidRigDescription	ShowVolumes	
+method	IKControl	GetChainCount	Call=Animation
+method	IKControl	GetChainLength	Call=Animation
+method	IKControl	GetNodeLocalCFrame	Call=Animation
+method	IKControl	GetNodeWorldCFrame	Call=Animation
+method	IKControl	GetRawFinalTarget	Call=Animation
+method	IKControl	GetSmoothedFinalTarget	Call=Animation
+method	IKControl	Solve	
+method	ImageButton	SetEnableContentImageSizeChangedEvents	
+method	ImageLabel	SetEnableContentImageSizeChangedEvents	
+method	InputAction	Fire	Call=Input
+method	InputAction	GetInputBindings	
+method	InputAction	GetPreferredBindingList	
+method	InputAction	GetState	Call=Input;CallParallel=Input
+method	InputBinding	Fire	Call=Input
+method	InputContext	GetInputActions	
+method	InputObject	IsModifierKeyDown	Call=Input
+method	InsertService	ApproveAssetId	Call=
+method	InsertService	ApproveAssetVersionId	Call=
+method	InsertService	GetLocalFileContents	
+method	InsertService	Insert	Call=
+method	InsertService	LoadLocalAsset	
+method	InsertService	CreateMeshPartAsync	Call=Basic
+method	InsertService	GetBaseCategories	Call=
+method	InsertService	GetBaseSets	Call=
+method	InsertService	GetCollection	Call=
+method	InsertService	GetFreeDecals	Call=AssetRead
+method	InsertService	GetFreeDecalsAsync	Call=AssetRead
+method	InsertService	GetFreeModels	Call=AssetRead
+method	InsertService	GetFreeModelsAsync	Call=AssetRead
+method	InsertService	GetLatestAssetVersionAsync	Call=AssetRead
+method	InsertService	GetUserCategories	Call=
+method	InsertService	GetUserSets	Call=
+method	InsertService	LoadAsset	Call=LoadOwnedAsset
+method	InsertService	LoadAssetVersion	Call=LoadOwnedAsset
+method	InsertService	LoadAssetWithBytecodeAsync	
+method	InsertService	LoadAssetWithFormat	
+method	InsertService	loadAsset	Call=LoadOwnedAsset
+method	InsertService	LoadPackageAssetAsync	
+method	Instance	AddTag	Call=
+method	Instance	ClearAllChildren	Call=
+method	Instance	Clone	Call=CreateInstances
+method	Instance	Destroy	Call=
+method	Instance	FindFirstAncestor	Call=;CallParallel=
+method	Instance	FindFirstAncestorOfClass	Call=;CallParallel=
+method	Instance	FindFirstAncestorWhichIsA	Call=;CallParallel=
+method	Instance	FindFirstChild	Call=;CallParallel=
+method	Instance	FindFirstChildOfClass	Call=;CallParallel=
+method	Instance	FindFirstChildWhichIsA	Call=;CallParallel=
+method	Instance	FindFirstDescendant	Call=;CallParallel=
+method	Instance	GetActor	Call=;CallParallel=
+method	Instance	GetAttribute	Call=;CallParallel=
+method	Instance	GetAttributeChangedSignal	Call=
+method	Instance	GetAttributes	Call=;CallParallel=
+method	Instance	GetChildren	Call=;CallParallel=
+method	Instance	GetDebugId	
+method	Instance	GetDescendants	Call=;CallParallel=
+method	Instance	GetFullName	Call=;CallParallel=
+method	Instance	GetStyled	Call=
+method	Instance	GetStyledPropertyChangedSignal	Call=
+method	Instance	GetTags	Call=;CallParallel=
+method	Instance	HasTag	Call=;CallParallel=
+method	Instance	IsAncestorOf	Call=;CallParallel=
+method	Instance	IsDescendantOf	Call=;CallParallel=
+method	Instance	IsPropertyModified	Call=
+method	Instance	QueryDescendants	Call=
+method	Instance	Remove	Call=
+method	Instance	RemoveTag	Call=
+method	Instance	ResetPropertyToDefault	Call=
+method	Instance	SetAttribute	Call=
+method	Instance	WaitForChild	Call=
+method	Instance	children	Call=
+method	Instance	clone	Call=CreateInstances
+method	Instance	destroy	Call=
+method	Instance	findFirstChild	Call=
+method	Instance	getChildren	Call=
+method	Instance	isDescendantOf	Call=
+method	Instance	remove	Call=
+method	InstanceExtensionsService	CountChildren	
+method	InstanceRegistryService	GetIdentity	
+method	JointsService	ClearJoinAfterMoveJoints	Call=Physics
+method	JointsService	CreateJoinAfterMoveJoints	Call=Physics
+method	JointsService	SetJoinAfterMoveInstance	Call=Physics
+method	JointsService	SetJoinAfterMoveTarget	Call=Physics
+method	JointsService	ShowPermissibleJoints	Call=Physics
+method	Keyframe	AddMarker	Call=Animation
+method	Keyframe	AddPose	Call=Animation
+method	Keyframe	GetMarkers	Call=Animation
+method	Keyframe	GetPoses	Call=Animation
+method	Keyframe	RemoveMarker	Call=Animation
+method	Keyframe	RemovePose	Call=Animation
+method	KeyframeSequence	AddKeyframe	Call=Animation
+method	KeyframeSequence	GetKeyframes	Call=Animation
+method	KeyframeSequence	RemoveKeyframe	Call=Animation
+method	KeyframeSequenceProvider	GetKeyframeSequence	
+method	KeyframeSequenceProvider	GetKeyframeSequenceById	
+method	KeyframeSequenceProvider	GetMemStats	
+method	KeyframeSequenceProvider	RegisterActiveKeyframeSequence	Call=Animation
+method	KeyframeSequenceProvider	RegisterKeyframeSequence	Call=Animation
+method	KeyframeSequenceProvider	GetAnimations	Call=Animation
+method	KeyframeSequenceProvider	GetAnimationsAsync	Call=Animation
+method	KeyframeSequenceProvider	GetKeyframeSequenceAsync	Call=Animation
+method	LayerCollector	GetGuiObjectsAtPosition	Call=UI
+method	LayerCollector	GetLayoutNodeTree	Call=UI
+method	Lighting	GetMinutesAfterMidnight	Call=Environment;CallParallel=Environment
+method	Lighting	GetMoonDirection	Call=Environment;CallParallel=Environment
+method	Lighting	GetMoonPhase	Call=Environment
+method	Lighting	GetSunDirection	Call=Environment;CallParallel=Environment
+method	Lighting	SetMinutesAfterMidnight	Call=Environment
+method	Lighting	getMinutesAfterMidnight	Call=Environment
+method	Lighting	setMinutesAfterMidnight	Call=Environment
+method	LocalizationService	GetCorescriptLocalizations	Call=Basic
+method	LocalizationService	GetIsLoadingInternalTranslations	
+method	LocalizationService	GetTableEntries	Call=Basic
+method	LocalizationService	GetTranslatorForPlayer	Call=Basic
+method	LocalizationService	IsLoadingInternalTranslationsSettingChanged	
+method	LocalizationService	SetRobloxLocaleId	
+method	LocalizationService	StartTextScraper	
+method	LocalizationService	StopTextScraper	
+method	LocalizationService	GetCountryRegionForPlayerAsync	Call=Basic
+method	LocalizationService	GetTranslatorForLocaleAsync	Call=Basic
+method	LocalizationService	GetTranslatorForPlayerAsync	Call=Basic
+method	LocalizationService	PromptDownloadGameTableToCSV	
+method	LocalizationService	PromptExportToCSVs	
+method	LocalizationService	PromptImportFromCSVs	
+method	LocalizationService	PromptUploadCSVToGameTable	
+method	LocalizationTable	GetContents	Call=Basic
+method	LocalizationTable	GetEntries	Call=Basic
+method	LocalizationTable	GetString	Call=Basic
+method	LocalizationTable	GetTranslator	Call=Basic
+method	LocalizationTable	RemoveEntry	Call=Basic
+method	LocalizationTable	RemoveEntryValue	Call=Basic
+method	LocalizationTable	RemoveKey	Call=Basic
+method	LocalizationTable	RemoveTargetLocale	Call=Basic
+method	LocalizationTable	SetContents	Call=Basic
+method	LocalizationTable	SetEntries	Call=Basic
+method	LocalizationTable	SetEntry	Call=Basic
+method	LocalizationTable	SetEntryContext	Call=Basic
+method	LocalizationTable	SetEntryExample	Call=Basic
+method	LocalizationTable	SetEntryKey	Call=Basic
+method	LocalizationTable	SetEntrySource	Call=Basic
+method	LocalizationTable	SetEntryValue	Call=Basic
+method	LocalizationTable	SetIsExemptFromUGCAnalytics	
+method	LogService	ClearOutput	Call=Logging
+method	LogService	Error	Call=Logging
+method	LogService	ExecuteScript	
+method	LogService	GetHttpResultHistory	
+method	LogService	GetLogHistory	Call=Logging
+method	LogService	GetLogger	Call=Logging
+method	LogService	Info	Call=Logging
+method	LogService	Log	Call=Logging
+method	LogService	Output	Call=Logging
+method	LogService	RequestHttpResultApproved	
+method	LogService	RequestServerHttpResult	
+method	LogService	RequestServerOutput	
+method	LogService	Warn	Call=Logging
+method	LogService	GetLogHistoryAsync	Call=Logging
+method	Logger	Error	Call=Logging
+method	Logger	GetLogger	Call=Logging
+method	Logger	Info	Call=Logging
+method	Logger	Log	Call=Logging
+method	Logger	Output	Call=Logging
+method	Logger	Warn	Call=Logging
+method	LoginService	Logout	
+method	LoginService	PromptLogin	
+method	MLService	IsPostProcessReady	
+method	MLService	SetPostProcessEnabled	
+method	MLService	CreateSessionAsync	Call=Basic
+method	MLService	LoadPostProcessModelAsync	
+method	MLSession	ForwardAsync	Call=Basic
+method	MakeupDescription	GetAppliedInstance	Call=AvatarAppearance
+method	MarkerCurve	GetMarkerAtIndex	Call=Animation
+method	MarkerCurve	GetMarkers	Call=Animation
+method	MarkerCurve	InsertMarkerAtTime	Call=Animation
+method	MarkerCurve	RemoveMarkerAtIndex	Call=Animation
+method	MarketplaceService	BindReceiptHandler	Call=Monetization
+method	MarketplaceService	ClearProductInfoCaches	
+method	MarketplaceService	IsPurchaseSimulated	
+method	MarketplaceService	OpenShop	Call=PromptExternalPurchase
+method	MarketplaceService	PlayerCanMakePurchases	
+method	MarketplaceService	PrepareCollectiblesPurchase	
+method	MarketplaceService	PromptBulkPurchase	Call=PromptExternalPurchase
+method	MarketplaceService	PromptBundlePurchase	Call=PromptExternalPurchase
+method	MarketplaceService	PromptCancelSubscription	Call=PromptExternalPurchase
+method	MarketplaceService	PromptCollectiblesPurchase	
+method	MarketplaceService	PromptGamePassPurchase	Call=PromptExternalPurchase
+method	MarketplaceService	PromptNativePurchase	
+method	MarketplaceService	PromptNativePurchaseWithContext	
+method	MarketplaceService	PromptNativePurchaseWithLocalPlayer	
+method	MarketplaceService	PromptNativePurchaseWithLocalPlayerWithPaymentSessionId	
+method	MarketplaceService	PromptNativePurchaseWithPaymentSessionId	
+method	MarketplaceService	PromptPremiumPurchase	Call=PromptExternalPurchase
+method	MarketplaceService	PromptProductPurchase	Call=PromptExternalPurchase
+method	MarketplaceService	PromptPurchase	Call=PromptExternalPurchase
+method	MarketplaceService	PromptRobloxPurchase	
+method	MarketplaceService	PromptRobloxSubscriptionPurchase	Call=PromptExternalPurchase
+method	MarketplaceService	PromptSubscriptionPurchase	Call=PromptExternalPurchase
+method	MarketplaceService	PromptThirdPartyPurchase	
+method	MarketplaceService	PromptVIPServerPurchase	Call=PromptExternalPurchase
+method	MarketplaceService	RedeemGamePassFreeTrial	
+method	MarketplaceService	RefreshBulkPurchase	
+method	MarketplaceService	ReportAssetSale	
+method	MarketplaceService	ReportRobuxUpsellStarted	
+method	MarketplaceService	SignalAssetTypePurchased	
+method	MarketplaceService	SignalCheckPlayerHasRobloxSubscription	
+method	MarketplaceService	SignalClientPurchaseSuccess	
+method	MarketplaceService	SignalMockPurchasePremium	
+method	MarketplaceService	SignalMockPurchaseRobloxSubscription	
+method	MarketplaceService	SignalPromptBulkPurchaseFinished	
+method	MarketplaceService	SignalPromptBundlePurchaseFinished	
+method	MarketplaceService	SignalPromptGamePassPurchaseFinished	
+method	MarketplaceService	SignalPromptPremiumPurchaseFinished	
+method	MarketplaceService	SignalPromptProductPurchaseFinished	
+method	MarketplaceService	SignalPromptPurchaseFinished	
+method	MarketplaceService	SignalPromptRobloxSubscriptionPurchaseFinished	
+method	MarketplaceService	SignalPromptSubscriptionPurchaseFinished	
+method	MarketplaceService	SignalRobuxTransferCompleted	
+method	MarketplaceService	SignalServerLuaDialogClosed	
+method	MarketplaceService	SignalUserSubscriptionStatusChanged	
+method	MarketplaceService	CanUsersTransferRobuxAsync	Call=PromptExternalPurchase
+method	MarketplaceService	GetAvailableSubscriptionProductsAsync	
+method	MarketplaceService	GetDeveloperProductsAsync	Call=AssetRead
+method	MarketplaceService	GetPassOwnershipAsync	Call=AssetRead
+method	MarketplaceService	GetProductInfo	Call=AssetRead
+method	MarketplaceService	GetProductInfoAsync	Call=AssetRead
+method	MarketplaceService	GetRobloxSubscriptionDetailsAsync	Call=Monetization
+method	MarketplaceService	GetRobuxBalance	
+method	MarketplaceService	GetSubscriptionProductInfoAsync	Call=AssetRead
+method	MarketplaceService	GetSubscriptionPurchaseInfoAsync	
+method	MarketplaceService	GetUserSubscriptionDetailsAsync	Call=Monetization
+method	MarketplaceService	GetUserSubscriptionDetailsInternalAsync	
+method	MarketplaceService	GetUserSubscriptionPaymentHistoryAsync	Call=Monetization
+method	MarketplaceService	GetUserSubscriptionStatusAsync	Call=Monetization
+method	MarketplaceService	GetUsersPriceLevelsAsync	Call=Monetization
+method	MarketplaceService	PerformBulkPurchase	
+method	MarketplaceService	PerformCancelSubscription	
+method	MarketplaceService	PerformPurchase	
+method	MarketplaceService	PerformPurchaseV2	
+method	MarketplaceService	PerformSubscriptionPurchase	
+method	MarketplaceService	PerformSubscriptionPurchaseV2	
+method	MarketplaceService	PerformSubscriptionPurchaseV3Async	
+method	MarketplaceService	PerformSubscriptionPurchaseWithRobuxAsync	
+method	MarketplaceService	PlayerOwnsAsset	Call=AssetRead
+method	MarketplaceService	PlayerOwnsAssetAsync	Call=AssetRead
+method	MarketplaceService	PlayerOwnsBundle	Call=AssetRead
+method	MarketplaceService	PlayerOwnsBundleAsync	Call=AssetRead
+method	MarketplaceService	PromptRobuxTransferAsync	Call=PromptExternalPurchase
+method	MarketplaceService	RankProductsAsync	Call=
+method	MarketplaceService	RecommendTopProductsAsync	Call=
+method	MarketplaceService	UserOwnsGamePassAsync	Call=AssetRead
+method	MatchmakingService	GetServerAttribute	Call=Basic
+method	MatchmakingService	InitializeServerAttributesForStudio	Call=Basic
+method	MatchmakingService	SetServerAttribute	Call=Basic
+method	MaterialService	GetBaseMaterialOverride	Call=Material
+method	MaterialService	GetIsMaterialActionAsToolEnabled	
+method	MaterialService	GetMaterialOverrideChanged	
+method	MaterialService	GetMaterialVariant	Call=Material
+method	MaterialService	GetOverrideStatus	
+method	MaterialService	SetBaseMaterialOverride	Call=Material
+method	MaterialService	SetCurrentMaterial	
+method	MaterialService	ToggleMaterialFillToolEnabled	
+method	MemStorageConnection	Disconnect	
+method	MemStorageService	Bind	
+method	MemStorageService	BindAndFire	
+method	MemStorageService	Call	
+method	MemStorageService	Fire	
+method	MemStorageService	GetItem	
+method	MemStorageService	HasItem	
+method	MemStorageService	RemoveItem	
+method	MemStorageService	SetItem	
+method	MemoryStoreDistributedCounter	GetAsync	Call=DataStore
+method	MemoryStoreDistributedCounter	IncrementAsync	Call=DataStore
+method	MemoryStoreHashMap	GetAsync	Call=DataStore
+method	MemoryStoreHashMap	ListItemsAsync	Call=DataStore
+method	MemoryStoreHashMap	RemoveAsync	Call=DataStore
+method	MemoryStoreHashMap	SetAsync	Call=DataStore
+method	MemoryStoreHashMap	UpdateAsync	Call=DataStore
+method	MemoryStoreQueue	AddAsync	Call=DataStore
+method	MemoryStoreQueue	GetSizeAsync	Call=DataStore
+method	MemoryStoreQueue	ReadAsync	Call=DataStore
+method	MemoryStoreQueue	RemoveAsync	Call=DataStore
+method	MemoryStoreService	GetDistributedCounter	Call=DataStore
+method	MemoryStoreService	GetHashMap	Call=DataStore
+method	MemoryStoreService	GetQueue	Call=DataStore
+method	MemoryStoreService	GetSortedMap	Call=DataStore
+method	MemoryStoreSortedMap	GetAsync	Call=DataStore
+method	MemoryStoreSortedMap	GetRangeAsync	Call=DataStore
+method	MemoryStoreSortedMap	GetSizeAsync	Call=DataStore
+method	MemoryStoreSortedMap	RemoveAsync	Call=DataStore
+method	MemoryStoreSortedMap	SetAsync	Call=DataStore
+method	MemoryStoreSortedMap	UpdateAsync	Call=DataStore
+method	MeshContentProvider	GetContentMemoryData	
+method	MeshPart	ApplyMesh	Call=Basic
+method	MeshPart	GetSurfaceSlotsAsync	Call=Basic
+method	MessagingService	PublishAsync	Call=ServerCommunication
+method	MessagingService	SubscribeAsync	Call=ServerCommunication
+method	MicroProfilerService	GetDataInRange	Call=Logging
+method	MicroProfilerService	GetDataSize	Call=Logging
+method	MicroProfilerService	ProcessCommand	Call=Logging
+method	MicroProfilerService	DumpToFileAsync	
+method	Model	AddPersistentPlayer	Call=
+method	Model	BreakJoints	Call=
+method	Model	GetBoundingBox	Call=
+method	Model	GetExtentsSize	Call=
+method	Model	GetModelCFrame	Call=
+method	Model	GetModelSize	Call=
+method	Model	GetPersistentPlayers	Call=
+method	Model	GetPrimaryPartCFrame	Call=
+method	Model	GetScale	Call=
+method	Model	MakeJoints	Call=
+method	Model	MoveTo	Call=
+method	Model	RemovePersistentPlayer	Call=
+method	Model	ResetOrientationToIdentity	Call=
+method	Model	ScaleTo	Call=
+method	Model	SetIdentityOrientation	Call=
+method	Model	SetPrimaryPartCFrame	Call=
+method	Model	TranslateBy	Call=
+method	Model	breakJoints	Call=
+method	Model	makeJoints	Call=
+method	Model	move	Call=
+method	Model	moveTo	Call=
+method	ModerationService	BindReviewableContentEventProcessor	Call=Consequences
+method	ModerationService	BindViolationProcessor	Call=Consequences
+method	ModerationService	CreateReviewableContentKey	Call=Consequences
+method	ModerationService	MockViolationCallbackAsync	Call=Consequences
+method	ModerationService	CreateReviewableContentAsync	Call=Consequences
+method	ModerationService	InternalRequestReviewableContentReviewAsync	
+method	MomentsService	CheckMomentTextStatusAsync	
+method	MomentsService	CreatePostAsync	
+method	MomentsService	FetchPostAsync	
+method	MomentsService	GenerateMomentTextAsync	
+method	Motor	SetDesiredAngle	Call=Physics
+method	NetworkPeer	InitializeRemoteAllowList	
+method	NetworkPeer	SetOutgoingKBPSLimit	
+method	NetworkReplicator	GetPlayer	Call=Network | Players
+method	NotificationService	ActionEnabled	
+method	NotificationService	ActionTaken	
+method	NotificationService	CancelAllNotification	
+method	NotificationService	CancelNotification	
+method	NotificationService	ScheduleNotification	
+method	NotificationService	SubscribeToRccEventNamespace	
+method	NotificationService	SubscribeToTopic	
+method	NotificationService	SwitchedToAppShellFeature	
+method	NotificationService	UnsubscribeFromTopic	
+method	NotificationService	GetScheduledNotifications	
+method	Object	GetPropertyChangedSignal	Call=
+method	Object	IsA	Call=;CallParallel=
+method	Object	isA	Call=
+method	OpenCloudApiV1	CreateModel	Call=Network
+method	OpenCloudApiV1	CreateUserNotificationAsync	Call=Network
+method	OpenCloudService	GetApiV1	Call=Network
+method	OpenCloudService	RegisterOpenCloud	
+method	OpenCloudService	RegistrationComplete	
+method	OpenCloudService	HttpRequestAsync	
+method	OpenCloudService	InvokeAsync	Call=Network
+method	OrderedDataStore	GetSortedAsync	Call=DataStore
+method	PVInstance	GetPivot	Call=;CallParallel=
+method	PVInstance	PivotTo	Call=
+method	PackageService	GetOverrides	
+method	PackageService	RevertAttributeOverridesAsync	
+method	PackageService	RevertInstanceOverridesAsync	
+method	PackageService	RevertPropertyOverridesAsync	
+method	PackageService	UpdateAsync	
+method	Pages	GetCurrentPage	Call=
+method	Pages	AdvanceToNextPageAsync	Call=
+method	PartOperation	SubstituteGeometry	Call=Basic | CSG
+method	ParticleEmitter	Clear	Call=Basic
+method	ParticleEmitter	Emit	Call=Basic
+method	ParticleEmitter	FastForward	
+method	ParticleEmitter2D	Clear	Call=Basic
+method	ParticleEmitter2D	Emit	Call=Basic
+method	ParticleEmitter2D	FastForward	
+method	Path	GetPointCoordinates	Call=Basic
+method	Path	GetWaypoints	Call=Basic
+method	Path	CheckOcclusionAsync	Call=Basic
+method	Path	ComputeAsync	Call=Basic
+method	Path2D	GetBoundingRect	Call=UI
+method	Path2D	GetControlPoint	Call=UI
+method	Path2D	GetControlPoints	Call=UI
+method	Path2D	GetLength	Call=UI
+method	Path2D	GetMaxControlPoints	Call=UI
+method	Path2D	GetPositionOnCurve	Call=UI
+method	Path2D	GetPositionOnCurveArcLength	Call=UI
+method	Path2D	GetSegmentCount	
+method	Path2D	GetTangentOnCurve	Call=UI
+method	Path2D	GetTangentOnCurveArcLength	Call=UI
+method	Path2D	InsertControlPoint	Call=UI
+method	Path2D	RemoveControlPoint	Call=UI
+method	Path2D	SetControlPoints	Call=UI
+method	Path2D	UpdateControlPoint	Call=UI
+method	Path3D	GetControlPoint	
+method	Path3D	GetControlPoints	
+method	Path3D	GetLength	
+method	Path3D	GetMaxControlPoints	
+method	Path3D	GetPositionOnCurve	
+method	Path3D	GetPositionOnCurveArcLength	
+method	Path3D	GetSegmentCount	
+method	Path3D	GetTangentOnCurve	
+method	Path3D	GetTangentOnCurveArcLength	
+method	Path3D	InsertControlPoint	
+method	Path3D	RemoveControlPoint	
+method	Path3D	SetControlPoints	
+method	Path3D	UpdateControlPoint	
+method	PathfindingService	CreatePath	Call=Basic
+method	PathfindingService	ComputeRawPathAsync	Call=Basic
+method	PathfindingService	ComputeSmoothPathAsync	Call=Basic
+method	PathfindingService	FindPathAsync	Call=Basic
+method	PermissionsService	GetIsThirdPartyAssetAllowed	
+method	PermissionsService	GetIsThirdPartyPurchaseAllowed	
+method	PermissionsService	GetIsThirdPartyTeleportAllowed	
+method	PermissionsService	GetPermissions	
+method	PermissionsService	SetPermissions	
+method	PhysicsService	CollisionGroupContainsPart	Call=Physics
+method	PhysicsService	CollisionGroupSetCollidable	Call=Physics
+method	PhysicsService	CollisionGroupsAreCollidable	Call=Physics
+method	PhysicsService	CreateCollisionGroup	Call=Physics
+method	PhysicsService	GetCollisionGroupId	Call=Physics
+method	PhysicsService	GetCollisionGroupName	Call=Physics
+method	PhysicsService	GetCollisionGroups	Call=Physics
+method	PhysicsService	GetMaxCollisionGroups	Call=Physics
+method	PhysicsService	GetRegisteredCollisionGroups	Call=Physics
+method	PhysicsService	IkSolve	
+method	PhysicsService	IsCollisionGroupRegistered	Call=Physics
+method	PhysicsService	LocalIkSolve	
+method	PhysicsService	RegisterCollisionGroup	Call=Physics
+method	PhysicsService	RemoveCollisionGroup	Call=Physics
+method	PhysicsService	RenameCollisionGroup	Call=Physics
+method	PhysicsService	SetPartCollisionGroup	Call=Physics
+method	PhysicsService	UnregisterCollisionGroup	Call=Physics
+method	PlacesService	StartPlaySolo	
+method	PlacesService	StopPlaySolo	
+method	PlayerGui	GetTopbarTransparency	Call=UI
+method	PlayerGui	SetTopbarTransparency	Call=UI
+method	PlayerScripts	ClearComputerCameraMovementModes	Call=Input | Players
+method	PlayerScripts	ClearComputerMovementModes	Call=Input | Players
+method	PlayerScripts	ClearTouchCameraMovementModes	Call=Input | Players
+method	PlayerScripts	ClearTouchMovementModes	Call=Input | Players
+method	PlayerScripts	GetRegisteredComputerCameraMovementModes	
+method	PlayerScripts	GetRegisteredComputerMovementModes	
+method	PlayerScripts	GetRegisteredTouchCameraMovementModes	
+method	PlayerScripts	GetRegisteredTouchMovementModes	
+method	PlayerScripts	RegisterComputerCameraMovementMode	Call=Input | Players
+method	PlayerScripts	RegisterComputerMovementMode	Call=Input | Players
+method	PlayerScripts	RegisterTouchCameraMovementMode	Call=Input | Players
+method	PlayerScripts	RegisterTouchMovementMode	Call=Input | Players
+method	PlayerViewService	GetDeviceCameraCFrame	Call=SensitiveInput
+method	PlayerViewService	GetDeviceCameraCFrameForSelfView	
+method	PlayerViewService	OnCameraCFrameReplicationRequest	
+method	PlayerViewService	UpdateDeviceCFrame	
+method	Players	Chat	
+method	Players	CreateLocalPlayer	
+method	Players	CreateThumbnailPlayer	
+method	Players	GetPlayerByUserId	Call=Players;CallParallel=Players
+method	Players	GetPlayerFromCharacter	Call=Players
+method	Players	GetPlayers	Call=Players;CallParallel=Players
+method	Players	ReportAbuse	
+method	Players	ReportAbuseV3	
+method	Players	ReportAvatarAbuse	
+method	Players	ReportChatAbuse	
+method	Players	ResetLocalPlayer	
+method	Players	SetChatStyle	
+method	Players	SetLocalPlayerInfo	
+method	Players	TeamChat	
+method	Players	WhisperChat	
+method	Players	getPlayers	Call=Players
+method	Players	playerFromCharacter	Call=Players
+method	Players	players	Call=Players
+method	Players	BanAsync	Call=Players | Consequences
+method	Players	CreateHumanoidModelFromDescription	Call=AvatarAppearance | Players
+method	Players	CreateHumanoidModelFromDescriptionAsync	Call=AvatarAppearance | Players
+method	Players	CreateHumanoidModelFromUserId	Call=Players
+method	Players	CreateHumanoidModelFromUserIdAsync	Call=Players
+method	Players	GetBanHistoryAsync	Call=Players | Consequences
+method	Players	GetCharacterAppearanceAsync	Call=Players
+method	Players	GetCharacterAppearanceInfoAsync	Call=Players
+method	Players	GetFriendsAsync	Call=Players | Social
+method	Players	GetHumanoidDescriptionFromOutfitId	Call=AvatarAppearance | Players
+method	Players	GetHumanoidDescriptionFromOutfitIdAsync	Call=AvatarAppearance | Players
+method	Players	GetHumanoidDescriptionFromUserId	Call=AvatarAppearance | Players
+method	Players	GetHumanoidDescriptionFromUserIdAsync	Call=AvatarAppearance | Players
+method	Players	GetNameFromUserIdAsync	Call=Players
+method	Players	GetProfileConfigurationFromUserIdAsync	Call=AvatarAppearance | Players
+method	Players	GetUserIdFromNameAsync	Call=Players
+method	Players	GetUserThumbnailAsync	Call=Players
+method	Players	UnbanAsync	Call=Players | Consequences
+method	PluginManagementService	SetAutoUpdate	
+method	PluginManagementService	GetOTAPluginVersion	
+method	PluginManagementService	ListPluginGuisAsync	
+method	PointsService	GetAwardablePoints	Call=Basic
+method	PointsService	AwardPoints	Call=Basic
+method	PointsService	GetGamePointBalance	Call=Basic
+method	PointsService	GetPointBalance	Call=Basic
+method	PolicyService	CanViewBrandProjectAsync	Call=Basic
+method	PolicyService	GetPolicyInfoForPlayerAsync	Call=Basic
+method	PolicyService	GetPolicyInfoForServerRobloxOnlyAsync	
+method	PopLatencyService	GetForcedPop	
+method	PopLatencyService	GetSnapshot	
+method	PopLatencyService	IsEnabled	
+method	PopLatencyService	SetForcedPop	
+method	Pose	AddSubPose	Call=Animation
+method	Pose	GetSubPoses	Call=Animation
+method	Pose	RemoveSubPose	Call=Animation
+method	ProceduralModel	ForceGeneration	Call=Basic
+method	ProceduralModel	WaitForGenerationAsync	Call=Basic
+method	ProximityPrompt	InputHoldBegin	Call=UI | Input
+method	ProximityPrompt	InputHoldEnd	Call=UI | Input
+method	PublishService	PublishDescendantAssets	
+method	PublishService	TagEmoteAnimation	
+method	PublishService	CreateAssetAndWaitForAssetId	
+method	PublishService	CreateAssetOrAssetVersionAndPollAssetWithTelemetryAsync	
+method	PublishService	CreateAssetOrAssetVersionAndPollAssetWithTelemetryAsyncWithAddParam	
+method	PublishService	CreateAssetOrAssetVersionAndPollAssetWithTelemetryAsyncWithAddParamErrorJson	
+method	PublishService	PublishCageMeshAsync	
+method	PublishService	PublishDescendantAssetsAsync	
+method	QueueService	GetStandardQueue	Call=DataStore
+method	RecommendationService	LogActionEvent	Call=Basic
+method	RecommendationService	LogImpressionEvent	Call=Basic
+method	RecommendationService	LogPreferenceEvent	Call=Basic
+method	RecommendationService	GenerateItemListAsync	Call=Basic
+method	RecommendationService	GetRecommendationItemAsync	Call=Basic
+method	RecommendationService	RegisterItemAsync	Call=Basic
+method	RecommendationService	RemoveItemAsync	Call=Basic
+method	RecommendationService	UpdateItemAsync	Call=Basic
+method	ReflectionService	GetClass	Call=
+method	ReflectionService	GetClasses	Call=
+method	ReflectionService	GetEventsOfClass	Call=
+method	ReflectionService	GetMethodsOfClass	Call=
+method	ReflectionService	GetPropertiesOfClass	Call=
+method	ReflectionService	GetPropertyNames	
+method	ReflectionService	GetStyledPropertyNames	
+method	RemoteCommandService	ExecuteCommand	
+method	RemoteCommandService	GetExecutingPlayer	
+method	RemoteCommandService	GetReceivedUpdateSignal	
+method	RemoteCommandService	GetStoppingSignal	
+method	RemoteCommandService	SendUpdate	
+method	RemoteCommandService	ExecuteCommandAsync	
+method	RemoteEvent	FireAllClients	Call=RemoteEvent
+method	RemoteEvent	FireClient	Call=RemoteEvent
+method	RemoteEvent	FireServer	Call=RemoteEvent
+method	RemoteFunction	InvokeClient	Call=RemoteEvent
+method	RemoteFunction	InvokeServer	Call=RemoteEvent
+method	RenderingTest	RenderdocTriggerCapture	Call=Basic
+method	ReplicatedFirst	IsDefaultLoadingGuiRemoved	
+method	ReplicatedFirst	IsFinishedReplicating	
+method	ReplicatedFirst	RemoveDefaultLoadingScreen	Call=
+method	ReplicatedFirst	SetDefaultLoadingGuiRemoved	
+method	RocketPropulsion	Abort	Call=Physics
+method	RocketPropulsion	Fire	Call=Physics
+method	RocketPropulsion	fire	Call=Physics
+method	RotationCurve	GetKeyAtIndex	Call=Basic
+method	RotationCurve	GetKeyIndicesAtTime	Call=Basic
+method	RotationCurve	GetKeys	Call=Basic
+method	RotationCurve	GetValueAtTime	Call=Basic
+method	RotationCurve	InsertKey	Call=Basic
+method	RotationCurve	RemoveKeyAtIndex	Call=Basic
+method	RotationCurve	SetKeys	Call=Basic
+method	RunService	BindToAnimation	Call=Basic
+method	RunService	BindToAnimationParallel	Call=Basic
+method	RunService	BindToRenderStep	Call=Basic
+method	RunService	BindToSimulation	Call=Basic
+method	RunService	BindToSimulationParallel	Call=Basic
+method	RunService	GetControlAndVariantRolloutFlags	
+method	RunService	GetCoreScriptVersion	
+method	RunService	GetPhysicsStepId	
+method	RunService	GetPredictionStatus	Call=Basic
+method	RunService	GetRobloxClientChannel	
+method	RunService	GetRobloxClientIxpEnrolledExperiments	
+method	RunService	GetRobloxGuiFocused	
+method	RunService	GetRobloxVersion	
+method	RunService	GetTotalScriptPlusExecutionTime	
+method	RunService	IsClient	Call=Basic;CallParallel=Basic
+method	RunService	IsEdit	
+method	RunService	IsResimulating	Call=Basic;CallParallel=Basic
+method	RunService	IsRunMode	Call=Basic;CallParallel=Basic
+method	RunService	IsRunning	Call=Basic
+method	RunService	IsServer	Call=Basic;CallParallel=Basic
+method	RunService	IsStudio	Call=Basic;CallParallel=Basic
+method	RunService	IsTeamCreateViewer	
+method	RunService	IsTeamTest	
+method	RunService	Pause	
+method	RunService	Reset	
+method	RunService	Run	
+method	RunService	Set3dRenderingEnabled	
+method	RunService	SetPredictionMode	Call=Basic
+method	RunService	SetRobloxGuiFocused	
+method	RunService	Stop	
+method	RunService	UnbindFromRenderStep	Call=Basic
+method	RunService	getThrottleFramerateEnabled	
+method	RunService	setThrottleFramerateEnabled	
+method	SceneAnalysisService	GetAnimationMemoryAsync	Call=
+method	SceneAnalysisService	GetAudioMemoryAsync	Call=
+method	SceneAnalysisService	GetCollisionGeometryMemoryAsync	Call=
+method	SceneAnalysisService	GetInstanceCompositionAsync	Call=
+method	SceneAnalysisService	GetScriptMemoryAsync	Call=
+method	SceneAnalysisService	GetTriangleCompositionAsync	Call=
+method	SceneAnalysisService	GetUnparentedInstancesAsync	Call=
+method	Script	GetHash	
+method	ScriptContext	AddCoreScriptLocal	
+method	ScriptContext	CompressLuaApp	
+method	ScriptContext	EnableCoverage	
+method	ScriptContext	GetCoverageStats	
+method	ScriptContext	GetLuauHeapInstanceReferenceReport	
+method	ScriptContext	GetLuauHeapMemoryReport	
+method	ScriptContext	ReportLuaRequireCount	
+method	ScriptContext	SetTimeout	
+method	ScriptProfilerService	ClientRequestData	
+method	ScriptProfilerService	ClientStart	
+method	ScriptProfilerService	ClientStop	
+method	ScriptProfilerService	DeserializeJSON	
+method	ScriptProfilerService	SaveScriptProfilingData	
+method	ScriptProfilerService	ServerRequestData	
+method	ScriptProfilerService	ServerStart	
+method	ScriptProfilerService	ServerStop	
+method	ScriptService	ResolveModulePath	Call=
+method	ScrollingFrame	ClearInertialScrolling	
+method	ScrollingFrame	GetSampledInertialVelocity	
+method	ScrollingFrame	GetScrollVelocity	Call=UI
+method	ScrollingFrame	ResetScrollVelocity	Call=UI
+method	ScrollingFrame	ScrollToTop	
+method	Seat	Sit	Call=Basic | AvatarBehavior
+method	Selection	Add	
+method	Selection	AddFocusCallback	
+method	Selection	ClearTerrainSelectionHack	
+method	Selection	Get	
+method	Selection	Remove	
+method	Selection	Set	
+method	Selection	SetTerrainSelectionHack	
+method	SensorBase	Sense	Call=
+method	ServiceProvider	FindService	Call=;CallParallel=
+method	ServiceProvider	GetService	Call=
+method	ServiceProvider	getService	Call=
+method	ServiceProvider	service	Call=
+method	ServiceVisibilityService	SetServiceVisibilityPreference	
+method	SharedTableRegistry	GetSharedTable	Call=ScriptGlobals;CallParallel=ScriptGlobals
+method	SharedTableRegistry	SetSharedTable	Call=ScriptGlobals;CallParallel=ScriptGlobals
+method	SkateboardPlatform	ApplySpecificImpulse	Call=Basic
+method	SlimContentProvider	GetContentMemoryData	
+method	Smoke	FastForward	
+method	SocialService	GetPlayersByPartyId	Call=Social
+method	SocialService	HideSelfView	Call=Social
+method	SocialService	InvokeGameInvitePromptClosed	
+method	SocialService	InvokeIrisInvite	
+method	SocialService	InvokeIrisInvitePromptClosed	
+method	SocialService	InvokeShareSheetClosed	
+method	SocialService	PromptGameInvite	Call=Social
+method	SocialService	PromptPhoneBook	Call=Social
+method	SocialService	PromptRsvpToEventCompleted	
+method	SocialService	RateExperiencePromptCompleted	
+method	SocialService	ShowSelfView	Call=Social
+method	SocialService	SignalFeedbackSubmissionCompleted	
+method	SocialService	SignalFeedbackSubmissionPermissionDenied	
+method	SocialService	UpdatePlayerPartyData	
+method	SocialService	CanSendCallInviteAsync	Call=Social
+method	SocialService	CanSendGameInviteAsync	Call=Social
+method	SocialService	GetEventRsvpStatusAsync	Call=Social
+method	SocialService	GetExperienceEventAsync	Call=Social
+method	SocialService	GetPartyAsync	Call=Social
+method	SocialService	GetUpcomingExperienceEventsAsync	Call=Social
+method	SocialService	PromptFeedbackSubmissionAsync	Call=Social
+method	SocialService	PromptLinkSharing	Call=Social
+method	SocialService	PromptLinkSharingAsync	Call=Social
+method	SocialService	PromptRateExperienceAsync	Call=Social
+method	SocialService	PromptRsvpToEventAsync	Call=Social
+method	Sound	GetPlaybackState	
+method	Sound	GetUnderlyingAudioPlayer	
+method	Sound	GetWorldCFrame	
+method	Sound	Pause	Call=LegacySound
+method	Sound	Play	Call=LegacySound
+method	Sound	Resume	Call=LegacySound
+method	Sound	Stop	Call=LegacySound
+method	Sound	pause	Call=LegacySound
+method	Sound	play	Call=LegacySound
+method	Sound	stop	Call=LegacySound
+method	SoundService	BeginRecording	
+method	SoundService	DebugClearDetachedPlaybacks	
+method	SoundService	EnableDetachedPlaybackMetadata	
+method	SoundService	GetAudioApiByDefault	
+method	SoundService	GetAudioInstances	
+method	SoundService	GetDetachedPlaybackData	
+method	SoundService	GetInputDevice	
+method	SoundService	GetInputDevices	
+method	SoundService	GetListener	Call=Audio
+method	SoundService	GetListenerWorldCFrame	
+method	SoundService	GetMixerTime	Call=Audio
+method	SoundService	GetOutputDevice	
+method	SoundService	GetOutputDevices	
+method	SoundService	GetPeakLevel	
+method	SoundService	GetSoundMemoryData	
+method	SoundService	InsertAsset	
+method	SoundService	OpenAttenuationCurveEditor	
+method	SoundService	OpenDirectionalCurveEditor	
+method	SoundService	PlayLocalSound	Call=Audio
+method	SoundService	SetAudioApiByDefault	
+method	SoundService	SetInputDevice	
+method	SoundService	SetListener	Call=Audio
+method	SoundService	SetOutputDevice	
+method	SoundService	SetRecordingDevice	
+method	SoundService	SetSoundEnabled	
+method	SoundService	EndRecording	
+method	SoundService	GetRecordingDevices	
+method	Sparkles	FastForward	
+method	StandardQueue	BatchCommitAsync	Call=DataStore
+method	StandardQueue	PublishAsync	Call=DataStore
+method	StandardQueue	SubscribeAsync	Call=DataStore
+method	StarterGui	GetCoreGuiEnabled	Call=UI
+method	StarterGui	RegisterGetCore	
+method	StarterGui	RegisterSetCore	
+method	StarterGui	SetCore	Call=UI
+method	StarterGui	SetCoreGuiEnabled	Call=UI
+method	StarterGui	GetCore	Call=UI
+method	StarterPlayer	ClearDefaults	
+method	StartupMessageService	ExecuteActionButton	
+method	StartupMessageService	GetStartupMessage	
+method	Stats	GetBrowserTrackerId	
+method	Stats	GetHarmonyQualityLevel	
+method	Stats	GetMemoryCategoryNames	
+method	Stats	GetMemoryUsageMbAllCategories	
+method	Stats	GetMemoryUsageMbAllCategoriesFiltered	
+method	Stats	GetMemoryUsageMbFiltered	
+method	Stats	GetMemoryUsageMbForTag	Call=
+method	Stats	GetTotalMemoryUsageMb	Call=
+method	Stats	ResetHarmonyMemoryTarget	
+method	Stats	SetHarmonyMemoryTarget	
+method	Stats	GetPaginatedMemoryByTexture	
+method	StatsItem	GetValue	
+method	StatsItem	GetValueString	
+method	StopWatchReporter	FinishTask	
+method	StopWatchReporter	SendReport	
+method	StopWatchReporter	StartTask	
+method	StudioTestService	AddPlayers	Call=
+method	StudioTestService	CanLeaveTest	Call=
+method	StudioTestService	EndTest	Call=
+method	StudioTestService	GetTestArgs	Call=
+method	StudioTestService	LeaveTest	Call=
+method	StudioTestService	ExecuteMultiplayerTestAsync	
+method	StudioTestService	ExecutePlayModeAsync	
+method	StudioTestService	ExecuteRunModeAsync	
+method	StudioTheme	GetColor	
+method	StyleBase	GetStyleRules	Call=UI
+method	StyleBase	InsertStyleRule	Call=UI
+method	StyleBase	SetStyleRules	Call=UI
+method	StyleQuery	GetCondition	Call=UI
+method	StyleQuery	GetConditions	Call=UI
+method	StyleQuery	SetCondition	Call=UI
+method	StyleQuery	SetConditions	Call=UI
+method	StyleRule	GetDefaultPropertyTransition	Call=UI
+method	StyleRule	GetProperties	Call=UI
+method	StyleRule	GetPropertiesResolved	
+method	StyleRule	GetProperty	Call=UI
+method	StyleRule	GetPropertyResolved	
+method	StyleRule	GetPropertyTransitions	Call=UI
+method	StyleRule	SetDefaultPropertyTransition	Call=UI
+method	StyleRule	SetProperties	Call=UI
+method	StyleRule	SetProperty	Call=UI
+method	StyleRule	SetPropertyTransition	Call=UI
+method	StyleRule	SetPropertyTransitions	Call=UI
+method	StyleSheet	GetDerives	Call=UI
+method	StyleSheet	SetDerives	Call=UI
+method	StylingService	GetAppliedStyles	
+method	StylingService	GetStyleInfo	
+method	StylingService	GetStyleSheetDerivesChain	
+method	StylingService	GetStyleSheetInfo	
+method	StylingService	UpdateUnitTestOnly	
+method	Team	GetPlayers	Call=Players;CallParallel=Players
+method	Teams	GetTeams	Call=Players
+method	Teams	RebalanceTeams	Call=Players
+method	TeleportOptions	GetTeleportData	Call=Teleport
+method	TeleportOptions	SetTeleportData	Call=Teleport
+method	TeleportService	Block	
+method	TeleportService	GetArrivingTeleportGui	Call=UI | Teleport
+method	TeleportService	GetLocalPlayerTeleportData	Call=Teleport
+method	TeleportService	GetTeleportSetting	Call=Teleport
+method	TeleportService	GetThirdPartyTeleportInfo	
+method	TeleportService	PromptExperienceDetailsCompleted	
+method	TeleportService	SetTeleportGui	Call=UI | Teleport
+method	TeleportService	SetTeleportSetting	Call=Teleport
+method	TeleportService	Teleport	Call=UI | Teleport
+method	TeleportService	TeleportCancel	
+method	TeleportService	TeleportReconnect	
+method	TeleportService	TeleportSwitchServer	
+method	TeleportService	TeleportToPlaceInstance	Call=UI | Teleport
+method	TeleportService	TeleportToPrivateServer	Call=UI | Teleport
+method	TeleportService	TeleportToSpawnByName	Call=UI | Teleport
+method	TeleportService	TeleportTrustedBackForth	
+method	TeleportService	TeleportTrustedBackHistory	
+method	TeleportService	TeleportedPlacesBackHistory	
+method	TeleportService	TeleportedUniversesBackHistory	
+method	TeleportService	GetPlayerPlaceInstanceAsync	Call=Teleport
+method	TeleportService	PromptExperienceDetailsAsync	Call=Teleport
+method	TeleportService	ReserveServer	Call=Teleport
+method	TeleportService	ReserveServerAsync	Call=Teleport
+method	TeleportService	TeleportAsync	Call=UI | Teleport
+method	TeleportService	TeleportPartyAsync	Call=UI | Teleport
+method	TeleportService	UnblockAsync	
+method	Terrain	AutowedgeCell	Call=Environment
+method	Terrain	AutowedgeCells	Call=Environment
+method	Terrain	CanSmoothVoxelsBeUpgraded	
+method	Terrain	CellCenterToWorld	Call=Environment
+method	Terrain	CellCornerToWorld	Call=Environment
+method	Terrain	Clear	Call=Environment
+method	Terrain	ClearVoxelsAsync_beta	Call=Environment
+method	Terrain	ConvertToSmooth	
+method	Terrain	CopyRegion	Call=Environment
+method	Terrain	CountCells	Call=Environment
+method	Terrain	CreateVoxelBuffer_beta	
+method	Terrain	FillBall	Call=Environment
+method	Terrain	FillBallSlot	
+method	Terrain	FillBlock	Call=Environment
+method	Terrain	FillBlockSlot	
+method	Terrain	FillCylinder	Call=Environment
+method	Terrain	FillCylinderSlot	
+method	Terrain	FillRegion	Call=Environment
+method	Terrain	FillRegionSlot	
+method	Terrain	FillWedge	Call=Environment
+method	Terrain	FillWedgeSlot	
+method	Terrain	GenerateWaterFlowMap	
+method	Terrain	GetCell	Call=Environment
+method	Terrain	GetMaterialColor	Call=Environment;CallParallel=Environment
+method	Terrain	GetMaterialSlot	Call=Environment
+method	Terrain	GetTerrainWireframe	
+method	Terrain	GetWaterCell	Call=Environment
+method	Terrain	IsMaterialSlotInvalid	
+method	Terrain	IterateVoxelsAsync_beta	Call=Environment
+method	Terrain	ModifyVoxelsAsync_beta	Call=Environment
+method	Terrain	PasteRegion	Call=Environment
+method	Terrain	ReadVoxelChannels	Call=Environment;CallParallel=Environment
+method	Terrain	ReadVoxels	Call=Environment;CallParallel=Environment
+method	Terrain	ReadVoxelsAsync_beta	Call=Environment
+method	Terrain	ReplaceMaterial	Call=Environment
+method	Terrain	ReplaceMaterialInTransform	
+method	Terrain	ReplaceMaterialInTransformSubregion	
+method	Terrain	ReplaceMaterialInTransformSubregionSlot	
+method	Terrain	ResetMaterialSlot	Call=Environment
+method	Terrain	ResetWaterFlowMap	
+method	Terrain	SetCell	Call=Environment
+method	Terrain	SetCells	Call=Environment
+method	Terrain	SetMaterialColor	Call=Environment
+method	Terrain	SetMaterialInTransform	
+method	Terrain	SetMaterialInTransformSubregion	
+method	Terrain	SetMaterialInTransformSubregionSlot	
+method	Terrain	SetMaterialSlot	Call=Environment
+method	Terrain	SetWaterCell	Call=Environment
+method	Terrain	SmoothRegion	
+method	Terrain	SmoothRegionMaterialSlots	
+method	Terrain	WorldToCell	Call=Environment
+method	Terrain	WorldToCellPreferEmpty	Call=Environment
+method	Terrain	WorldToCellPreferSolid	Call=Environment
+method	Terrain	WriteVoxelChannels	Call=Environment
+method	Terrain	WriteVoxels	Call=Environment
+method	Terrain	WriteVoxelsAsync_beta	Call=Environment
+method	Terrain	DrawBufferAsync	
+method	Terrain	ReadBufferAsync	
+method	TerrainIterateOperation	CommitBlock	Call=Environment
+method	TerrainModifyOperation	CommitBlock	Call=Environment
+method	TerrainRegion	ApplyTransform	
+method	TerrainRegion	ApplyTransformSubregion	
+method	TerrainRegion	ConvertToSmooth	
+method	TerrainRegion	GetRegionWireframe	
+method	TerrainWriteOperation	CommitBlock	Call=Environment
+method	TerrainWriteOperation	GetBlock	Call=Environment
+method	TestCase	Assert	
+method	TestCase	AssertLegacy	
+method	TestCase	Check	Call=
+method	TestCase	EndTest	
+method	TestCase	GetTestTags	Call=
+method	TestCase	Message	
+method	TestCase	Require	Call=
+method	TestCase	RequireLegacy	
+method	TestExecutionContext	Skip	Call=
+method	TestFailure	GetActual	Call=
+method	TestFailure	GetExpected	Call=
+method	TestFailure	GetSource	Call=
+method	TestResult	GetFailures	Call=
+method	TestResult	GetTestTags	Call=
+method	TestRunResult	GetTests	Call=
+method	TestService	Check	Call=
+method	TestService	Checkpoint	Call=
+method	TestService	ConvertSlimAcrToObj	
+method	TestService	CreateAndSavePropertySet	
+method	TestService	CreateExtraAssetsFileFromPropertySet	
+method	TestService	Done	Call=
+method	TestService	Error	Call=
+method	TestService	Fail	Call=
+method	TestService	FetchExtraAssets	
+method	TestService	GetTestControlSchema	
+method	TestService	GetTestControls	
+method	TestService	ListTests	Call=
+method	TestService	Message	Call=
+method	TestService	RegisterSuite	Call=
+method	TestService	RegisterTest	Call=
+method	TestService	RegisterTestLegacy	
+method	TestService	Require	Call=
+method	TestService	ResetTestControl	
+method	TestService	ResetTestRegistry	Call=
+method	TestService	ScopeTime	Call=
+method	TestService	SetTestControl	
+method	TestService	SignalProfilingCapture	
+method	TestService	SignalProfilingStart	
+method	TestService	SignalProfilingStop	
+method	TestService	StartTestSession	
+method	TestService	StopTestSession	
+method	TestService	TakeSnapshot	
+method	TestService	TranscodePropertySet	
+method	TestService	Warn	Call=
+method	TestService	getTestSessionProviderStats	
+method	TestService	isFeatureEnabled	Call=
+method	TestService	CaptureScreenshotAsync	
+method	TestService	FetchTestControlsAsync	
+method	TestService	RequestValidationAsync	
+method	TestService	Run	
+method	TestService	RunAsync	
+method	TestService	RunTestsAsync	Call=
+method	TestService	StartAudioCaptureAsync	
+method	TestService	StartVideoCaptureAsync	
+method	TestService	StopAudioCaptureAsync	
+method	TestService	StopVideoCaptureAsync	
+method	TestSuite	GetTestTags	Call=
+method	TestSuite	RegisterTest	Call=
+method	TextBox	CaptureFocus	Call=UI
+method	TextBox	IsFocused	Call=UI
+method	TextBox	ReleaseFocus	Call=UI
+method	TextBox	ResetKeyboardMode	
+method	TextBox	SetTextFromInput	
+method	TextButton	SetTextFromInput	
+method	TextChannel	DisplaySystemMessage	Call=Chat
+method	TextChannel	SetDirectChatRequester	Call=Chat
+method	TextChannel	AddUserAsync	Call=Chat
+method	TextChannel	SendAsync	Call=Chat
+method	TextChannel	SendDictatedSpeechAsync	
+method	TextChannel	SendInternalAsync	
+method	TextChannel	SendPresetAsync	
+method	TextChatService	ChatIsLoaded	
+method	TextChatService	DisplayBubble	Call=Chat
+method	TextChatService	GetTextChannelWindows	
+method	TextChatService	HasAllocatedUniverseChatContext	
+method	TextChatService	IsProtectedChatEnabled	
+method	TextChatService	SendEnableChatButtonClicked	
+method	TextChatService	SendEnableChatButtonShown	
+method	TextChatService	SendExpChatLoadSuccess	
+method	TextChatService	SendExpChatMessageClientRendered	
+method	TextChatService	SendExpChatWindowScroll	
+method	TextChatService	SendExpChatWindowStatusChange	
+method	TextChatService	SendTextChatCommandClientSent	
+method	TextChatService	setModerationModeEnabled	
+method	TextChatService	CanUserChatAsync	Call=Chat
+method	TextChatService	CanUsersChatAsync	Call=Chat
+method	TextChatService	CanUsersDirectChatAsync	Call=Chat
+method	TextChatService	CanUsersWhisperAsync	
+method	TextChatService	GetChatGroupsAsync	Call=Chat
+method	TextChatService	GetChatableUserCountAsync	
+method	TextChatService	GetPresetsAsync	
+method	TextChatService	OnUserChatSettingUpdateAsync	
+method	TextChatService	SendDictatedSpeechUniverseChatAsync	
+method	TextChatService	SendUniverseChatMessageAsync	
+method	TextChatService	SendUniverseChatPresetAsync	
+method	TextDocument	ReadAsync	
+method	TextFilterResult	GetChatForUserAsync	Call=UI
+method	TextFilterResult	GetNonChatStringForBroadcastAsync	Call=UI
+method	TextFilterResult	GetNonChatStringForUserAsync	Call=UI
+method	TextFilterTranslatedResult	GetTranslationForLocale	Call=UI
+method	TextFilterTranslatedResult	GetTranslations	Call=UI
+method	TextGenerator	GenerateTextAsync	Call=Basic
+method	TextLabel	SetTextFromInput	
+method	TextService	GetFontMemoryData	
+method	TextService	GetTextSize	Call=UI
+method	TextService	SetResolutionScale	
+method	TextService	FilterAndTranslateStringAsync	Call=UI
+method	TextService	FilterStringAsync	Call=UI
+method	TextService	GetFamilyInfoAsync	Call=UI
+method	TextService	GetTextBoundsAsync	Call=UI
+method	TextService	GetTextSizeOffsetAsync	Call=UI
+method	Tool	Activate	Call=Input
+method	Tool	Deactivate	Call=Input
+method	Trail	Clear	Call=Basic
+method	Translator	FormatByKey	Call=Basic
+method	Translator	RobloxOnlyTranslate	
+method	Translator	Translate	Call=Basic
+method	TweenBase	Cancel	Call=
+method	TweenBase	Pause	Call=
+method	TweenBase	Play	Call=
+method	TweenService	Create	Call=Basic
+method	TweenService	GetValue	Call=Basic;CallParallel=Basic
+method	TweenService	SmoothDamp	Call=Basic;CallParallel=Basic
+method	UGCValidationService	AreInstanceTreesEquivalent	
+method	UGCValidationService	CalculateAverageEditableCageMeshDistance	
+method	UGCValidationService	CalculateEditableMeshInsideMeshPercentage	
+method	UGCValidationService	CalculateEditableMeshModifiedCageBoundingBox	
+method	UGCValidationService	CalculateEditableMeshNumModifiedCageUVsInSet	
+method	UGCValidationService	CalculateEditableMeshTotalSurfaceArea	
+method	UGCValidationService	CalculateEditableMeshUniqueUVCount	
+method	UGCValidationService	CheckEditableMeshInCameraFrustum	
+method	UGCValidationService	CreateEditableImageFromBinaryStringRobloxOnly	
+method	UGCValidationService	CreateEditableMeshFromBinaryStringRobloxOnly	
+method	UGCValidationService	GetBoundingBoxManipulationData	
+method	UGCValidationService	GetCurveAnimationRenderedFrames	
+method	UGCValidationService	GetDynamicHeadEditableMeshInactiveControls	
+method	UGCValidationService	GetEditableCagingRelevancyMetrics	
+method	UGCValidationService	GetEditableImageSize	
+method	UGCValidationService	GetEditableMeshMaxNearbyVerticesCollisions	
+method	UGCValidationService	GetEditableMeshSkinningTransferJointsInfo	
+method	UGCValidationService	GetEditableMeshTriCount	
+method	UGCValidationService	GetEditableMeshVertColors	
+method	UGCValidationService	GetEditableMeshVerticesSimilarityRate	
+method	UGCValidationService	GetEditableMeshVerts	
+method	UGCValidationService	GetExpectedTposeRotation	
+method	UGCValidationService	GetFacsDrivenJointNamesFromEditableMesh	
+method	UGCValidationService	GetLayeredClothingPostDeformationSize	
+method	UGCValidationService	GetMaximalJointDistancesWithinFacs	
+method	UGCValidationService	GetMinAndMaxMeshSizeAcrossAllFacs	
+method	UGCValidationService	GetPropertyValue	
+method	UGCValidationService	GetSkinnedJointNamesFromEditableMesh	
+method	UGCValidationService	IsEditableMeshNumCoplanarIntersectionsOverLimit	
+method	UGCValidationService	RegisterAlternateMesh	
+method	UGCValidationService	RegisterUGCValidationFunction	
+method	UGCValidationService	ReportUGCValidationCounter	
+method	UGCValidationService	ReportUGCValidationFailureTelemetry	
+method	UGCValidationService	ReportUGCValidationTelemetry	
+method	UGCValidationService	ResetCollisionFidelity	
+method	UGCValidationService	ResetCollisionFidelityWithEditableMeshDataLua	
+method	UGCValidationService	SetMeshIdBlocking	
+method	UGCValidationService	ValidateDynamicHeadEditableMesh	
+method	UGCValidationService	ValidateEditableMeshCageMeshIntersection	
+method	UGCValidationService	ValidateEditableMeshCageUVCoincident	
+method	UGCValidationService	ValidateEditableMeshCageUVTriangleArea	
+method	UGCValidationService	ValidateEditableMeshFacialBounds	
+method	UGCValidationService	ValidateEditableMeshFacialExpressiveness	
+method	UGCValidationService	ValidateEditableMeshMisMatchUV	
+method	UGCValidationService	ValidateEditableMeshOverlappingVertices	
+method	UGCValidationService	ValidateEditableMeshTriangleArea	
+method	UGCValidationService	ValidateEditableMeshUVDuplicates	
+method	UGCValidationService	ValidateEditableMeshUVSpace	
+method	UGCValidationService	ValidateEditableMeshUVValuesInReference	
+method	UGCValidationService	ValidateEditableMeshUniqueUVCount	
+method	UGCValidationService	ValidateEditableMeshVertColors	
+method	UGCValidationService	ValidateHSRMeshIds	
+method	UGCValidationService	ValidateLeaderSkinnedVertsNearCageIslands	
+method	UGCValidationService	ValidatePartBBoxAfterFullFacs	
+method	UGCValidationService	ValidatePropertiesSensible	
+method	UGCValidationService	ValidateSkinnedEditableMesh	
+method	UGCValidationService	CalculateBodyMaxCageDistance	
+method	UGCValidationService	CanLoadAsset	
+method	UGCValidationService	CreateEditableImageOriginalSizeAsync	
+method	UGCValidationService	DoesMeshHaveSkinningData	
+method	UGCValidationService	DoesSurfaceAppearanceMatchTexturePackAsync	
+method	UGCValidationService	FetchAssetWithFormat	
+method	UGCValidationService	GetLayeredClothingPostDeformationSizeAsync	
+method	UGCValidationService	GetMeshDataBinaryString	
+method	UGCValidationService	GetMeshVerts	
+method	UGCValidationService	GetSerializedSizeExcludingCollisionAsync	
+method	UGCValidationService	IsDeformedLayeredClothingOutOfRenderBounds	
+method	UIDragDetector	AddConstraintFunction	Call=UI
+method	UIDragDetector	GetReferencePosition	Call=UI
+method	UIDragDetector	GetReferenceRotation	Call=UI
+method	UIDragDetector	SetDragStyleFunction	Call=UI
+method	UIGridStyleLayout	ApplyLayout	Call=UI
+method	UIGridStyleLayout	SetCustomSortFunction	Call=UI
+method	UIPageLayout	JumpTo	Call=UI
+method	UIPageLayout	JumpToIndex	Call=UI
+method	UIPageLayout	Next	Call=UI
+method	UIPageLayout	Previous	Call=UI
+method	UniqueIdLookupService	GetInstanceByRfc4122String	
+method	UniqueIdLookupService	GetOrCreateUniqueId	
+method	UniqueIdLookupService	GetOrCreateUniqueIdRemoteCommand	
+method	UnreliableRemoteEvent	FireAllClients	Call=RemoteEvent
+method	UnreliableRemoteEvent	FireClient	Call=RemoteEvent
+method	UnreliableRemoteEvent	FireServer	Call=RemoteEvent
+method	UserInputService	CreateVirtualInput	Call=Input
+method	UserInputService	CreateVirtualInputForPluginGuiId	
+method	UserInputService	GamepadSupports	Call=Input
+method	UserInputService	GetConnectedGamepads	Call=Input
+method	UserInputService	GetDeviceAcceleration	Call=Input
+method	UserInputService	GetDeviceGravity	Call=Input
+method	UserInputService	GetDeviceLevel	
+method	UserInputService	GetDeviceRotation	Call=Input
+method	UserInputService	GetDeviceType	
+method	UserInputService	GetFocusedTextBox	Call=Input
+method	UserInputService	GetGamepadConnected	Call=Input
+method	UserInputService	GetGamepadState	Call=Input
+method	UserInputService	GetImageForKeyCode	Call=Input
+method	UserInputService	GetKeysPressed	Call=Input
+method	UserInputService	GetLastInputType	Call=Input
+method	UserInputService	GetMouseButtonsPressed	Call=Input
+method	UserInputService	GetMouseDelta	Call=Input
+method	UserInputService	GetMouseLocation	Call=Input
+method	UserInputService	GetNavigationGamepads	Call=Input
+method	UserInputService	GetPasteText	
+method	UserInputService	GetPlatform	
+method	UserInputService	GetStringForKeyCode	Call=Input
+method	UserInputService	GetSupportedGamepadKeyCodes	Call=Input
+method	UserInputService	GetUserCFrame	Call=Input
+method	UserInputService	IsGamepadButtonDown	Call=Input
+method	UserInputService	IsKeyDown	Call=Input
+method	UserInputService	IsMouseButtonPressed	Call=Input
+method	UserInputService	IsNavigationGamepad	Call=Input
+method	UserInputService	RecenterUserHeadCFrame	Call=Input
+method	UserInputService	SendAppUISizes	
+method	UserInputService	SetNavigationGamepad	Call=Input
+method	UserService	GetUserFromGlobalUserIdAsync	Call=Basic
+method	UserService	GetUserInfosByUserIdsAsync	Call=Basic
+method	VRService	GetTouchpadMode	Call=Input
+method	VRService	GetUserCFrame	Call=Input
+method	VRService	GetUserCFrameEnabled	Call=Input
+method	VRService	IsMaquettes	
+method	VRService	IsVRAppBuild	
+method	VRService	RecenterUserHeadCFrame	Call=Input
+method	VRService	RequestNavigation	Call=Input
+method	VRService	SetTouchpadMode	Call=Input
+method	ValueCurve	GetKeyAtIndex	Call=Basic
+method	ValueCurve	GetKeyIndicesAtTime	Call=Basic
+method	ValueCurve	GetKeys	Call=Basic
+method	ValueCurve	GetValueAtTime	Call=Basic
+method	ValueCurve	InsertKey	Call=Basic
+method	ValueCurve	InsertKeyValue	Call=Basic
+method	ValueCurve	RemoveKeyAtIndex	Call=Basic
+method	ValueCurve	SetKeys	Call=Basic
+method	Vector3Curve	GetValueAtTime	Call=Basic
+method	Vector3Curve	X	Call=Basic
+method	Vector3Curve	Y	Call=Basic
+method	Vector3Curve	Z	Call=Basic
+method	VehicleSeat	Sit	Call=Basic | AvatarBehavior
+method	VideoCaptureService	ClearMockInput	
+method	VideoCaptureService	GetCameraDevices	
+method	VideoCaptureService	SetMockInputAsync	
+method	VideoDisplay	GetConnectedWires	Call=UI
+method	VideoDisplay	GetInputPins	Call=UI
+method	VideoDisplay	GetOutputPins	Call=UI
+method	VideoFrame	Pause	Call=Audio | UI
+method	VideoFrame	Play	Call=Audio | UI
+method	VideoFrame	SetStudioPreview	
+method	VideoPlayer	GetConnectedWires	Call=Audio | UI
+method	VideoPlayer	GetInputPins	Call=Audio | UI
+method	VideoPlayer	GetOutputPins	Call=Audio | UI
+method	VideoPlayer	Pause	Call=Audio | UI
+method	VideoPlayer	Play	Call=Audio | UI
+method	VideoPlayer	SetStudioPreview	
+method	VideoPlayer	Unload	Call=Audio | UI
+method	VideoPlayer	LoadAsync	Call=Audio | UI
+method	VideoSampler	GetSamplesAtTimesAsync	Call=UI
+method	VideoService	GameStreamingEnabled	
+method	VideoService	CreateVideoSamplerAsync	Call=UI
+method	ViewportFrame	CaptureSnapshotAsync	
+method	VirtualInput	SendKey	Call=
+method	VirtualInput	SendMouseButton	Call=
+method	VirtualInput	SendMouseDelta	Call=
+method	VirtualInput	SendMousePosition	Call=
+method	VirtualInput	SendPointerAction	Call=
+method	VirtualInput	SendTextInput	Call=
+method	VirtualInputManager	Dump	
+method	VirtualInputManager	HandleGamepadAxisInput	
+method	VirtualInputManager	HandleGamepadButtonInput	
+method	VirtualInputManager	HandleGamepadConnect	
+method	VirtualInputManager	HandleGamepadDisconnect	
+method	VirtualInputManager	SendAccelerometerEvent	
+method	VirtualInputManager	SendGravityEvent	
+method	VirtualInputManager	SendGyroscopeEvent	
+method	VirtualInputManager	SendKeyEvent	
+method	VirtualInputManager	SendMouseButtonEvent	
+method	VirtualInputManager	SendMouseMoveDeltaEvent	
+method	VirtualInputManager	SendMouseMoveEvent	
+method	VirtualInputManager	SendMouseWheelEvent	
+method	VirtualInputManager	SendScroll	
+method	VirtualInputManager	SendTextInputCharacterEvent	
+method	VirtualInputManager	SendTouchEvent	
+method	VirtualInputManager	SetInputTypesToIgnore	
+method	VirtualInputManager	StartPlaying	
+method	VirtualInputManager	StartPlayingJSON	
+method	VirtualInputManager	StartRecording	
+method	VirtualInputManager	StopPlaying	
+method	VirtualInputManager	StopRecording	
+method	VirtualInputManager	sendRobloxEvent	
+method	VirtualInputManager	sendThemeChangeEvent	
+method	VirtualInputManager	WaitForInputEventsProcessed	
+method	VirtualUser	Button1Down	
+method	VirtualUser	Button1Up	
+method	VirtualUser	Button2Down	
+method	VirtualUser	Button2Up	
+method	VirtualUser	CaptureController	
+method	VirtualUser	ClickButton1	
+method	VirtualUser	ClickButton2	
+method	VirtualUser	MoveMouse	
+method	VirtualUser	SetKeyDown	
+method	VirtualUser	SetKeyUp	
+method	VirtualUser	StartRecording	
+method	VirtualUser	StopRecording	
+method	VirtualUser	TypeKey	
+method	VoiceChatInternal	GetAndClearCallFailureMessage	
+method	VoiceChatInternal	GetAudioProcessingSettings	
+method	VoiceChatInternal	GetChannelId	
+method	VoiceChatInternal	GetGroupId	
+method	VoiceChatInternal	GetMicDevices	
+method	VoiceChatInternal	GetParticipants	
+method	VoiceChatInternal	GetSessionId	
+method	VoiceChatInternal	GetVoiceChatApiVersion	
+method	VoiceChatInternal	GetVoiceChatAvailable	
+method	VoiceChatInternal	GetVoiceExperienceId	
+method	VoiceChatInternal	IsContextVoiceEnabled	
+method	VoiceChatInternal	IsPublishPaused	
+method	VoiceChatInternal	IsSubscribePaused	
+method	VoiceChatInternal	JoinByGroupId	
+method	VoiceChatInternal	JoinByGroupIdToken	
+method	VoiceChatInternal	Leave	
+method	VoiceChatInternal	LogPublisherWebRTCStats	
+method	VoiceChatInternal	LogSubscriptionWebRTCStats	
+method	VoiceChatInternal	PublishPause	
+method	VoiceChatInternal	SetMicDevice	
+method	VoiceChatInternal	SubscribeBlock	
+method	VoiceChatInternal	SubscribePause	
+method	VoiceChatInternal	SubscribePauseAll	
+method	VoiceChatInternal	SubscribeRetry	
+method	VoiceChatInternal	SubscribeUnblock	
+method	VoiceChatInternal	IsVoiceEnabledForUserIdAsync	
+method	VoiceChatService	getInternalChannelId	
+method	VoiceChatService	getInternalGroupId	
+method	VoiceChatService	getInternalPublishPause	
+method	VoiceChatService	getInternalSessionId	
+method	VoiceChatService	getInternalSubscribePause	
+method	VoiceChatService	getInternalSubscribePauseAll	
+method	VoiceChatService	getInternalVoiceChatApiVersion	
+method	VoiceChatService	isInternalPublishPaused	
+method	VoiceChatService	joinVoice	
+method	VoiceChatService	lastVoiceChatConnectivity	
+method	VoiceChatService	lastVoiceChatRemoteOperations	
+method	VoiceChatService	lastVoiceChatStats	
+method	VoiceChatService	lastVoiceChatSubscriptions	
+method	VoiceChatService	leaveVoice	
+method	VoiceChatService	notifyServerACSCleanup	
+method	VoiceChatService	rejoinVoice	
+method	VoiceChatService	GetChatGroupsAsync	Call=Audio | Chat
+method	VoiceChatService	IsVoiceEnabledForUserIdAsync	Call=Audio | Chat
+method	WebStreamClient	Close	Call=Network
+method	WebStreamClient	Send	Call=Network
+method	Wire	RenameToDefault	
+method	WireframeHandleAdornment	AddLine	Call=Basic | UI
+method	WireframeHandleAdornment	AddLines	Call=Basic | UI
+method	WireframeHandleAdornment	AddPath	Call=Basic | UI
+method	WireframeHandleAdornment	AddText	Call=Basic | UI
+method	WireframeHandleAdornment	Clear	Call=Basic | UI
+method	Workspace	ApplyRecommendedStreamingSettings	
+method	Workspace	BreakJoints	
+method	Workspace	CalculateJumpDistance	
+method	Workspace	CalculateJumpHeight	
+method	Workspace	CalculateJumpPower	
+method	Workspace	ExperimentalSolverIsEnabled	
+method	Workspace	GetNumAwakeParts	Call=Basic;CallParallel=Basic
+method	Workspace	GetPhysicsThrottling	Call=Basic;CallParallel=Basic
+method	Workspace	GetRealPhysicsFPS	Call=Basic;CallParallel=Basic
+method	Workspace	GetServerTimeNow	Call=Basic;CallParallel=Basic
+method	Workspace	JoinToOutsiders	Call=Physics
+method	Workspace	MakeJoints	
+method	Workspace	PGSIsEnabled	Call=Basic
+method	Workspace	SetAvatarUnificationMode	
+method	Workspace	SetMeshPartHeadsAndAccessories	
+method	Workspace	SetPhysicsThrottleEnabled	
+method	Workspace	UnjoinFromOutsiders	Call=Physics
+method	Workspace	ZoomToExtents	
+method	WorkspaceAnnotation	GetAbsolutePosition	
+method	WorkspaceAnnotation	SetAdorneeOffsetFromAbsolutePosition	
+method	WorldRoot	ArePartsTouchingOthers	Call=
+method	WorldRoot	Blockcast	Call=;CallParallel=
+method	WorldRoot	BulkMoveTo	Call=
+method	WorldRoot	CacheCurrentTerrain	
+method	WorldRoot	ClearCachedTerrain	
+method	WorldRoot	CollisionGroupSetCollidable	Call=Physics
+method	WorldRoot	CollisionGroupsAreCollidable	Call=Physics
+method	WorldRoot	FindPartOnRay	Call=
+method	WorldRoot	FindPartOnRayWithIgnoreList	Call=
+method	WorldRoot	FindPartOnRayWithWhitelist	Call=
+method	WorldRoot	FindPartsInRegion3	Call=
+method	WorldRoot	FindPartsInRegion3WithIgnoreList	Call=
+method	WorldRoot	FindPartsInRegion3WithWhiteList	Call=
+method	WorldRoot	GetAwakeContactNormals	
+method	WorldRoot	GetAwakeContactParts	
+method	WorldRoot	GetAwakeContactPositions	
+method	WorldRoot	GetAwakeRootParts	
+method	WorldRoot	GetMaxCollisionGroups	Call=Physics
+method	WorldRoot	GetPartBoundsInBox	Call=;CallParallel=
+method	WorldRoot	GetPartBoundsInRadius	Call=;CallParallel=
+method	WorldRoot	GetPartsInPart	Call=;CallParallel=
+method	WorldRoot	GetRegisteredCollisionGroups	Call=Physics
+method	WorldRoot	IKMoveTo	
+method	WorldRoot	IsCollisionGroupRegistered	Call=Physics
+method	WorldRoot	IsRegion3Empty	Call=
+method	WorldRoot	IsRegion3EmptyWithIgnoreList	Call=
+method	WorldRoot	Raycast	Call=;CallParallel=
+method	WorldRoot	RaycastCachedTerrain	
+method	WorldRoot	RegisterCollisionGroup	Call=Physics
+method	WorldRoot	RenameCollisionGroup	Call=Physics
+method	WorldRoot	SetInsertPoint	
+method	WorldRoot	Shapecast	Call=
+method	WorldRoot	Simulate	
+method	WorldRoot	Spherecast	Call=;CallParallel=
+method	WorldRoot	StepPhysics	
+method	WorldRoot	UnregisterCollisionGroup	Call=Physics
+method	WorldRoot	findPartOnRay	Call=
+method	WorldRoot	findPartsInRegion3	Call=
+method	WrapDeformer	SetCageMeshContent	Call=AvatarAppearance
+method	WrapDeformer	CreateEditableMeshAsync	Call=AvatarAppearance
+method	WrapDeformer	GetDeformedCFrameAsync	Call=AvatarAppearance
+method	WrapTarget	CreateTextureInCageSpaceAsync	Call=AvatarAppearance | DynamicGeneration
+method	WrapTarget	CreateTextureInTargetSpaceAsync	Call=AvatarAppearance | DynamicGeneration
+method	WrapTextureTransfer	PrepareProjectionMeshDataAsync	Call=AvatarAppearance | DynamicGeneration

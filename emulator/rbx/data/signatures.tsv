@@ -1,0 +1,2401 @@
+AccessoryDescription	GetAppliedInstance	Instance			
+Actor	BindToMessage	Connection	string;WeakFunctionRef		
+Actor	BindToMessageParallel	Connection	string;WeakFunctionRef		
+Actor	SendMessage	Void	string;Tuple		
+AdGui	GetSingleReportAdInfo	ValueMap		RobloxScript	
+AdGui	HandleLuaUIEvent	Void	Enum:AdUIEventType	RobloxScript	
+AdGui	forwardStateToLuaUI	Void		RobloxScript	
+AdService	CreateAdRewardFromDevProductId	AdReward	int64		
+AdService	GetAdTeleportInfo	Tuple		RobloxScript	
+AdService	GetReportAdInfo	ValueArray		RobloxScript	
+AdService	GetUniversalAppAdsEligibility	ValueTable		RobloxScript	
+AdService	HandleWhyThisAdClicked	Void	string;string	RobloxScript	
+AdService	HideEudsaDisclosure	Void		RobloxScript	
+AdService	IsAdLoaded	bool	Enum:AdFormat	RobloxScript	
+AdService	OnDemandVideoCompleteFromUI	Void	Enum:ShowAdResult;string;string;string	RobloxScript	
+AdService	RegisterDisclosureButton	Void	Instance;string		
+AdService	RegisterImpressionSource	Void	Instance;string		
+AdService	ReturnToPublisherExperience	Void	Enum:AdTeleportMethod	RobloxScript	
+AdService	SetAdGuiInteractivityHandlerInitialized	Void		RobloxScript	
+AdService	ShowVideoAd	Void			
+AdService	SubmitAdNotification	Void	int64;bool;bool;string;int64	RobloxScript	
+AdService	UnregisterAdOpportunity	Void	Instance		
+AdService	GetAdAvailabilityNowAsync	ValueTable	Enum:AdFormat		yields
+AdService	GetAdAvailabilityNowForUniverseAsync	ValueTable	Enum:AdFormat;int64;bool	RobloxScript	
+AdService	GetCampaignEligibilityAsync	ValueTable	string;Instance		yields
+AdService	RegisterAdOpportunityAsync	Void	Instance;int64?		yields
+AdService	ShowRewardedVideoAdAsync	Enum	Instance;AdReward;int64?		yields
+AdService	ShowRewardedVideoAdAtClientAsync	Enum	int64	RobloxScript	
+AnalyticsService	FireCustomEvent	Void	Instance;string;Variant?		
+AnalyticsService	FireEvent	Void	string;Variant		
+AnalyticsService	FireInGameEconomyEvent	Void	Instance;string;Enum:AnalyticsEconomyAction;string;int;string;Variant?;Variant?		
+AnalyticsService	FireLogEvent	Void	Instance;Enum:AnalyticsLogLevel;string;Variant?;Variant?		
+AnalyticsService	FirePlayerProgressionEvent	Void	Instance;string;Enum:AnalyticsProgressionStatus;Variant?;Variant?;Variant?		
+AnalyticsService	GetDurationLoggerTimestamp	int		InternalTest	
+AnalyticsService	LogCustomEvent	Void	Instance;string;double?;ValueTable?		
+AnalyticsService	LogEconomyEvent	Void	Instance;Enum:AnalyticsEconomyFlowType;string;float;float;string;string?;ValueTable?		
+AnalyticsService	LogFunnelStepEvent	Void	Instance;string;string?;int?;string?;ValueTable?		
+AnalyticsService	LogJourneyEvent	Void	Instance;string;string;string?;ValueTable?		
+AnalyticsService	LogOnboardingFunnelStepEvent	Void	Instance;int;string?;ValueTable?		
+AnalyticsService	LogProgressionCompleteEvent	Void	Instance;string;int;string?;ValueTable?		
+AnalyticsService	LogProgressionEvent	Void	Instance;string;Enum:AnalyticsProgressionType;int;string?;ValueTable?		
+AnalyticsService	LogProgressionFailEvent	Void	Instance;string;int;string?;ValueTable?		
+AnalyticsService	LogProgressionStartEvent	Void	Instance;string;int;string?;ValueTable?		
+AnalyticsService	GetPlayerSegmentsAsync	ValueTable	Instance		yields
+AnimationClipProvider	GetAnimationClip	Instance	ContentId	Plugin	
+AnimationClipProvider	GetAnimationClipById	Instance	int64;bool	Plugin	
+AnimationClipProvider	GetAnimationNodeDefinition	ValueTable	Enum:AnimationNodeType	RobloxScript	
+AnimationClipProvider	GetAnimationNodeTypes	ValueArray		RobloxScript	
+AnimationClipProvider	GetAnimationValueNodeDefinition	ValueTable	Enum:AnimationValueNodeType	RobloxScript	
+AnimationClipProvider	GetAnimationValueNodeTypes	ValueArray		RobloxScript	
+AnimationClipProvider	GetMemStats	ValueTable		RobloxScript	
+AnimationClipProvider	RegisterActiveAnimationClip	ContentId	Instance		
+AnimationClipProvider	RegisterAnimationClip	ContentId	Instance		
+AnimationClipProvider	GetAnimationClipAsync	Instance	ContentId		yields
+AnimationClipProvider	GetAnimations	Instance	User		yields
+AnimationClipProvider	GetAnimationsAsync	Instance	User		yields
+AnimationClipProvider	GetClipEvaluatorAsync	ClipEvaluator	ContentId		yields
+AnimationClipProvider	ReloadAnimationClipAsync	Instance	ContentId	RobloxScript	
+AnimationController	GetPlayingAnimationTracks	ValueArray			
+AnimationController	LoadAnimation	Instance	Instance		
+AnimationFromVideoCreatorService	CreateJob	string	string	RobloxScript	
+AnimationFromVideoCreatorService	DownloadJobResult	string	string;string	RobloxScript	
+AnimationFromVideoCreatorService	FullProcess	string	string;WeakFunctionRef	RobloxScript	
+AnimationFromVideoCreatorService	GetJobStatus	string	string	RobloxScript	
+AnimationNodeDefinition	AddInputPin	Void	string		
+AnimationNodeDefinition	GetOrderedInputPinNames	ValueArray			
+AnimationNodeDefinition	RemoveInputPin	Void	string		
+AnimationNodeDefinition	SetOrderedInputPinNames	Void	ValueArray		
+AnimationRigData	Dump	string		RobloxScript	
+AnimationRigData	GetLabels	ValueArray		RobloxScript	
+AnimationRigData	GetNames	ValueArray		RobloxScript	
+AnimationRigData	GetParents	ValueArray		RobloxScript	
+AnimationRigData	GetPostTransforms	ValueArray		RobloxScript	
+AnimationRigData	GetPreTransforms	ValueArray		RobloxScript	
+AnimationRigData	GetTransforms	ValueArray		RobloxScript	
+AnimationRigData	IsValidR15	bool		RobloxScript	
+AnimationRigData	IsValidR15Plus	bool		RobloxScript	
+AnimationRigData	LoadFromModel	bool	Instance	PluginOrOpenCloud	
+AnimationTrack	AdjustSpeed	Void	float?		
+AnimationTrack	AdjustWeight	Void	float?;float?		
+AnimationTrack	GetDebugData	ValueTable		RobloxScript	
+AnimationTrack	GetMarkerReachedSignal	EventInstance	string		
+AnimationTrack	GetParameter	Variant	string		
+AnimationTrack	GetParameterDefaults	ValueTable			
+AnimationTrack	GetTargetInstance	Instance	string		
+AnimationTrack	GetTargetNames	ValueArray			
+AnimationTrack	GetTimeOfKeyframe	double	string		
+AnimationTrack	Play	Void	float?;float?;float?		
+AnimationTrack	ResetGraph	Void		RobloxScript	
+AnimationTrack	SetParameter	Void	string;Variant		
+AnimationTrack	SetTargetInstance	Void	string;Instance		
+AnimationTrack	Stop	Void	float?		
+AnimationTrack	UpdateGraphNodeDefinition	bool	string;Instance	RobloxScript	
+AnimationTrack	UpdateGraphNodeProperty	bool	string;string;Variant;string?	RobloxScript	
+Animator	ApplyJointVelocities	Void	Variant		
+Animator	GetPlayingAnimationTracks	ValueArray			
+Animator	GetPlayingAnimationTracksCoreScript	ValueArray		RobloxScript	
+Animator	GetTrackByAnimationId	Instance	ContentId		
+Animator	LoadAnimation	Instance	Instance		
+Animator	LoadAnimationCoreScript	Instance	Instance	RobloxScript	
+Animator	LoadStreamAnimation	Instance	Instance	RobloxScript	
+Animator	LoadStreamAnimationForSelfieView_deprecated	Instance	Instance;Instance	RobloxScript	
+Animator	LoadStreamAnimationV2	Instance	Instance;Instance;bool?;bool?	RobloxScript	
+Animator	RegisterEvaluationParallelCallback	Void	WeakFunctionRef		
+Animator	StepAnimations	Void	float	PluginOrOpenCloud	
+Animator	StepAnimationsInternal	Void	float;ValueTable	RobloxScript	
+Animator	SynchronizeWith	Void	Instance	RobloxScript	
+Annotation	GetRequests	ValueTable		RobloxScript	
+Annotation	GetStringUniqueId	string		RobloxScript	
+Annotation	IsThreadParent	bool		RobloxScript	
+AssetService	CreateEditableImage	Object	ValueTable?		
+AssetService	CreateEditableMesh	Object	ValueTable?		
+AssetService	DeserializeInstance	Instance	string	RobloxScript	
+AssetService	GetOpaqueContentMetadataMap	ValueTable	Content	RobloxScript	
+AssetService	CachePartOperationsAsync	Void	ValueArray	RobloxScript	
+AssetService	CanEditAssetAsync	bool	Content	RobloxScript	
+AssetService	ComposeDecalAsync	Void	Instance;ValueArray		yields
+AssetService	CreateAssetAsync	Tuple	Object;Enum:AssetType;ValueTable?		yields
+AssetService	CreateAssetVersionAsync	Tuple	Object;Enum:AssetType;int64;ValueTable?		yields
+AssetService	CreateDataModelContentAsync	Tuple	Content;ValueTable?		yields
+AssetService	CreateDecalAsync	Instance	ValueTable		yields
+AssetService	CreateEditableImageAsync	Object	Content;ValueTable?		yields
+AssetService	CreateEditableImageFromDownloadAsync	Object	string	RobloxScript	
+AssetService	CreateEditableMeshAsync	Object	Content;ValueTable?		yields
+AssetService	CreateMeshPartAsync	Instance	Content;ValueTable?		yields
+AssetService	CreatePlaceAsync	int64	string;int64;string?		yields
+AssetService	CreatePlaceInPlayerInventoryAsync	int64	Instance;string;int64;string?		yields
+AssetService	CreateSurfaceAppearanceAsync	Instance	ValueTable		yields
+AssetService	CreateTextContentAsync	Content	string	RobloxScript	
+AssetService	CreateTextureAsync	Instance	ValueTable		yields
+AssetService	FetchAssetWithFormat	Instances	ContentId;string;ValueTable	RobloxScript	
+AssetService	GetAssetIdsForPackage	ValueArray	int64		yields
+AssetService	GetAssetIdsForPackageAsync	ValueArray	int64		yields
+AssetService	GetAudioMetadataAsync	ValueArray	ValueArray		yields
+AssetService	GetBundleDetailsAsync	ValueTable	int64		yields
+AssetService	GetCreatorAssetID	int64	int64		yields
+AssetService	GetGamePlacesAsync	Instance			yields
+AssetService	GetLatestVersionUriAsync	Content	Content		yields
+AssetService	LoadAssetAsync	Instance	int64		yields
+AssetService	PromptCreatePlatformContentAsync	Tuple	Instance;Object;Enum:AssetType		yields
+AssetService	PromptImportAnimationClipFromVideoAsync	Tuple	Instance;WeakFunctionRef		yields
+AssetService	ReadTextContentAsync	string	Content	RobloxScript	
+AssetService	SavePlaceAsync	Void	ValueTable?		yields
+AssetService	SearchAudio	Instance	Instance		yields
+AssetService	SearchAudioAsync	Instance	Instance		yields
+Attachment	GetAxis	Vector3			
+Attachment	GetConstraints	Instances			
+Attachment	GetSecondaryAxis	Vector3			
+Attachment	SetAxis	Void	Vector3		
+Attachment	SetSecondaryAxis	Void	Vector3		
+AudioAnalyzer	GetConnectedWires	Instances	string		
+AudioAnalyzer	GetInputPins	ValueArray			
+AudioAnalyzer	GetOutputPins	ValueArray			
+AudioAnalyzer	GetSpectrum	ValueArray			
+AudioChannelMixer	GetConnectedWires	Instances	string		
+AudioChannelMixer	GetInputPins	ValueArray			
+AudioChannelMixer	GetOutputPins	ValueArray			
+AudioChannelSplitter	GetConnectedWires	Instances	string		
+AudioChannelSplitter	GetInputPins	ValueArray			
+AudioChannelSplitter	GetOutputPins	ValueArray			
+AudioChorus	GetConnectedWires	Instances	string		
+AudioChorus	GetInputPins	ValueArray			
+AudioChorus	GetOutputPins	ValueArray			
+AudioCompressor	GetConnectedWires	Instances	string		
+AudioCompressor	GetInputPins	ValueArray			
+AudioCompressor	GetOutputPins	ValueArray			
+AudioDeviceInput	GetConnectedWires	Instances	string		
+AudioDeviceInput	GetInputPins	ValueArray			
+AudioDeviceInput	GetOutputPins	ValueArray			
+AudioDeviceInput	GetUserIdAccessList	ValueArray			
+AudioDeviceInput	SetUserIdAccessList	Void	ValueArray		
+AudioDeviceOutput	GetConnectedWires	Instances	string		
+AudioDeviceOutput	GetInputPins	ValueArray			
+AudioDeviceOutput	GetOutputPins	ValueArray			
+AudioDistortion	GetConnectedWires	Instances	string		
+AudioDistortion	GetInputPins	ValueArray			
+AudioDistortion	GetOutputPins	ValueArray			
+AudioEcho	GetConnectedWires	Instances	string		
+AudioEcho	GetInputPins	ValueArray			
+AudioEcho	GetOutputPins	ValueArray			
+AudioEcho	Reset	Void		RobloxScript	
+AudioEmitter	GetAngleAttenuation	ValueTable			
+AudioEmitter	GetAudibilityFor	float	Instance		
+AudioEmitter	GetConnectedWires	Instances	string		
+AudioEmitter	GetDistanceAttenuation	ValueTable			
+AudioEmitter	GetInputPins	ValueArray			
+AudioEmitter	GetInteractingListeners	Instances			
+AudioEmitter	GetOutputPins	ValueArray			
+AudioEmitter	GetWorldCFrame	CoordinateFrame		RobloxScript	
+AudioEmitter	SetAngleAttenuation	Void	~ValueTable		
+AudioEmitter	SetDistanceAttenuation	Void	~ValueTable		
+AudioEqualizer	GetConnectedWires	Instances	string		
+AudioEqualizer	GetInputPins	ValueArray			
+AudioEqualizer	GetOutputPins	ValueArray			
+AudioFader	GetConnectedWires	Instances	string		
+AudioFader	GetInputPins	ValueArray			
+AudioFader	GetOutputPins	ValueArray			
+AudioFilter	GetConnectedWires	Instances	string		
+AudioFilter	GetGainAt	float	float		
+AudioFilter	GetInputPins	ValueArray			
+AudioFilter	GetOutputPins	ValueArray			
+AudioFlanger	GetConnectedWires	Instances	string		
+AudioFlanger	GetInputPins	ValueArray			
+AudioFlanger	GetOutputPins	ValueArray			
+AudioGate	GetConnectedWires	Instances	string		
+AudioGate	GetInputPins	ValueArray			
+AudioGate	GetOutputPins	ValueArray			
+AudioGate	Reset	Void		RobloxScript	
+AudioLimiter	GetConnectedWires	Instances	string		
+AudioLimiter	GetInputPins	ValueArray			
+AudioLimiter	GetOutputPins	ValueArray			
+AudioListener	GetAngleAttenuation	ValueTable			
+AudioListener	GetAudibilityFor	float	Instance		
+AudioListener	GetConnectedWires	Instances	string		
+AudioListener	GetDistanceAttenuation	ValueTable			
+AudioListener	GetInputPins	ValueArray			
+AudioListener	GetInteractingEmitters	Instances			
+AudioListener	GetOutputPins	ValueArray			
+AudioListener	GetWorldCFrame	CoordinateFrame		RobloxScript	
+AudioListener	Reset	Void		RobloxScript	
+AudioListener	SetAngleAttenuation	Void	~ValueTable		
+AudioListener	SetDistanceAttenuation	Void	~ValueTable		
+AudioPitchShifter	GetConnectedWires	Instances	string		
+AudioPitchShifter	GetInputPins	ValueArray			
+AudioPitchShifter	GetOutputPins	ValueArray			
+AudioPlayer	Cancel	bool	int64?		
+AudioPlayer	GetConnectedWires	Instances	string		
+AudioPlayer	GetInputPins	ValueArray			
+AudioPlayer	GetOutputPins	ValueArray			
+AudioPlayer	GetPlaybackState	string		RobloxScript	
+AudioPlayer	Play	int64	double?		
+AudioPlayer	Stop	int64	double?		
+AudioPlayer	GetWaveformAsync	ValueArray	NumberRange;int		yields
+AudioRecorder	Clear	Void			
+AudioRecorder	GetConnectedWires	Instances	string		
+AudioRecorder	GetInputPins	ValueArray			
+AudioRecorder	GetOutputPins	ValueArray			
+AudioRecorder	GetTemporaryContent	Content			
+AudioRecorder	Stop	Void			
+AudioRecorder	CanRecordAsync	bool			yields
+AudioRecorder	GetUnrecordableInstancesAsync	Instances			yields
+AudioRecorder	RecordAsync	Void			yields
+AudioReverb	GetConnectedWires	Instances	string		
+AudioReverb	GetInputPins	ValueArray			
+AudioReverb	GetOutputPins	ValueArray			
+AudioReverb	Reset	Void		RobloxScript	
+AudioSpeechToText	GetConnectedWires	Instances	string		
+AudioSpeechToText	GetInputPins	ValueArray			
+AudioSpeechToText	GetOutputPins	ValueArray			
+AudioStreamReader	GetConnectedWires	Instances	string		
+AudioStreamReader	GetInputPins	ValueArray			
+AudioStreamReader	GetOutputPins	ValueArray			
+AudioStreamReader	Peek	int	~ValueArray		
+AudioStreamReader	Read	int	~ValueArray		
+AudioStreamWriter	GetConnectedWires	Instances	string		
+AudioStreamWriter	GetInputPins	ValueArray			
+AudioStreamWriter	GetOutputPins	ValueArray			
+AudioStreamWriter	Space	int			
+AudioStreamWriter	Write	int	~ValueArray		
+AudioTextToSpeech	GetConnectedWires	Instances	string		
+AudioTextToSpeech	GetInputPins	ValueArray			
+AudioTextToSpeech	GetOutputPins	ValueArray			
+AudioTextToSpeech	Pause	Void			
+AudioTextToSpeech	Play	Void			
+AudioTextToSpeech	Unload	Void			
+AudioTextToSpeech	GetWaveformAsync	ValueArray	NumberRange;int		yields
+AudioTextToSpeech	LoadAsync	Enum			yields
+AudioTextToSpeech	LoadPlatformAsync	Enum		RobloxScript	
+AudioTremolo	GetConnectedWires	Instances	string		
+AudioTremolo	GetInputPins	ValueArray			
+AudioTremolo	GetOutputPins	ValueArray			
+AudioWindSynthesizer	GetConnectedWires	Instances	string		
+AudioWindSynthesizer	GetInputPins	ValueArray			
+AudioWindSynthesizer	GetOutputPins	ValueArray			
+AuroraScriptService	FindBinding	Object	Instance;string		
+AuroraScriptService	FindBindings	ValueTable	Instance		
+AuroraScriptService	GetAllCollections	ValueArray			
+AuroraScriptService	GetLocalFrameId	int			
+AuroraScriptService	SendMessage	Void	Instance;string;string;Tuple		
+AuroraScriptService	getBehaviorObjects	Instances		RobloxScript	
+AuroraScriptService	getBehaviors	Instances			
+AuroraScriptService	getBehaviorsForInstance	Instances	Instance		
+AuroraScriptService	getInstancesForBehavior	Instances	Instance		
+AvatarAccessoryRules	willRemoveAccessory	bool	Instance;Instance	RobloxScript	
+AvatarClothingRules	WillLimitLayeredAccessoryAsync	bool	Instance;Instance	RobloxScript	
+AvatarCreationService	DeserializeAvatarModel	Instance	string	RobloxScript	
+AvatarCreationService	GetValidationRules	ValueTable			
+AvatarCreationService	HandleSelfieConsentResult	Void	bool	RobloxScript	
+AvatarCreationService	HandleSelfieQRResult	Void	bool;string	RobloxScript	
+AvatarCreationService	AutoSetupAvatarAsync	string	Instance;ValueTable;WeakFunctionRef?		yields
+AvatarCreationService	CreateCageMeshPartsWithScaleForExportAsync	Instance	Instance	RobloxScript	
+AvatarCreationService	GenerateAvatar2DPreviewAsync	string	ValueTable;WeakFunctionRef?		yields
+AvatarCreationService	GenerateAvatarAsync	string	ValueTable;WeakFunctionRef?		yields
+AvatarCreationService	GetBatchTokenDetailsAsync	ValueArray	ValueArray		yields
+AvatarCreationService	LoadAvatar2DPreviewAsync	Object	string		yields
+AvatarCreationService	LoadGeneratedAvatarAsync	Instance	string		yields
+AvatarCreationService	PrepareAvatarForPreviewAsync	Void	Instance		yields
+AvatarCreationService	PromptCreateAvatarAssetAsync	Tuple	string;Instance;Instance;Enum:AvatarAssetType		yields
+AvatarCreationService	PromptCreateAvatarAsync	Tuple	string;Instance;Instance		yields
+AvatarCreationService	PromptCreateMakeupAsync	Tuple	Instance;ValueArray;Color3?		yields
+AvatarCreationService	PromptSelectAvatarGenerationImageAsync	string	Instance		yields
+AvatarCreationService	RequestAvatarGenerationSessionAsync	Tuple	Instance;WeakFunctionRef		yields
+AvatarCreationService	ValidateUGCAccessoryAsync	Tuple	Instance;Instance;Enum:AccessoryType		yields
+AvatarCreationService	ValidateUGCBodyPartAsync	Tuple	Instance;Instance;Enum:BodyPart		yields
+AvatarCreationService	ValidateUGCFullBodyAsync	Tuple	Instance;Instance		yields
+AvatarEditorService	BustAvatarFetchCache	Void		RobloxScript	
+AvatarEditorService	GetAccessoryType	Enum	Enum:AvatarAssetType		
+AvatarEditorService	NoPromptApplyProfileConfiguration	bool	ValueTable	RobloxScript	
+AvatarEditorService	NoPromptCreateOutfit	bool	Instance;Enum:HumanoidRigType;string;int64?;ValueTable?;Variant	RobloxScript	
+AvatarEditorService	NoPromptDeleteOutfit	bool	int64	RobloxScript	
+AvatarEditorService	NoPromptRenameOutfit	bool	int64;string	RobloxScript	
+AvatarEditorService	NoPromptSaveAvatar	bool	Instance;Enum:HumanoidRigType;ValueTable;int64?;ValueTable?	RobloxScript	
+AvatarEditorService	NoPromptSaveAvatarThumbnailCustomization	bool	Enum:AvatarThumbnailCustomizationType;int64;float;float;float?	RobloxScript	
+AvatarEditorService	NoPromptSetFavorite	bool	int64;Enum:AvatarItemType;bool	RobloxScript	
+AvatarEditorService	NoPromptUpdateOutfit	bool	int64;Instance;Enum:HumanoidRigType;int64?;ValueTable?	RobloxScript	
+AvatarEditorService	PerformCreateOutfitWithDescription	Void	Instance;string;ValueTable?	RobloxScript	
+AvatarEditorService	PerformDeleteOutfit	Void		RobloxScript	
+AvatarEditorService	PerformRenameOutfit	Void	string	RobloxScript	
+AvatarEditorService	PerformSaveAvatarWithDescription	Void	Instance;ValueArray;ValueArray	RobloxScript	
+AvatarEditorService	PerformSetFavorite	Void		RobloxScript	
+AvatarEditorService	PerformUpdateOutfit	Void	Instance;ValueTable?	RobloxScript	
+AvatarEditorService	PromptAllowInventoryReadAccess	Void			
+AvatarEditorService	PromptCreateOutfit	Void	Instance;Enum:HumanoidRigType;ValueTable?;Variant?		
+AvatarEditorService	PromptDeleteOutfit	Void	int64		
+AvatarEditorService	PromptRenameOutfit	Void	int64		
+AvatarEditorService	PromptSaveAvatar	Void	Instance;Enum:HumanoidRigType		
+AvatarEditorService	PromptSetFavorite	Void	int64;Enum:AvatarItemType;bool		
+AvatarEditorService	PromptUpdateOutfit	Void	int64;Instance;Enum:HumanoidRigType		
+AvatarEditorService	SetAllowInventoryReadAccess	Void	bool	RobloxScript	
+AvatarEditorService	SignalCreateOutfitFailed	Void		RobloxScript	
+AvatarEditorService	SignalCreateOutfitPermissionDenied	Void		RobloxScript	
+AvatarEditorService	SignalDeleteOutfitFailed	Void		RobloxScript	
+AvatarEditorService	SignalDeleteOutfitPermissionDenied	Void		RobloxScript	
+AvatarEditorService	SignalRenameOutfitFailed	Void		RobloxScript	
+AvatarEditorService	SignalRenameOutfitPermissionDenied	Void		RobloxScript	
+AvatarEditorService	SignalSaveAvatarFailed	Void		RobloxScript	
+AvatarEditorService	SignalSaveAvatarPermissionDenied	Void		RobloxScript	
+AvatarEditorService	SignalSetFavoriteFailed	Void		RobloxScript	
+AvatarEditorService	SignalSetFavoritePermissionDenied	Void		RobloxScript	
+AvatarEditorService	SignalUpdateOutfitFailed	Void		RobloxScript	
+AvatarEditorService	SignalUpdateOutfitPermissionDenied	Void		RobloxScript	
+AvatarEditorService	refreshAvatarThumbnails	Void	ValueArray	RobloxScript	
+AvatarEditorService	CheckApplyDefaultClothing	Instance	Instance		yields
+AvatarEditorService	CheckApplyDefaultClothingAsync	Instance	Instance		yields
+AvatarEditorService	ConformToAvatarRules	Instance	Instance		yields
+AvatarEditorService	ConformToAvatarRulesAsync	Instance	Instance		yields
+AvatarEditorService	GetAvatarRules	ValueTable			yields
+AvatarEditorService	GetAvatarRulesAsync	ValueTable			yields
+AvatarEditorService	GetBatchItemDetails	ValueArray	ValueArray;Enum:AvatarItemType		yields
+AvatarEditorService	GetBatchItemDetailsAsync	ValueArray	ValueArray;Enum:AvatarItemType		yields
+AvatarEditorService	GetBundlesByAssetIdAsync	Instance	int64;int64?		yields
+AvatarEditorService	GetFavorite	bool	int64;Enum:AvatarItemType		yields
+AvatarEditorService	GetFavoriteAsync	bool	int64;Enum:AvatarItemType		yields
+AvatarEditorService	GetHeadShapesAsync	ValueArray			yields
+AvatarEditorService	GetInventory	Instance	ValueArray		yields
+AvatarEditorService	GetInventoryAsync	Instance	ValueArray		yields
+AvatarEditorService	GetItemDetails	ValueTable	int64;Enum:AvatarItemType		yields
+AvatarEditorService	GetItemDetailsAsync	ValueTable	int64;Enum:AvatarItemType		yields
+AvatarEditorService	GetOutfitDetails	ValueTable	int64		yields
+AvatarEditorService	GetOutfitDetailsAsync	ValueTable	int64		yields
+AvatarEditorService	GetOutfits	Instance	Enum:OutfitSource?;Enum:OutfitType?		yields
+AvatarEditorService	GetOutfitsAsync	Instance	Enum:OutfitSource?;Enum:OutfitType?		yields
+AvatarEditorService	GetRecommendedAssets	ValueArray	Enum:AvatarAssetType;int64?		yields
+AvatarEditorService	GetRecommendedAssetsAsync	ValueArray	Enum:AvatarAssetType;int64?		yields
+AvatarEditorService	GetRecommendedBundles	ValueArray	int64		yields
+AvatarEditorService	GetRecommendedBundlesAsync	ValueArray	int64		yields
+AvatarEditorService	SearchCatalog	Instance	CatalogSearchParams		yields
+AvatarEditorService	SearchCatalogAsync	Instance	CatalogSearchParams		yields
+BadgeService	AwardBadge	bool	User;int64		yields
+BadgeService	AwardBadgeAsync	bool	User;int64		yields
+BadgeService	CheckUserBadgesAsync	ValueArray	User;ValueArray		yields
+BadgeService	GetBadgeInfoAsync	ValueTable	int64		yields
+BadgeService	GetUserBadgesAsync	ValueArray	User;ValueArray		yields
+BadgeService	IsDisabled	bool	int64		yields
+BadgeService	IsLegal	bool	int64		yields
+BadgeService	UserHasBadge	bool	User;int64		yields
+BadgeService	UserHasBadgeAsync	bool	User;int64		yields
+BasePart	AngularAccelerationToTorque	Vector3	Vector3;Vector3?		
+BasePart	ApplyAngularImpulse	Void	Vector3		
+BasePart	ApplyImpulse	Void	Vector3		
+BasePart	ApplyImpulseAtPosition	Void	Vector3;Vector3		
+BasePart	BindToCollisionSummaries	Connection	WeakFunctionRef		
+BasePart	BreakJoints	Void			
+BasePart	CanCollideWith	bool	Instance		
+BasePart	CanSetNetworkOwnership	Tuple			
+BasePart	GetClosestPointOnSurface	Vector3	Vector3		
+BasePart	GetConnectedParts	Instances	bool?		
+BasePart	GetJoints	Instances			
+BasePart	GetMass	float			
+BasePart	GetNetworkOwner	Instance			
+BasePart	GetNetworkOwnershipAuto	bool			
+BasePart	GetNoCollisionConstraints	Instances			
+BasePart	GetPhysicsCost	float		RobloxScript	
+BasePart	GetRenderCFrame	CoordinateFrame			
+BasePart	GetRootPart	Instance			
+BasePart	GetTouchingParts	Instances			
+BasePart	GetVelocityAtPosition	Vector3	Vector3		
+BasePart	IsGrounded	bool			
+BasePart	MakeJoints	Void			
+BasePart	Resize	bool	Enum:NormalId;int		
+BasePart	SetNetworkOwner	Void	Instance		
+BasePart	SetNetworkOwnershipAuto	Void			
+BasePart	TorqueToAngularAcceleration	Vector3	Vector3;Vector3?		
+BasePart	breakJoints	Void			
+BasePart	getMass	float			
+BasePart	makeJoints	Void			
+BasePart	resize	bool	Enum:NormalId;int		
+BasePart	IntersectAsync	Instance	Instances;Enum:CollisionFidelity?;Enum:RenderFidelity?		yields
+BasePart	SubtractAsync	Instance	Instances;Enum:CollisionFidelity?;Enum:RenderFidelity?		yields
+BasePart	UnionAsync	Instance	Instances;Enum:CollisionFidelity?;Enum:RenderFidelity?		yields
+BasePlayerGui	GetGuiObjectsAtPosition	Instances	int;int		
+BasePlayerGui	GetGuiObjectsInCircle	Instances	Vector2;float	RobloxScript	
+BaseWrap	GetCageOffset	Vector3		RobloxScript	
+BaseWrap	GetFaces	ValueArray	Enum:CageType	RobloxScript	
+BaseWrap	GetUVs	ValueArray	Enum:CageType	RobloxScript	
+BaseWrap	GetVertices	ValueArray	Enum:CageType	RobloxScript	
+BaseWrap	IsHSRReady	bool		RobloxScript	
+BaseWrap	ModifyVertices	Void	Enum:CageType;ValueArray	RobloxScript	
+Beam	SetTextureOffset	Void	float?		
+BillboardGui	GetScreenSpaceBounds	Variant		RobloxScript	
+BindableEvent	Fire	Void	Tuple		
+BindableFunction	Invoke	Tuple	Tuple		yields
+BodyPosition	GetLastForce	Vector3			
+BodyPosition	lastForce	Vector3			
+BodyVelocity	GetLastForce	Vector3			
+BodyVelocity	lastForce	Vector3			
+BrowserService	CloseBrowserWindow	Void		RobloxScript	
+BrowserService	CopyAuthCookieFromBrowserToEngine	Void		RobloxScript	
+BrowserService	EmitHybridEvent	Void	string;string;string	RobloxScript	
+BrowserService	ExecuteJavaScript	Void	string	RobloxScript	
+BrowserService	OpenBrowserWindow	Void	string	RobloxScript	
+BrowserService	OpenNativeOverlay	Void	string;string	RobloxScript	
+BrowserService	OpenWeChatAuthWindow	Void		RobloxScript	
+BrowserService	ReturnToJavaScript	Void	string;bool;string	RobloxScript	
+BrowserService	SendCommand	Void	string	RobloxScript	
+Camera	GetLargestCutoffDistance	float	Instances		
+Camera	GetPanSpeed	float			
+Camera	GetPartsObscuringTarget	Instances	ValueArray;Instances		
+Camera	GetRenderCFrame	CoordinateFrame			
+Camera	GetRoll	float			
+Camera	GetTiltSpeed	float			
+Camera	Interpolate	Void	CoordinateFrame;CoordinateFrame;float		
+Camera	PanUnits	Void	int		
+Camera	ScreenPointToRay	Ray	float;float;float?		
+Camera	SetCameraPanMode	Void	Enum:CameraPanMode?		
+Camera	SetImageServerView	Void	CoordinateFrame	RobloxScript	
+Camera	SetRoll	Void	float		
+Camera	TiltUnits	bool	int		
+Camera	ViewportPointToRay	Ray	float;float;float?		
+Camera	WorldToScreenPoint	Tuple	Vector3		
+Camera	WorldToViewportPoint	Tuple	Vector3		
+Camera	Zoom	bool	float	RobloxScript	
+Camera	ZoomToExtents	Void	CoordinateFrame;Vector3		
+CaptureService	CanCaptureVideo	bool		RobloxScript	
+CaptureService	CaptureScreenshot	Void	WeakFunctionRef		
+CaptureService	DeleteCapture	Void	string	RobloxScript	
+CaptureService	DeleteVideoCapture	Void	Object	RobloxScript	
+CaptureService	GetDeviceInfo	ValueTable		InternalTest	
+CaptureService	GetScreenshotCaptureObject	Object	string	RobloxScript	
+CaptureService	IsCapturingVideo	bool		RobloxScript	
+CaptureService	OnCaptureBegan	Void		RobloxScript	
+CaptureService	OnCaptureEnded	Void		RobloxScript	
+CaptureService	OnCaptureObjectShared	Void	Object	RobloxScript	
+CaptureService	OnCapturePermissionsPromptFinished	Void	int64;bool	RobloxScript	
+CaptureService	OnCaptureShared	Void	string	RobloxScript	
+CaptureService	OnSavePromptFinished	Void	int64;ValueTable	RobloxScript	
+CaptureService	OnSharePromptFinished	Void	int64;bool	RobloxScript	
+CaptureService	OnVideoCaptureShared	Void	Object	RobloxScript	
+CaptureService	PreCaptureShared	string	Object	RobloxScript	
+CaptureService	PreVideoCaptureShared	string	Object	RobloxScript	
+CaptureService	PromptSaveCapturesToGallery	Void	ValueArray;WeakFunctionRef		
+CaptureService	PromptShareCapture	Void	Content;string;WeakFunctionRef;WeakFunctionRef		
+CaptureService	RetrieveCaptures	ValueArray		RobloxScript	
+CaptureService	SaveCaptureObjectToExternalStorage	Void	Object	RobloxScript	
+CaptureService	SaveCaptureToExternalStorage	Void	string	RobloxScript	
+CaptureService	SaveScreenshotCapture	Void	string?	RobloxScript	
+CaptureService	SaveVideoCaptureToExternalStorage	Void	Object	RobloxScript	
+CaptureService	StopVideoCapture	Void			
+CaptureService	StopVideoCaptureForMCP	Void		RobloxScript	
+CaptureService	StopVideoCaptureInternal	Void		RobloxScript	
+CaptureService	TakeScreenshotCaptureAsync	Void	WeakFunctionRef;ValueTable?		
+CaptureService	UploadCaptureAndPostMoment	Void	Object;ValueTable?;ValueTable?	RobloxScript	
+CaptureService	CheckMomentTextStatusAsync	Tuple	string	RobloxScript	
+CaptureService	CheckUploadCaptureStatusAsync	Tuple	string		yields
+CaptureService	CheckUploadCaptureStatusForSupportTicketAsync	Tuple	string	RobloxScript	
+CaptureService	CreatePostAsync	ValueTable	ValueArray;string	RobloxScript	
+CaptureService	DeleteCapturesAsync	int64	ValueArray	RobloxScript	
+CaptureService	DeleteVideoCaptureAsync	bool	Object	RobloxScript	
+CaptureService	GenerateMomentTextAsync	Tuple	Object;string?	RobloxScript	
+CaptureService	GetCaptureFilePathAsync	string	Content	RobloxScript	
+CaptureService	GetCaptureSizeAsync	Vector2	Content	RobloxScript	
+CaptureService	GetCaptureStorageSizeAsync	int64	ValueArray	RobloxScript	
+CaptureService	GetCaptureUploadDataAsync	ValueTable	string	RobloxScript	
+CaptureService	InternalCheckPlayabilityAsync	bool	int64	InternalTest	
+CaptureService	InternalGetStartPlaceIdAsync	int64	int64	InternalTest	
+CaptureService	PromptCaptureGalleryPermissionAsync	bool	Enum:CaptureGalleryPermission		yields
+CaptureService	ReadCapturesFromGalleryAsync	Tuple	ValueArray?;bool?		yields
+CaptureService	SaveCapturesToExternalStorageAsync	int64	ValueArray	RobloxScript	
+CaptureService	StartUploadCaptureAsync	Tuple	Object		yields
+CaptureService	StartUploadCaptureForSupportTicketAsync	Tuple	Object	RobloxScript	
+CaptureService	StartVideoCaptureAsync	Enum	WeakFunctionRef;ValueTable?		yields
+CaptureService	StartVideoCaptureForMCPAsync	Enum	WeakFunctionRef	RobloxScript	
+CaptureService	StartVideoCaptureInternalAsync	Enum		RobloxScript	
+CaptureService	UploadCaptureAsync	Tuple	Object		yields
+CaptureService	UploadPostAsync	ValueTable	Object;ValueTable?	RobloxScript	
+ChangeHistoryService	FinishRecording	Void	string;Enum:FinishRecordingOperation;ValueTable	Plugin	
+ChangeHistoryService	GetCanRedo	Tuple		Plugin	
+ChangeHistoryService	GetCanUndo	Tuple		Plugin	
+ChangeHistoryService	IsRecordingInProgress	bool	string	Plugin	
+ChangeHistoryService	Redo	Void		Plugin	
+ChangeHistoryService	ResetWaypoints	Void		Plugin	
+ChangeHistoryService	SetEnabled	Void	bool	Plugin	
+ChangeHistoryService	SetWaypoint	Void	string	Plugin	
+ChangeHistoryService	TryBeginRecording	string	string;string	Plugin	
+ChangeHistoryService	Undo	Void		Plugin	
+ChannelTabsConfiguration	SetAbsolutePosition	Void	Vector2	RobloxScript	
+ChannelTabsConfiguration	SetAbsoluteSize	Void	Vector2	RobloxScript	
+Chat	Chat	Void	Instance;string;Enum:ChatColor?		
+Chat	ChatLocal	Void	Instance;string;Enum:ChatColor?	RobloxScript	
+Chat	GetShouldUseLuaChat	bool		RobloxScript	
+Chat	InvokeChatCallback	Tuple	Enum:ChatCallbackType;Tuple		
+Chat	ReconcileCommunicationAccess	Void		RobloxScript	
+Chat	RegisterChatCallback	Void	Enum:ChatCallbackType;WeakFunctionRef		
+Chat	RequestModerationModeEnabled	Void	bool	RobloxScript	
+Chat	SetBubbleChatSettings	Void	Variant		
+Chat	CanUserChatAsync	bool	int64		yields
+Chat	CanUsersChatAsync	bool	int64;int64		yields
+Chat	FilterStringAsync	string	string;Instance;Instance		yields
+Chat	FilterStringForBroadcast	string	string;Instance		yields
+Chat	FilterStringForPlayerAsync	string	string;Instance		yields
+ChatWindowConfiguration	DeriveNewMessageProperties	Instance			
+ClientReplicator	IsStreamedOut	bool	Instance	RobloxScript	
+ClientReplicator	RequestRCCProfilerData	Void	int;int	RobloxScript	
+ClientReplicator	RequestServerStats	Void	bool	RobloxScript	
+CollectionService	AddTag	Void	~Instance;~string		
+CollectionService	CreateCollection	CollectionHandle	string;Instance?		
+CollectionService	GetAllCollections	ValueArray		RobloxScript	
+CollectionService	GetAllTags	ValueArray			
+CollectionService	GetCollection	Instances	string		
+CollectionService	GetCollections	ValueArray	Instance		
+CollectionService	GetInstanceAddedSignal	EventInstance	string		
+CollectionService	GetInstanceRemovedSignal	EventInstance	string		
+CollectionService	GetTagAddedSignal	EventInstance	Instance	RobloxScript	
+CollectionService	GetTagRemovedSignal	EventInstance	Instance	RobloxScript	
+CollectionService	GetTagged	Instances	string		
+CollectionService	GetTags	ValueArray	~Instance		
+CollectionService	HasTag	bool	~Instance;~string		
+CollectionService	RemoveTag	Void	~Instance;~string		
+CommerceService	PromptCommerceProductPurchase	Void	Instance;string		
+CommerceService	PromptRealWorldCommerceBrowser	Void	Instance;string		
+CommerceService	SignalPromptCommerceProductPurchaseFinished	Void	string;bool;string?	RobloxScript	
+CommerceService	GetCommerceProductInfoAsync	ValueTable	string		yields
+CommerceService	PrepareCommerceProductPurchase	ValueTable	string	RobloxScript	
+CommerceService	UserEligibleForRealWorldCommerceAsync	bool			yields
+CompositeValueCurve	GetComponentCurves	Instances			
+CompositeValueCurve	GetValueAtTime	Variant	float		
+ConfigService	ClearTestingValue	Void	string		
+ConfigService	SetTestingValue	Void	string;Variant		
+ConfigService	GetConfigAsync	Object			yields
+ConfigService	GetConfigForPlayerAsync	Object	Instance		yields
+ConfigSnapshot	GetValue	Variant	string		
+ConfigSnapshot	GetValueChangedSignal	EventInstance	string		
+ConfigSnapshot	Refresh	Void			
+Constraint	GetDebugAppliedForce	Vector3	int		
+Constraint	GetDebugAppliedTorque	Vector3	int		
+ContentProvider	GetAssetFetchStatus	Enum	ContentId		
+ContentProvider	GetAssetFetchStatusChangedSignal	EventInstance	ContentId		
+ContentProvider	GetDependencyContentIds	ValueArray	Instance	RobloxScript	
+ContentProvider	GetDetailedFailedRequests	ValueArray		RobloxScript	
+ContentProvider	GetFailedRequests	ValueArray		RobloxScript	
+ContentProvider	ListEncryptedAssets	ValueArray			
+ContentProvider	Preload	Void	ContentId		
+ContentProvider	RegisterDefaultEncryptionKey	Void	string		
+ContentProvider	RegisterDefaultSessionKey	Void	string		
+ContentProvider	RegisterEncryptedAsset	Void	ContentId;string		
+ContentProvider	RegisterSessionEncryptedAsset	Void	ContentId;string		
+ContentProvider	SetBaseUrl	Void	string	LocalUser	
+ContentProvider	UnregisterDefaultEncryptionKey	Void			
+ContentProvider	UnregisterEncryptedAsset	Void	ContentId		
+ContentProvider	PreloadAsync	Void	ValueArray;WeakFunctionRef?		yields
+ContextActionService	BindAction	Void	string;WeakFunctionRef;bool;Tuple		
+ContextActionService	BindActionAtPriority	Void	string;WeakFunctionRef;bool;int;Tuple		
+ContextActionService	BindActionToInputTypes	Void	string;WeakFunctionRef;bool;Tuple		
+ContextActionService	BindActivate	Void	Enum:UserInputType;Tuple		
+ContextActionService	BindCoreAction	Void	string;WeakFunctionRef;bool;Tuple	RobloxScript	
+ContextActionService	BindCoreActionAtPriority	Void	string;WeakFunctionRef;bool;int;Tuple	RobloxScript	
+ContextActionService	BindCoreActivate	Void	Enum:UserInputType;Tuple	RobloxScript	
+ContextActionService	CallFunction	Tuple	string;Enum:UserInputState;Instance	RobloxScript	
+ContextActionService	FireActionButtonFoundSignal	Void	string;Instance	RobloxScript	
+ContextActionService	GetAllBoundActionInfo	ValueTable			
+ContextActionService	GetAllBoundCoreActionInfo	ValueTable		RobloxScript	
+ContextActionService	GetBoundActionInfo	ValueTable	string		
+ContextActionService	GetBoundCoreActionInfo	ValueTable	string	RobloxScript	
+ContextActionService	GetCurrentLocalToolIcon	string			
+ContextActionService	GetInputContexts	Instances		RobloxScript	
+ContextActionService	GetInputSchemaKeyCodeTree	ValueTable		RobloxScript	
+ContextActionService	SetDescription	Void	string;string		
+ContextActionService	SetImage	Void	string;string		
+ContextActionService	SetPosition	Void	string;UDim2		
+ContextActionService	SetTitle	Void	string;string		
+ContextActionService	UnbindAction	Void	string		
+ContextActionService	UnbindActivate	Void	Enum:UserInputType;Enum:KeyCode?		
+ContextActionService	UnbindAllActions	Void			
+ContextActionService	UnbindCoreAction	Void	string	RobloxScript	
+ContextActionService	UnbindCoreActivate	Void	Enum:UserInputType;Enum:KeyCode?	RobloxScript	
+ContextActionService	GetButton	Instance	string		yields
+ControlState	AddBoolField	Void	string;bool?		
+ControlState	AddCFrameField	Void	string;CoordinateFrame?		
+ControlState	AddInstanceField	Void	string		
+ControlState	AddIntField	Void	string;double?;double?;double?		
+ControlState	AddNumberField	Void	string;double?;double?;double?		
+ControlState	AddUnitVector3Field	Void	string;Vector3?		
+ControlState	AddVector2Field	Void	string;Vector2?;double?		
+ControlState	AddVector3Field	Void	string;Vector3?;double?		
+ControlState	GetChangedState	ValueTable	Enum:StateReferenceFrame?;Enum:StateReferenceFrame?		
+ControlState	GetReplicationWeight	double			
+ControlState	GetState	ValueTable	Enum:StateReferenceFrame?		
+ControlState	HasField	bool	string		
+ControlState	SetField	Void	string;Variant		
+ControlState	UpdateFields	Void	ValueTable		
+Controller	BindButton	Void	Enum:Button;string		
+Controller	GetButton	bool	Enum:Button		
+Controller	UnbindButton	Void	Enum:Button		
+Controller	bindButton	Void	Enum:Button;string		
+Controller	getButton	bool	Enum:Button		
+CreatorStoreService	GetAssetInfoAsync	ValueTable	int64	RobloxScript	
+CreatorStoreService	GetCreatorStoreProductInfoAsync	ValueTable	int64;string	RobloxScript	
+CreatorStoreService	PerformCreatorStorePurchase	ValueTable	int64;string	RobloxScript	
+CustomEvent	GetAttachedReceivers	Instances			
+CustomEvent	SetValue	Void	float		
+CustomEventReceiver	GetCurrentValue	float			
+DataModel	getGameTime	double		RobloxScript	
+DataModel	BindToClose	Void	WeakFunctionRef		
+DataModel	DefineFastFlag	bool	string;bool	RobloxScript	
+DataModel	DefineFastInt	int	string;int	RobloxScript	
+DataModel	DefineFastString	string	string;string	RobloxScript	
+DataModel	GetEngineFeature	bool	string	LocalUser	
+DataModel	GetFastFlag	bool	string	LocalUser	
+DataModel	GetFastInt	int	string	LocalUser	
+DataModel	GetFastString	string	string	LocalUser	
+DataModel	GetJobsInfo	ValueArray		Plugin	
+DataModel	GetMessage	string			
+DataModel	GetPioneerRootPlaceId	int64		RobloxScript	
+DataModel	GetPioneerSource	Enum		RobloxScript	
+DataModel	GetPlaySessionId	string		RobloxScript	
+DataModel	GetRemoteBuildMode	bool			
+DataModel	IsContentLoaded	bool		RobloxScript	
+DataModel	IsGearTypeAllowed	bool	Enum:GearType		
+DataModel	IsLoaded	bool			
+DataModel	IsPioneerApp	bool		RobloxScript	
+DataModel	IsUniverseMetadataLoaded	bool		RobloxScript	
+DataModel	Load	Void	ContentId	LocalUser	
+DataModel	OpenLogsFolder	Void		RobloxScript	
+DataModel	OpenScreenshotsFolder	Void		RobloxScript	
+DataModel	OpenVideosFolder	Void		RobloxScript	
+DataModel	SetFlagVersion	Void	string;int	RobloxScript	
+DataModel	SetIsLoaded	Void	bool;int	RobloxScript	
+DataModel	Shutdown	Void		LocalUser	
+DataModel	SetFastFlagForTesting	bool	string;bool	RobloxScript	
+DataModel	SetFastIntForTesting	int	string;int	RobloxScript	
+DataModel	SetFastStringForTesting	string	string;string	RobloxScript	
+DataModel	GetObjects	Instances	ContentId	Plugin	
+DataModel	GetObjectsAllOrNone	Instances	ContentId	RobloxScript	
+DataModel	GetObjectsList	ValueArray	ValueArray	RobloxScript	
+DataModel	SetPlaceId	Void	int64	Plugin	
+DataModel	SetUniverseId	Void	int64	Plugin	
+DataModel	HttpGetAsync	string	string;Enum:HttpRequestType?	RobloxScript	
+DataModel	HttpPostAsync	string	string;string;string?;Enum:HttpRequestType?	RobloxScript	
+DataModel	SavePlace	bool	Enum:SaveFilter?		yields
+DataModel	GetObjectsAsync	Instances	ContentId	RobloxScript	
+DataModel	InsertObjectsAndJoinIfLegacyAsync	Instances	ContentId	RobloxScript	
+DataStore	GetVersionAsync	Tuple	string;string		yields
+DataStore	GetVersionAtTimeAsync	Tuple	string;int64		yields
+DataStore	ListKeysAsync	Instance	string?;int?;string?;bool?		yields
+DataStore	ListVersionsAsync	Instance	string;Enum:SortDirection?;int64?;int64?;int?		yields
+DataStore	RemoveVersionAsync	Void	string;string		yields
+DataStoreIncrementOptions	GetMetadata	ValueTable			
+DataStoreIncrementOptions	SetMetadata	Void	ValueTable		
+DataStoreKeyInfo	GetMetadata	ValueTable			
+DataStoreKeyInfo	GetUserIds	ValueArray			
+DataStoreOptions	SetExperimentalFeatures	Void	ValueTable		
+DataStoreService	GetDataStore	Instance	string;string?;Instance?		
+DataStoreService	GetGlobalDataStore	Instance			
+DataStoreService	GetOrderedDataStore	Instance	string;string?		
+DataStoreService	GetRequestBudgetForRequestType	int	Enum:DataStoreRequestType		
+DataStoreService	SetRateLimitForRequestType	Void	Enum:DataStoreRequestType;int;int		
+DataStoreService	ListDataStoresAsync	Instance	string?;int?;string?		yields
+DataStoreSetOptions	GetMetadata	ValueTable			
+DataStoreSetOptions	SetMetadata	Void	ValueTable		
+Debris	AddItem	Void	Instance;double?		
+Debris	SetLegacyMaxItems	Void	bool	LocalUser	
+Debris	addItem	Void	Instance;double?		
+Dialog	GetCurrentPlayers	Instances			
+Dialog	SetGuiObject	Void	Instance	RobloxScript	
+Dialog	SetPlayerIsUsing	Void	Instance;bool	RobloxScript	
+Dialog	SignalDialogChoiceSelected	Void	Instance;Instance	RobloxScript	
+DigitsRigDescription	GetFingerControl	Vector3	int		
+DigitsRigDescription	GetFingerTip	Vector3	int		
+DigitsRigDescription	GetJoint	Instance	Enum:RigLabel	RobloxScript	
+DigitsRigDescription	GetJointLabels	ValueArray		RobloxScript	
+DigitsRigDescription	GetTposeAdjustment	CoordinateFrame	Enum:RigLabel	RobloxScript	
+DigitsRigDescription	SetFingerControl	Void	int;Vector3		
+DigitsRigDescription	SetFingerTip	Void	int;Vector3		
+DigitsRigDescription	SetJoint	Void	Enum:RigLabel;Instance	PluginOrOpenCloud	
+DigitsRigDescription	SetTposeAdjustment	Void	Enum:RigLabel;CoordinateFrame	RobloxScript	
+DragDetector	AddConstraintFunction	Connection	int;WeakFunctionRef		
+DragDetector	GetReferenceFrame	CoordinateFrame			
+DragDetector	RestartDrag	Void			
+DragDetector	SetDragStyleFunction	Void	WeakFunctionRef		
+DragDetector	SetPermissionPolicyFunction	Void	WeakFunctionRef		
+Dragger	AxisRotate	Void	Enum:Axis?		
+Dragger	MouseDown	Void	Instance;Vector3;Instances		
+Dragger	MouseMove	Void	Ray		
+Dragger	MouseUp	Void			
+EditableImage	Destroy	Void			
+EditableImage	DrawCircle	Void	Vector2;int;Color3;float;Enum:ImageCombineType;Enum:AntiAliasing?;Enum:ImageAlphaType?		
+EditableImage	DrawImage	Void	Vector2;Object;Enum:ImageCombineType;Enum:ImageAlphaType?		
+EditableImage	DrawImageProjected	Void	Object;ValueTable;ValueTable		
+EditableImage	DrawImageTransformed	Void	Vector2;Vector2;float;Object;ValueTable?		
+EditableImage	DrawLine	Void	Vector2;Vector2;Color3;float;Enum:ImageCombineType;Enum:AntiAliasing?;Enum:ImageAlphaType?		
+EditableImage	DrawRectangle	Void	Vector2;Vector2;Color3;float;Enum:ImageCombineType;Enum:ImageAlphaType?		
+EditableImage	DrawTriangle	Void	Vector2;Vector2;Vector2;Color3;float	RobloxScript	
+EditableImage	ReadPixelsBuffer	Buffer	~Vector2;~Vector2		
+EditableImage	SampleImageProjected	Void	Object;Object;ValueTable;ValueTable		
+EditableImage	WritePixelsBuffer	Void	~Vector2;~Vector2;~Buffer		
+EditableMesh	AddBone	int64	ValueTable		
+EditableMesh	AddColor	int64	Color3;float		
+EditableMesh	AddFace	int64	Tuple		
+EditableMesh	AddNormal	int64	Vector3?		
+EditableMesh	AddTriangle	int64	int64;int64;int64		
+EditableMesh	AddUV	int64	Vector2		
+EditableMesh	AddVertex	int64	Vector3		
+EditableMesh	BatchAdd	ValueArray	~Enum:MeshAttribute;~ValueArray		
+EditableMesh	BatchGetFaceAttributes	ValueArray	~Enum:MeshAttribute;~ValueArray		
+EditableMesh	BatchGetValues	Tuple	~ValueArray		
+EditableMesh	BatchGetVertexAttributes	ValueArray	~Enum:MeshAttribute;~ValueArray		
+EditableMesh	BatchGetVertexFaceAttributes	ValueArray	~Enum:MeshAttribute;~ValueArray;~ValueArray		
+EditableMesh	BatchRemove	Void	~ValueArray		
+EditableMesh	BatchSetFaceAttributes	Void	~ValueArray;~ValueArray		
+EditableMesh	BatchSetValues	Void	~ValueArray;~ValueArray		
+EditableMesh	BatchSetVertexFaceAttributes	Void	~ValueArray;~ValueArray;~ValueArray		
+EditableMesh	Clear	Void			
+EditableMesh	Destroy	Void			
+EditableMesh	FindClosestPointOnSurface	Tuple	Vector3		
+EditableMesh	FindClosestVertex	int64	Vector3		
+EditableMesh	FindVerticesWithinSphere	ValueArray	Vector3;float		
+EditableMesh	GetAdjacentFaces	ValueArray	int64		
+EditableMesh	GetAdjacentVertices	ValueArray	int64		
+EditableMesh	GetBoneByName	int64	string		
+EditableMesh	GetBoneCFrame	CoordinateFrame	int64		
+EditableMesh	GetBoneIsVirtual	bool	int64		
+EditableMesh	GetBoneName	string	int64		
+EditableMesh	GetBoneParent	int64	int64		
+EditableMesh	GetBones	ValueArray			
+EditableMesh	GetCenter	Vector3			
+EditableMesh	GetColor	Color3	int64		
+EditableMesh	GetColorAlpha	float	int64		
+EditableMesh	GetColors	ValueArray			
+EditableMesh	GetFaceColors	ValueArray	~int64		
+EditableMesh	GetFaceNormals	ValueArray	~int64		
+EditableMesh	GetFaceUVs	ValueArray	~int64		
+EditableMesh	GetFaceVertices	ValueArray	~int64		
+EditableMesh	GetFaces	ValueArray			
+EditableMesh	GetFacesWithAttribute	ValueArray	int64		
+EditableMesh	GetFacesWithColor	ValueArray	~int64		
+EditableMesh	GetFacesWithNormal	ValueArray	~int64		
+EditableMesh	GetFacesWithUV	ValueArray	~int64		
+EditableMesh	GetFacsCorrectivePose	Tuple	ValueArray		
+EditableMesh	GetFacsCorrectivePoses	ValueArray			
+EditableMesh	GetFacsPose	Tuple	Enum:FacsActionUnit		
+EditableMesh	GetFacsPoses	ValueArray			
+EditableMesh	GetNormal	Vector3	int64		
+EditableMesh	GetNormals	ValueArray			
+EditableMesh	GetPosition	Vector3	int64		
+EditableMesh	GetSize	Vector3			
+EditableMesh	GetUV	Vector2	int64		
+EditableMesh	GetUVs	ValueArray			
+EditableMesh	GetVertexBoneWeights	ValueArray	int64		
+EditableMesh	GetVertexBones	ValueArray	int64		
+EditableMesh	GetVertexColors	ValueArray	~int64		
+EditableMesh	GetVertexFaceColor	int64	int64;int64		
+EditableMesh	GetVertexFaceNormal	int64	int64;int64		
+EditableMesh	GetVertexFaceUV	int64	int64;int64		
+EditableMesh	GetVertexFaces	ValueArray	~int64		
+EditableMesh	GetVertexNormals	ValueArray	~int64		
+EditableMesh	GetVertexUVs	ValueArray	~int64		
+EditableMesh	GetVertices	ValueArray			
+EditableMesh	GetVerticesWithAttribute	ValueArray	int64		
+EditableMesh	GetVerticesWithColor	ValueArray	~int64		
+EditableMesh	GetVerticesWithNormal	ValueArray	~int64		
+EditableMesh	GetVerticesWithUV	ValueArray	~int64		
+EditableMesh	IdDebugString	string	int64		
+EditableMesh	MergeVertices	ValueMap	float		
+EditableMesh	RaycastLocal	Tuple	Vector3;Vector3		
+EditableMesh	RemoveBone	Void	int64		
+EditableMesh	RemoveFace	Void	int64		
+EditableMesh	RemoveUnused	ValueArray			
+EditableMesh	ResetNormal	Void	int64		
+EditableMesh	SetBoneCFrame	Void	int64;CoordinateFrame		
+EditableMesh	SetBoneIsVirtual	Void	int64;bool		
+EditableMesh	SetBoneName	Void	int64;string		
+EditableMesh	SetBoneParent	Void	int64;int64		
+EditableMesh	SetColor	Void	int64;Color3		
+EditableMesh	SetColorAlpha	Void	int64;float		
+EditableMesh	SetFaceColors	Void	~int64;~ValueArray		
+EditableMesh	SetFaceNormals	Void	~int64;~ValueArray		
+EditableMesh	SetFaceUVs	Void	~int64;~ValueArray		
+EditableMesh	SetFaceVertices	Void	~int64;~ValueArray		
+EditableMesh	SetFacsBonePose	Void	Enum:FacsActionUnit;int64;CoordinateFrame		
+EditableMesh	SetFacsCorrectivePose	Void	ValueArray;ValueArray;ValueArray		
+EditableMesh	SetFacsPose	Void	Enum:FacsActionUnit;ValueArray;ValueArray		
+EditableMesh	SetNormal	Void	int64;Vector3		
+EditableMesh	SetPosition	Void	int64;Vector3		
+EditableMesh	SetUV	Void	int64;Vector2		
+EditableMesh	SetVertexBoneWeights	Void	int64;ValueArray		
+EditableMesh	SetVertexBones	Void	int64;ValueArray		
+EditableMesh	SetVertexFaceColor	Void	int64;int64;int64		
+EditableMesh	SetVertexFaceNormal	Void	int64;int64;int64		
+EditableMesh	SetVertexFaceUV	Void	int64;int64;int64		
+EditableMesh	Triangulate	Void			
+EncodingService	Base64Decode	Buffer	Buffer		
+EncodingService	Base64Encode	Buffer	Buffer		
+EncodingService	CompressBuffer	Buffer	Buffer;Enum:CompressionAlgorithm;int?		
+EncodingService	ComputeBufferHash	Buffer	Buffer;Enum:HashAlgorithm		
+EncodingService	ComputeStringHash	string	string;Enum:HashAlgorithm		
+EncodingService	DecompressBuffer	Buffer	Buffer;Enum:CompressionAlgorithm		
+EncodingService	GetDecompressedBufferSize	int	Buffer;Enum:CompressionAlgorithm		
+EulerRotationCurve	GetAnglesAtTime	ValueArray	float		
+EulerRotationCurve	GetRotationAtTime	CoordinateFrame	float		
+EulerRotationCurve	X	Instance			
+EulerRotationCurve	Y	Instance			
+EulerRotationCurve	Z	Instance			
+ExperienceNotificationService	InvokeOptInPromptClosed	Void		RobloxScript	
+ExperienceNotificationService	PromptOptIn	Void			
+ExperienceNotificationService	CanPromptOptInAsync	bool			yields
+FaceControls	HasOverrideFACSData	bool		RobloxScript	
+FeatureMatchingService	CreateSearchParams	Object		InternalTest	
+FeatureMatchingService	CreateTable	Instance	ValueTable;Variant;Variant?;Variant?;ValueTable?		
+FeatureMatchingService	Load	Object	Instance	InternalTest	
+FeatureMatchingService	LoadAsync	Object	Content	InternalTest	
+FeatureMatchingTable	GetSchema	ValueTable			
+File	GetBinaryContents	string		Plugin	
+File	GetTemporaryId	ContentId		Plugin	
+Fire	FastForward	Void	int	RobloxScript	
+FloatCurve	GetKeyAtIndex	FloatCurveKey	int		
+FloatCurve	GetKeyIndicesAtTime	ValueArray	float		
+FloatCurve	GetKeys	ValueArray			
+FloatCurve	GetValueAtTime	float	float		
+FloatCurve	InsertKey	ValueArray	FloatCurveKey		
+FloatCurve	RemoveKeyAtIndex	int	int;int?		
+FloatCurve	SetKeys	int	ValueArray		
+FluidForceSensor	EvaluateAsync	Tuple	Vector3;Vector3;CoordinateFrame		yields
+FriendService	GetPlatformFriends	ValueArray		RobloxScript	
+FunctionalTest	Error	Void	string?		
+FunctionalTest	Failed	Void	string?		
+FunctionalTest	Pass	Void	string?		
+FunctionalTest	Passed	Void	string?		
+FunctionalTest	Warn	Void	string?		
+GamePassService	PlayerHasPass	bool	Instance;int64		yields
+GamepadService	AutoSelectGui	Void		RobloxScript	
+GamepadService	DisableGamepadCursor	Void			
+GamepadService	EnableGamepadCursor	Void	Instance		
+GamepadService	GetGamepadCursorPosition	Vector2		RobloxScript	
+GamepadService	SetGamepadCursorPosition	Void	Vector2	RobloxScript	
+GeneratedFolder	SetPrimaryPart	Void	Instance		
+GenerationService	ConnectAsync	Tuple	string;string;string;string	InternalTest	
+GenerationService	DisconnectAsync	bool	string	InternalTest	
+GenerationService	ExportInstanceToGlbAsync	string	Instance;int64	RobloxScript	
+GenerationService	ExportMeshToGlbAsync	string	Instance	RobloxScript	
+GenerationService	GenerateAnimationAsync	Tuple	ValueTable;ValueTable;WeakFunctionRef	RobloxScript	
+GenerationService	GenerateMeshAsync	Tuple	ValueTable;Instance;ValueTable;WeakFunctionRef?		yields
+GenerationService	GenerateModelAsync	Tuple	ValueTable;ValueTable;ValueTable?		yields
+GenerationService	GetVideoGenSessionAsync	Tuple		InternalTest	
+GenerationService	GetVideoGenTriggersAsync	ValueTable	string;int	InternalTest	
+GenerationService	InternalGenerateMeshAsync	Tuple	ValueTable;int64;ValueTable;WeakFunctionRef	RobloxScript	
+GenerationService	LoadGeneratedMeshAsync	Instance	string		yields
+GenerationService	LoadModelFromGlbAsync	Instance	string	RobloxScript	
+GenerationService	LoadModelFromUrlAsync	Instance	string	RobloxScript	
+GenerationService	SegmentMeshAsync	Tuple	Instance;ValueTable;ValueTable?		yields
+GenerationService	StartVideoGenSessionAsync	bool	string;string;string;string;ValueTable	InternalTest	
+GenerationService	UpdateVideoGenSessionPromptAsync	bool	string;string;string;string;string	InternalTest	
+GenerationService	UpdateVideoGenSessionTriggersAsync	bool	string;ValueTable	InternalTest	
+GenericChallengeService	SignalChallengeAbandoned	Void	string	RobloxScript	
+GenericChallengeService	SignalChallengeCompleted	Void	string;string;string	RobloxScript	
+GenericChallengeService	SignalChallengeInvalidated	Void	string	RobloxScript	
+GenericChallengeService	SignalChallengeLoaded	Void	string;bool	RobloxScript	
+GenericChallengeService	SignalChallengeRequired	Void	string;string;string	RobloxScript	
+GeometryService	CalculateConstraintsToPreserve	ValueArray	Instance;ValueArray;ValueTable?		
+GeometryService	CreateBasicMeshPart	Instance	Enum:BasicMeshPartShape;ValueTable?	InternalTest	
+GeometryService	GenerateFragmentSites	ValueArray	Instance;ValueTable?		
+GeometryService	TranscodeMesh	Void	Instance	RobloxScript	
+GeometryService	TranscodeModel	ValueArray	Instance	RobloxScript	
+GeometryService	BakeToMeshAsync	Instance	Instance;ValueTable?		yields
+GeometryService	FragmentAsync	ValueArray	Instance;ValueArray;ValueTable?		yields
+GeometryService	HashMeshAsync	string	ContentId	RobloxScript	
+GeometryService	IntersectAsync	ValueArray	Instance;ValueArray;ValueTable?		yields
+GeometryService	NegateAsync	ValueArray	Instances	PluginOrOpenCloud	
+GeometryService	SeparateAsync	ValueArray	Instances	PluginOrOpenCloud	
+GeometryService	SplitApartAsync	ValueArray	ValueArray;ValueTable?		yields
+GeometryService	SubtractAsync	ValueArray	Instance;ValueArray;ValueTable?		yields
+GeometryService	SweepPartAsync	Instance	Instance;ValueArray;ValueTable?		yields
+GeometryService	UnionAsync	ValueArray	Instance;ValueArray;ValueTable?		yields
+GlobalDataStore	OnUpdate	Connection	string;WeakFunctionRef		
+GlobalDataStore	BatchGetAsync	ValueTable	ValueArray;ValueTable?		yields
+GlobalDataStore	GetAsync	Tuple	string;Instance		yields
+GlobalDataStore	IncrementAsync	Variant	string;int?;ValueArray?;Instance		yields
+GlobalDataStore	RemoveAsync	Tuple	string		yields
+GlobalDataStore	SetAsync	Variant	string;Variant;ValueArray?;Instance		yields
+GlobalDataStore	UpdateAsync	Tuple	string;WeakFunctionRef		yields
+GroupService	PromptJoinCompleted	Void	int64;bool;Enum:GroupMembershipStatus;string	RobloxScript	
+GroupService	GetAlliesAsync	Instance	int64		yields
+GroupService	GetEnemiesAsync	Instance	int64		yields
+GroupService	GetGroupInfoAsync	Variant	int64		yields
+GroupService	GetGroupsAsync	ValueArray	User		yields
+GroupService	GetRolesInGroupAsync	Variant	User;int64		yields
+GroupService	PromptJoinAsync	Enum	int64		yields
+GuiObject	TweenPosition	bool	UDim2;Enum:EasingDirection?;Enum:EasingStyle?;float?;bool?;WeakFunctionRef?		
+GuiObject	TweenPositionInternal	bool	UDim2;Enum:EasingDirection?;Enum:EasingStyle?;float?;bool?;WeakFunctionRef	RobloxScript	
+GuiObject	TweenSize	bool	UDim2;Enum:EasingDirection?;Enum:EasingStyle?;float?;bool?;WeakFunctionRef?		
+GuiObject	TweenSizeAndPosition	bool	UDim2;UDim2;Enum:EasingDirection?;Enum:EasingStyle?;float?;bool?;WeakFunctionRef?		
+GuiObject	TweenSizeAndPositionInternal	bool	UDim2;UDim2;Enum:EasingDirection?;Enum:EasingStyle?;float?;bool?;WeakFunctionRef	RobloxScript	
+GuiObject	TweenSizeInternal	bool	UDim2;Enum:EasingDirection?;Enum:EasingStyle?;float?;bool?;WeakFunctionRef	RobloxScript	
+GuiService	AddCenterDialog	Void	Instance;Enum:CenterDialogType;WeakFunctionRef;WeakFunctionRef	RobloxScript	
+GuiService	AddKey	Void	string	RobloxScript	
+GuiService	AddSelectionParent	Void	string;Instance		
+GuiService	AddSelectionTuple	Void	string;Tuple		
+GuiService	AddSpecialKey	Void	Enum:SpecialKey	RobloxScript	
+GuiService	BroadcastNotification	Void	string;int	RobloxScript	
+GuiService	ClearError	Void		RobloxScript	
+GuiService	CloseInspectMenu	Void			
+GuiService	CloseStatsBasedOnInputString	bool	string	RobloxScript	
+GuiService	DismissNotification	bool	string		
+GuiService	ForceTenFootInterface	Void	bool	RobloxScript	
+GuiService	GetAutoUIScaleHundredths	int		RobloxScript	
+GuiService	GetBrickCount	int		RobloxScript	
+GuiService	GetClosestDialogToPosition	Instance	Vector3	RobloxScript	
+GuiService	GetClosestVisibleDialogToPosition	Instance	Vector3	RobloxScript	
+GuiService	GetEffectiveUIScaleHundredths	int		RobloxScript	
+GuiService	GetEmotesMenuOpen	bool			
+GuiService	GetErrorCode	Enum		RobloxScript	
+GuiService	GetErrorDetails	ValueTable		RobloxScript	
+GuiService	GetErrorMessage	string		RobloxScript	
+GuiService	GetErrorType	Enum		RobloxScript	
+GuiService	GetGameplayPausedNotificationEnabled	bool			
+GuiService	GetGuiInset	Tuple			
+GuiService	GetGuiIsVisible	bool	Enum:GuiType	RobloxScript	
+GuiService	GetHardwareSafeViewport	Vector2		RobloxScript	
+GuiService	GetInsetArea	Rect2D	Enum:ScreenInsets		
+GuiService	GetInspectMenuEnabled	bool			
+GuiService	GetNotificationTypeList	ValueTable		RobloxScript	
+GuiService	GetRawScreenScale	float		RobloxScript	
+GuiService	GetResolutionScale	int		RobloxScript	
+GuiService	GetSafeZoneOffsets	ValueTable		RobloxScript	
+GuiService	GetUIScaleOptions	ValueTable		RobloxScript	
+GuiService	GetUiMessage	string		RobloxScript	
+GuiService	InspectPlayerFromHumanoidDescription	Void	Instance;string		
+GuiService	InspectPlayerFromUserId	Void	User		
+GuiService	InspectPlayerFromUserIdWithCtx	Void	User;string	RobloxScript	
+GuiService	IsMemoryTrackerEnabled	bool		RobloxScript	
+GuiService	IsTenFootInterface	bool			
+GuiService	OnNotificationDisplayed	Void	string	RobloxScript	
+GuiService	OnNotificationInteraction	Void	string;int	RobloxScript	
+GuiService	OpenBrowserWindow	Void	string	RobloxScript	
+GuiService	OpenNativeOverlay	Void	string;string	RobloxScript	
+GuiService	RemoveCenterDialog	Void	Instance	RobloxScript	
+GuiService	RemoveKey	Void	string	RobloxScript	
+GuiService	RemoveSelectionGroup	Void	string		
+GuiService	RemoveSpecialKey	Void	Enum:SpecialKey	RobloxScript	
+GuiService	Select	Void	Instance		
+GuiService	SendNotification	string	ValueTable		
+GuiService	SendUIOcclusionMetricsForQueryRegion	Void	UDim2;UDim2;string	RobloxScript	
+GuiService	SetEmotesMenuOpen	Void	bool		
+GuiService	SetGameplayPausedNotificationEnabled	Void	bool		
+GuiService	SetGlobalGuiInset	Void	int;int;int;int	RobloxScript	
+GuiService	SetHardwareSafeAreaInsets	Void	float;float;float;float	RobloxScript	
+GuiService	SetInspectMenuEnabled	Void	bool		
+GuiService	SetMenuIsOpen	Void	bool;string?	RobloxScript	
+GuiService	SetPurchasePromptIsShown	Void	bool	RobloxScript	
+GuiService	SetSafeZoneOffsets	Void	float;float;float;float	RobloxScript	
+GuiService	SetTopbarInset	Void	Rect2D	RobloxScript	
+GuiService	SetUIScaleMultiplier	Void	int	RobloxScript	
+GuiService	SetUiMessage	Void	Enum:UiMessageType;string?	LocalUser	
+GuiService	ShowStatsBasedOnInputString	bool	string	RobloxScript	
+GuiService	ToggleFullscreen	Void		RobloxScript	
+GuiService	ToggleGuiIsVisibleForCaptures	Void	Enum:GuiType	RobloxScript	
+GuiService	ToggleGuiIsVisibleIfAllowed	Void	Enum:GuiType	RobloxScript	
+GuiService	GetScreenResolution	Vector2		RobloxScript	
+HapticEffect	GetWaveformKeys	ValueArray			
+HapticEffect	Play	Void			
+HapticEffect	SetWaveformKeys	Void	ValueArray		
+HapticEffect	Stop	Void			
+HapticService	GetMotor	Tuple	Enum:UserInputType;Enum:VibrationMotor		
+HapticService	IsMotorSupported	bool	Enum:UserInputType;Enum:VibrationMotor		
+HapticService	IsVibrationSupported	bool	Enum:UserInputType		
+HapticService	SetMotor	Void	Enum:UserInputType;Enum:VibrationMotor;Tuple		
+HeapProfilerService	ClientRequestDataAsync	string	Instance	Plugin	
+HeapProfilerService	ServerRequestDataAsync	string		Plugin	
+HeightmapImporterService	CancelImportHeightmap	Void		RobloxScript	
+HeightmapImporterService	IsValidColormap	Tuple	ContentId	RobloxScript	
+HeightmapImporterService	IsValidHeightmap	Tuple	ContentId	RobloxScript	
+HeightmapImporterService	SetImportHeightmapPaused	Void	bool	RobloxScript	
+HeightmapImporterService	GetHeightmapPreviewAsync	Tuple	ContentId	RobloxScript	
+HeightmapImporterService	ImportHeightmap	Void	Region3;ContentId;ContentId;Enum:Material	RobloxScript	
+HeightmapImporterService	ImportHeightmapWithMaterialSlotsAsync	Void	Region3;ContentId;ContentId;int	RobloxScript	
+HopperBin	Disable	Void		RobloxScript	
+HopperBin	ToggleSelect	Void		RobloxScript	
+HttpRbxApiService	GetDocumentationUrl	string	string	RobloxScript	
+HttpRbxApiService	GetAsync	string	string;Enum:ThrottlingPriority?;Enum:HttpRequestType?	RobloxScript	
+HttpRbxApiService	GetAsyncFullUrl	string	string;Enum:ThrottlingPriority?;Enum:HttpRequestType?	RobloxScript	
+HttpRbxApiService	PostAsync	string	string;string;Enum:ThrottlingPriority?;Enum:HttpContentType?;Enum:HttpRequestType?	RobloxScript	
+HttpRbxApiService	PostAsyncFullUrl	string	string;string;Enum:ThrottlingPriority?;Enum:HttpContentType?;Enum:HttpRequestType?	RobloxScript	
+HttpRbxApiService	RequestAsync	string	ValueTable;Enum:ThrottlingPriority?;Enum:HttpContentType?;Enum:HttpRequestType?	RobloxScript	
+HttpRbxApiService	RequestLimitedAsync	string	ValueTable;Enum:ThrottlingPriority?;Enum:HttpContentType?;Enum:HttpRequestType?		yields
+HttpService	CreateWebStreamClient	Object	Enum:WebStreamClientType;ValueTable		
+HttpService	CreateWebStreamClientInternal	Object	Enum:WebStreamClientType;ValueTable	RobloxScript	
+HttpService	GenerateGUID	string	bool?		
+HttpService	GetHttpEnabled	bool		RobloxScript	
+HttpService	GetSecret	Secret	string		
+HttpService	GetUserAgent	string		RobloxScript	
+HttpService	JSONDecode	Variant	string		
+HttpService	JSONEncode	string	~Variant		
+HttpService	RequestInternal	Instance	ValueTable	RobloxScript	
+HttpService	SetHttpEnabled	Void	bool	RobloxScript	
+HttpService	UrlEncode	string	string		
+HttpService	GetAsync	string	Variant;bool?;Variant		yields
+HttpService	JSONDecodeAsync	Variant	string	RobloxScript	
+HttpService	JSONEncodeAsync	string	Variant	RobloxScript	
+HttpService	PostAsync	string	Variant;string;Enum:HttpContentType?;bool?;Variant		yields
+HttpService	RequestAccessTokenScopesAsync	Secret	ValueArray	LocalUser	
+HttpService	RequestAsync	ValueTable	ValueTable		yields
+Humanoid	AddAccessory	Void	Instance		
+Humanoid	AddCustomStatus	bool	string		
+Humanoid	AddStatus	bool	Enum:Status?		
+Humanoid	BuildRigFromAttachments	Void			
+Humanoid	ChangeState	Void	Enum:HumanoidStateType?		
+Humanoid	ComputeOriginalSizeForPart	Vector3	Instance	RobloxScript	
+Humanoid	ComputeR15BodyBoundingBox	CoordinateFrame		RobloxScript	
+Humanoid	EquipTool	Void	Instance		
+Humanoid	GetAccessories	ValueArray			
+Humanoid	GetAccessoryHandleScale	Vector3	Instance;Enum:BodyPartR15	RobloxScript	
+Humanoid	GetAppliedDescription	Instance			
+Humanoid	GetBodyPartR15	Enum	Instance		
+Humanoid	GetLimb	Enum	Instance		
+Humanoid	GetMoveVelocity	Vector3			
+Humanoid	GetPlayingAnimationTracks	ValueArray			
+Humanoid	GetRelativeVelocityAtFloor	Vector3			
+Humanoid	GetState	Enum			
+Humanoid	GetStateEnabled	bool	Enum:HumanoidStateType		
+Humanoid	GetStatuses	ValueArray			
+Humanoid	HasCustomStatus	bool	string		
+Humanoid	HasStatus	bool	Enum:Status?		
+Humanoid	LoadAnimation	Instance	Instance		
+Humanoid	Move	Void	Vector3;bool?		
+Humanoid	MoveTo	Void	Vector3;Instance?		
+Humanoid	RemoveAccessories	Void			
+Humanoid	RemoveCustomStatus	bool	string		
+Humanoid	RemoveStatus	bool	Enum:Status?		
+Humanoid	ReplaceBodyPartR15	bool	Enum:BodyPartR15;Instance		
+Humanoid	SetClickToWalkEnabled	Void	bool	RobloxScript	
+Humanoid	SetStateEnabled	Void	Enum:HumanoidStateType;bool		
+Humanoid	TakeDamage	Void	float		
+Humanoid	UnequipTools	Void			
+Humanoid	loadAnimation	Instance	Instance		
+Humanoid	takeDamage	Void	float		
+Humanoid	CacheDefaults	Void		RobloxScript	
+Humanoid	ApplyAvatarRules	Void	Variant	RobloxScript	
+Humanoid	ApplyAvatarRulesAsync	Void	Variant?		yields
+Humanoid	ApplyDescription	Void	Instance;Enum:AssetTypeVerification?		yields
+Humanoid	ApplyDescriptionAsync	Void	Instance;Enum:AssetTypeVerification?		yields
+Humanoid	ApplyDescriptionReset	Void	Instance;Enum:AssetTypeVerification?		yields
+Humanoid	ApplyDescriptionResetAsync	Void	Instance;Enum:AssetTypeVerification?		yields
+Humanoid	PlayEmote	bool	string		yields
+Humanoid	PlayEmoteAndGetAnimTrackById	Tuple	int64	RobloxScript	
+Humanoid	PlayEmoteAsync	bool	string		yields
+HumanoidDescription	AddEmote	Void	string;int64		
+HumanoidDescription	GetAccessories	ValueArray	bool		
+HumanoidDescription	GetEmotes	ValueTable			
+HumanoidDescription	GetEquippedEmotes	ValueArray			
+HumanoidDescription	RemoveEmote	Void	string		
+HumanoidDescription	SetAccessories	Void	ValueArray;bool		
+HumanoidDescription	SetEmotes	Void	ValueTable		
+HumanoidDescription	SetEquippedEmotes	Void	ValueArray		
+HumanoidRigDescription	AutoRig	Void	Instance	RobloxScript	
+HumanoidRigDescription	GetContainedJointLabels	ValueArray	string	RobloxScript	
+HumanoidRigDescription	GetJoint	Instance	Enum:RigLabel	PluginOrOpenCloud	
+HumanoidRigDescription	GetJointFromName	Instance	string		
+HumanoidRigDescription	GetJointLabels	ValueArray		RobloxScript	
+HumanoidRigDescription	GetJointNames	ValueArray			
+HumanoidRigDescription	GetJointRangeMax	Vector3	Enum:RigLabel	RobloxScript	
+HumanoidRigDescription	GetJointRangeMin	Vector3	Enum:RigLabel	RobloxScript	
+HumanoidRigDescription	GetJointSize	float	Enum:RigLabel	RobloxScript	
+HumanoidRigDescription	GetR15JointLabels	ValueArray		PluginOrOpenCloud	
+HumanoidRigDescription	GetR15JointNames	ValueArray			
+HumanoidRigDescription	GetR6JointLabels	ValueArray		RobloxScript	
+HumanoidRigDescription	GetR6JointNames	ValueArray			
+HumanoidRigDescription	GetTposeAdjustment	CoordinateFrame	Enum:RigLabel	RobloxScript	
+HumanoidRigDescription	SetJoint	Void	Enum:RigLabel;Instance	PluginOrOpenCloud	
+HumanoidRigDescription	SetJointRangeMax	Void	Enum:RigLabel;Vector3	RobloxScript	
+HumanoidRigDescription	SetJointRangeMin	Void	Enum:RigLabel;Vector3	RobloxScript	
+HumanoidRigDescription	SetJointSize	Void	Enum:RigLabel;float	RobloxScript	
+HumanoidRigDescription	SetTposeAdjustment	Void	Enum:RigLabel;CoordinateFrame	PluginOrOpenCloud	
+HumanoidRigDescription	ShowVolumes	Void	bool	RobloxScript	
+IKControl	GetChainCount	int			
+IKControl	GetChainLength	float			
+IKControl	GetNodeLocalCFrame	CoordinateFrame	int		
+IKControl	GetNodeWorldCFrame	CoordinateFrame	int		
+IKControl	GetRawFinalTarget	CoordinateFrame			
+IKControl	GetSmoothedFinalTarget	CoordinateFrame			
+IKControl	Solve	Void		RobloxScript	
+ImageButton	SetEnableContentImageSizeChangedEvents	Void	bool	RobloxScript	
+ImageLabel	SetEnableContentImageSizeChangedEvents	Void	bool	RobloxScript	
+InputAction	Fire	Void	Variant		
+InputAction	GetInputBindings	Instances		RobloxScript	
+InputAction	GetPreferredBindingList	Instances	int?	RobloxScript	
+InputAction	GetState	Variant			
+InputBinding	Fire	Void	Variant		
+InputContext	GetInputActions	Instances		RobloxScript	
+InputObject	IsModifierKeyDown	bool	Enum:ModifierKey		
+InsertService	ApproveAssetId	Void	int64		
+InsertService	ApproveAssetVersionId	Void	int64		
+InsertService	GetLocalFileContents	string	string	RobloxScript	
+InsertService	Insert	Void	Instance		
+InsertService	LoadLocalAsset	Instance	string	RobloxScript	
+InsertService	CreateMeshPartAsync	Instance	ContentId;Enum:CollisionFidelity;Enum:RenderFidelity		yields
+InsertService	GetBaseCategories	ValueArray			yields
+InsertService	GetBaseSets	ValueArray			yields
+InsertService	GetCollection	ValueArray	int64		yields
+InsertService	GetFreeDecals	ValueArray	string;int		yields
+InsertService	GetFreeDecalsAsync	ValueArray	string;int		yields
+InsertService	GetFreeModels	ValueArray	string;int		yields
+InsertService	GetFreeModelsAsync	ValueArray	string;int		yields
+InsertService	GetLatestAssetVersionAsync	int64	int64		yields
+InsertService	GetUserCategories	ValueArray	User		yields
+InsertService	GetUserSets	ValueArray	User		yields
+InsertService	LoadAsset	Instance	int64		yields
+InsertService	LoadAssetVersion	Instance	int64		yields
+InsertService	LoadAssetWithBytecodeAsync	Instance	Content	RobloxScript	
+InsertService	LoadAssetWithFormat	Instances	int64;string	RobloxScript	
+InsertService	loadAsset	Instance	int64		yields
+InsertService	LoadPackageAssetAsync	Instances	ContentId	RobloxScript	
+Instance	AddTag	Void	string		
+Instance	ClearAllChildren	Void			
+Instance	Clone	Instance			
+Instance	Destroy	Void			
+Instance	FindFirstAncestor	Instance	string		
+Instance	FindFirstAncestorOfClass	Instance	string		
+Instance	FindFirstAncestorWhichIsA	Instance	string		
+Instance	FindFirstChild	Instance	string;bool?		
+Instance	FindFirstChildOfClass	Instance	string		
+Instance	FindFirstChildWhichIsA	Instance	string;bool?		
+Instance	FindFirstDescendant	Instance	string		
+Instance	GetActor	Instance			
+Instance	GetAttribute	Variant	string		
+Instance	GetAttributeChangedSignal	EventInstance	string		
+Instance	GetAttributes	ValueTable			
+Instance	GetChildren	Instances			
+Instance	GetDebugId	string	int?	Plugin	
+Instance	GetDescendants	Instances			
+Instance	GetFullName	string			
+Instance	GetStyled	Variant	string;string?		
+Instance	GetStyledPropertyChangedSignal	EventInstance	string		
+Instance	GetTags	ValueArray			
+Instance	HasTag	bool	string		
+Instance	IsAncestorOf	bool	Instance		
+Instance	IsDescendantOf	bool	Instance		
+Instance	IsPropertyModified	bool	string		
+Instance	QueryDescendants	Instances	~string		
+Instance	Remove	Void			
+Instance	RemoveTag	Void	string		
+Instance	ResetPropertyToDefault	Void	string		
+Instance	SetAttribute	Void	string;Variant?		
+Instance	WaitForChild	Instance	~string;~double		
+Instance	children	Instances			
+Instance	clone	Instance			
+Instance	destroy	Void			
+Instance	findFirstChild	Instance	string;bool?		
+Instance	getChildren	Instances			
+Instance	isDescendantOf	bool	Instance		
+Instance	remove	Void			
+InstanceExtensionsService	CountChildren	int	Instance	RobloxScript	
+InstanceRegistryService	GetIdentity	ScopedInstanceIdentity	Instance;Instance	RobloxScript	
+JointsService	ClearJoinAfterMoveJoints	Void			
+JointsService	CreateJoinAfterMoveJoints	Void			
+JointsService	SetJoinAfterMoveInstance	Void	Instance		
+JointsService	SetJoinAfterMoveTarget	Void	Instance		
+JointsService	ShowPermissibleJoints	Void			
+Keyframe	AddMarker	Void	Instance		
+Keyframe	AddPose	Void	Instance		
+Keyframe	GetMarkers	Instances			
+Keyframe	GetPoses	Instances			
+Keyframe	RemoveMarker	Void	Instance		
+Keyframe	RemovePose	Void	Instance		
+KeyframeSequence	AddKeyframe	Void	Instance		
+KeyframeSequence	GetKeyframes	Instances			
+KeyframeSequence	RemoveKeyframe	Void	Instance		
+KeyframeSequenceProvider	GetKeyframeSequence	Instance	ContentId	Plugin	
+KeyframeSequenceProvider	GetKeyframeSequenceById	Instance	int64;bool	Plugin	
+KeyframeSequenceProvider	GetMemStats	ValueTable		RobloxScript	
+KeyframeSequenceProvider	RegisterActiveKeyframeSequence	ContentId	Instance		
+KeyframeSequenceProvider	RegisterKeyframeSequence	ContentId	Instance		
+KeyframeSequenceProvider	GetAnimations	Instance	User		yields
+KeyframeSequenceProvider	GetAnimationsAsync	Instance	User		yields
+KeyframeSequenceProvider	GetKeyframeSequenceAsync	Instance	ContentId		yields
+LayerCollector	GetGuiObjectsAtPosition	Instances	int;int		
+LayerCollector	GetLayoutNodeTree	ValueTable			
+Lighting	GetMinutesAfterMidnight	double			
+Lighting	GetMoonDirection	Vector3			
+Lighting	GetMoonPhase	float			
+Lighting	GetSunDirection	Vector3			
+Lighting	SetMinutesAfterMidnight	Void	double		
+Lighting	getMinutesAfterMidnight	double			
+Lighting	setMinutesAfterMidnight	Void	double		
+LocalizationService	GetCorescriptLocalizations	Instances			
+LocalizationService	GetIsLoadingInternalTranslations	bool		RobloxScript	
+LocalizationService	GetTableEntries	ValueArray	Instance?		
+LocalizationService	GetTranslatorForPlayer	Instance	Instance		
+LocalizationService	IsLoadingInternalTranslationsSettingChanged	Void	bool	RobloxScript	
+LocalizationService	SetRobloxLocaleId	Void	string	RobloxScript	
+LocalizationService	StartTextScraper	Void		RobloxScript	
+LocalizationService	StopTextScraper	Void		RobloxScript	
+LocalizationService	GetCountryRegionForPlayerAsync	string	Instance		yields
+LocalizationService	GetTranslatorForLocaleAsync	Instance	string		yields
+LocalizationService	GetTranslatorForPlayerAsync	Instance	Instance		yields
+LocalizationService	PromptDownloadGameTableToCSV	Void	Instance	RobloxScript	
+LocalizationService	PromptExportToCSVs	Void		RobloxScript	
+LocalizationService	PromptImportFromCSVs	Void		RobloxScript	
+LocalizationService	PromptUploadCSVToGameTable	Instance		RobloxScript	
+LocalizationTable	GetContents	string			
+LocalizationTable	GetEntries	ValueArray			
+LocalizationTable	GetString	string	string;string		
+LocalizationTable	GetTranslator	Instance	string		
+LocalizationTable	RemoveEntry	Void	string;string;string		
+LocalizationTable	RemoveEntryValue	Void	string;string;string;string		
+LocalizationTable	RemoveKey	Void	string		
+LocalizationTable	RemoveTargetLocale	Void	string		
+LocalizationTable	SetContents	Void	string		
+LocalizationTable	SetEntries	Void	Variant		
+LocalizationTable	SetEntry	Void	string;string;string		
+LocalizationTable	SetEntryContext	Void	string;string;string;string		
+LocalizationTable	SetEntryExample	Void	string;string;string;string		
+LocalizationTable	SetEntryKey	Void	string;string;string;string		
+LocalizationTable	SetEntrySource	Void	string;string;string;string		
+LocalizationTable	SetEntryValue	Void	string;string;string;string;string		
+LocalizationTable	SetIsExemptFromUGCAnalytics	Void	bool	RobloxScript	
+LogService	ClearOutput	Void			
+LogService	Error	Void	~string;~ValueTable?		
+LogService	ExecuteScript	Void	string	RobloxScript	
+LogService	GetHttpResultHistory	ValueArray		RobloxScript	
+LogService	GetLogHistory	ValueArray			
+LogService	GetLogger	Object	~string		
+LogService	Info	Void	~string;~ValueTable?		
+LogService	Log	Void	~Enum:MessageType;~string;~ValueTable?		
+LogService	Output	Void	~string;~ValueTable?		
+LogService	RequestHttpResultApproved	Void		RobloxScript	
+LogService	RequestServerHttpResult	Void		RobloxScript	
+LogService	RequestServerOutput	Void		RobloxScript	
+LogService	Warn	Void	~string;~ValueTable?		
+LogService	GetLogHistoryAsync	ValueArray	User		yields
+Logger	Error	Void	string;ValueTable?		
+Logger	GetLogger	Object	string		
+Logger	Info	Void	string;ValueTable?		
+Logger	Log	Void	Enum:MessageType;string;ValueTable?		
+Logger	Output	Void	string;ValueTable?		
+Logger	Warn	Void	string;ValueTable?		
+LoginService	Logout	Void		RobloxEngine	
+LoginService	PromptLogin	Void		RobloxEngine	
+MLService	IsPostProcessReady	bool		InternalTest	
+MLService	SetPostProcessEnabled	Void	bool	InternalTest	
+MLService	CreateSessionAsync	Object	string		yields
+MLService	LoadPostProcessModelAsync	Void	int64	InternalTest	
+MLSession	ForwardAsync	ValueTable	ValueTable		yields
+MakeupDescription	GetAppliedInstance	Instance			
+MarkerCurve	GetMarkerAtIndex	ValueTable	int		
+MarkerCurve	GetMarkers	ValueArray			
+MarkerCurve	InsertMarkerAtTime	ValueArray	float;string		
+MarkerCurve	RemoveMarkerAtIndex	int	int;int?		
+MarketplaceService	BindReceiptHandler	Connection	Enum:ReceiptType;WeakFunctionRef;ValueArray?		
+MarketplaceService	ClearProductInfoCaches	Void		RobloxScript	
+MarketplaceService	IsPurchaseSimulated	bool		RobloxScript	
+MarketplaceService	OpenShop	Void	Instance		
+MarketplaceService	PlayerCanMakePurchases	bool	Instance	RobloxScript	
+MarketplaceService	PrepareCollectiblesPurchase	Void	Instance;int64;string;string;string;int	RobloxScript	
+MarketplaceService	PromptBulkPurchase	Void	Instance;ValueArray;ValueTable		
+MarketplaceService	PromptBundlePurchase	Void	Instance;int64		
+MarketplaceService	PromptCancelSubscription	Void	Instance;string		
+MarketplaceService	PromptCollectiblesPurchase	Void	Instance;int64;string;string;string;int	RobloxScript	
+MarketplaceService	PromptGamePassPurchase	Void	Instance;int64		
+MarketplaceService	PromptNativePurchase	Void	Instance;string	RobloxScript	
+MarketplaceService	PromptNativePurchaseWithContext	Void	string;ValueTable?	RobloxScript	
+MarketplaceService	PromptNativePurchaseWithLocalPlayer	Void	string	RobloxScript	
+MarketplaceService	PromptNativePurchaseWithLocalPlayerWithPaymentSessionId	Void	string;string	RobloxScript	
+MarketplaceService	PromptNativePurchaseWithPaymentSessionId	Void	Instance;string;string	RobloxScript	
+MarketplaceService	PromptPremiumPurchase	Void	Instance		
+MarketplaceService	PromptProductPurchase	Void	Instance;int64;bool?;Enum:CurrencyType?		
+MarketplaceService	PromptPurchase	Void	Instance;int64;bool?;Enum:CurrencyType?		
+MarketplaceService	PromptRobloxPurchase	Void	int64;bool	RobloxScript	
+MarketplaceService	PromptRobloxSubscriptionPurchase	Void	Instance		
+MarketplaceService	PromptSubscriptionPurchase	Void	Instance;string		
+MarketplaceService	PromptThirdPartyPurchase	Void	Instance;string	LocalUser	
+MarketplaceService	PromptVIPServerPurchase	Void	Instance		
+MarketplaceService	RedeemGamePassFreeTrial	Void	Instance;int64;string;string	RobloxScript	
+MarketplaceService	RefreshBulkPurchase	Void	string;ValueTable?	RobloxScript	
+MarketplaceService	ReportAssetSale	Void	string;int	RobloxScript	
+MarketplaceService	ReportRobuxUpsellStarted	Void		RobloxScript	
+MarketplaceService	SignalAssetTypePurchased	Void	Instance;Enum:AssetType	RobloxScript	
+MarketplaceService	SignalCheckPlayerHasRobloxSubscription	Void		RobloxScript	
+MarketplaceService	SignalClientPurchaseSuccess	Void	string;int64;int64	RobloxScript	
+MarketplaceService	SignalMockPurchasePremium	Void		RobloxScript	
+MarketplaceService	SignalMockPurchaseRobloxSubscription	Void		RobloxScript	
+MarketplaceService	SignalPromptBulkPurchaseFinished	Void	Enum:MarketplaceBulkPurchasePromptStatus;ValueTable	RobloxScript	
+MarketplaceService	SignalPromptBundlePurchaseFinished	Void	Instance;int64;bool	RobloxScript	
+MarketplaceService	SignalPromptGamePassPurchaseFinished	Void	Instance;int64;bool	RobloxScript	
+MarketplaceService	SignalPromptPremiumPurchaseFinished	Void	bool	RobloxScript	
+MarketplaceService	SignalPromptProductPurchaseFinished	Void	int64;int64;bool	RobloxScript	
+MarketplaceService	SignalPromptPurchaseFinished	Void	Instance;int64;bool	RobloxScript	
+MarketplaceService	SignalPromptRobloxSubscriptionPurchaseFinished	Void	string;bool	RobloxScript	
+MarketplaceService	SignalPromptSubscriptionPurchaseFinished	Void	string;bool	RobloxScript	
+MarketplaceService	SignalRobuxTransferCompleted	Void	int64	RobloxScript	
+MarketplaceService	SignalServerLuaDialogClosed	Void	bool	RobloxScript	
+MarketplaceService	SignalUserSubscriptionStatusChanged	Void	string	RobloxScript	
+MarketplaceService	CanUsersTransferRobuxAsync	Enum	Instance;User		yields
+MarketplaceService	GetAvailableSubscriptionProductsAsync	ValueArray	string	RobloxScript	
+MarketplaceService	GetDeveloperProductsAsync	Instance			yields
+MarketplaceService	GetPassOwnershipAsync	ValueTable	Instance;int64		yields
+MarketplaceService	GetProductInfo	ValueTable	int64;Enum:InfoType?		yields
+MarketplaceService	GetProductInfoAsync	ValueTable	int64;Enum:InfoType?		yields
+MarketplaceService	GetRobloxSubscriptionDetailsAsync	ValueTable	Instance		yields
+MarketplaceService	GetRobuxBalance	int		RobloxScript	
+MarketplaceService	GetSubscriptionProductInfoAsync	ValueTable	string		yields
+MarketplaceService	GetSubscriptionPurchaseInfoAsync	ValueTable	string	RobloxScript	
+MarketplaceService	GetUserSubscriptionDetailsAsync	ValueTable	Instance;string		yields
+MarketplaceService	GetUserSubscriptionDetailsInternalAsync	ValueTable	string	RobloxScript	
+MarketplaceService	GetUserSubscriptionPaymentHistoryAsync	ValueArray	Instance;string		yields
+MarketplaceService	GetUserSubscriptionStatusAsync	ValueTable	Instance;string		yields
+MarketplaceService	GetUsersPriceLevelsAsync	ValueArray	ValueArray		yields
+MarketplaceService	PerformBulkPurchase	ValueTable	ValueTable;ValueTable	RobloxScript	
+MarketplaceService	PerformCancelSubscription	Void	string	RobloxScript	
+MarketplaceService	PerformPurchase	ValueTable	Enum:InfoType;int64;int;string;bool;string?;string?;string?;string?;int64?;string?;ValueTable?	RobloxScript	
+MarketplaceService	PerformPurchaseV2	ValueTable	Enum:InfoType;int64;int;string;bool;ValueTable	RobloxScript	
+MarketplaceService	PerformSubscriptionPurchase	string	string	RobloxScript	
+MarketplaceService	PerformSubscriptionPurchaseV2	Void	string;string	RobloxScript	
+MarketplaceService	PerformSubscriptionPurchaseV3Async	Void	string;string;string;string;int64	RobloxScript	
+MarketplaceService	PerformSubscriptionPurchaseWithRobuxAsync	Void	string;int	RobloxScript	
+MarketplaceService	PlayerOwnsAsset	bool	Instance;int64		yields
+MarketplaceService	PlayerOwnsAssetAsync	bool	Instance;int64		yields
+MarketplaceService	PlayerOwnsBundle	bool	Instance;int64		yields
+MarketplaceService	PlayerOwnsBundleAsync	bool	Instance;int64		yields
+MarketplaceService	PromptRobuxTransferAsync	string	Instance;int64;int64		yields
+MarketplaceService	RankProductsAsync	ValueArray	ValueArray		yields
+MarketplaceService	RecommendTopProductsAsync	ValueArray	ValueArray		yields
+MarketplaceService	UserOwnsGamePassAsync	bool	User;int64		yields
+MatchmakingService	GetServerAttribute	Tuple	string		
+MatchmakingService	InitializeServerAttributesForStudio	Tuple	ValueTable		
+MatchmakingService	SetServerAttribute	Tuple	string;Variant		
+MaterialService	GetBaseMaterialOverride	string	Enum:Material		
+MaterialService	GetIsMaterialActionAsToolEnabled	bool		RobloxScript	
+MaterialService	GetMaterialOverrideChanged	EventInstance	Enum:Material	RobloxScript	
+MaterialService	GetMaterialVariant	Instance	Enum:Material;string		
+MaterialService	GetOverrideStatus	Enum	Enum:Material	RobloxScript	
+MaterialService	SetBaseMaterialOverride	Void	Enum:Material;string		
+MaterialService	SetCurrentMaterial	Void	Enum:Material;string	RobloxScript	
+MaterialService	ToggleMaterialFillToolEnabled	Void		RobloxScript	
+MemStorageConnection	Disconnect	Void		Plugin	
+MemStorageService	Bind	Instance	string;WeakFunctionRef	RobloxScript	
+MemStorageService	BindAndFire	Instance	string;WeakFunctionRef	RobloxScript	
+MemStorageService	Call	Variant	string;Variant	RobloxScript	
+MemStorageService	Fire	Void	string;string?	RobloxScript	
+MemStorageService	GetItem	string	string;string?	RobloxScript	
+MemStorageService	HasItem	bool	string	RobloxScript	
+MemStorageService	RemoveItem	bool	string	RobloxScript	
+MemStorageService	SetItem	Void	string;string?	RobloxScript	
+MemoryStoreDistributedCounter	GetAsync	int64			yields
+MemoryStoreDistributedCounter	IncrementAsync	int64	int64;int64		yields
+MemoryStoreHashMap	GetAsync	Variant	string		yields
+MemoryStoreHashMap	ListItemsAsync	Instance	int		yields
+MemoryStoreHashMap	RemoveAsync	Void	string		yields
+MemoryStoreHashMap	SetAsync	bool	string;Variant;int64		yields
+MemoryStoreHashMap	UpdateAsync	Variant	string;WeakFunctionRef;int64		yields
+MemoryStoreQueue	AddAsync	Void	Variant;int64;double?		yields
+MemoryStoreQueue	GetSizeAsync	int	bool?		yields
+MemoryStoreQueue	ReadAsync	Tuple	int;bool?;double?		yields
+MemoryStoreQueue	RemoveAsync	Void	string		yields
+MemoryStoreService	GetDistributedCounter	Instance	string		
+MemoryStoreService	GetHashMap	Instance	string		
+MemoryStoreService	GetQueue	Instance	string;int?		
+MemoryStoreService	GetSortedMap	Instance	string		
+MemoryStoreSortedMap	GetAsync	Tuple	string		yields
+MemoryStoreSortedMap	GetRangeAsync	ValueArray	Enum:SortDirection;int;Variant;Variant		yields
+MemoryStoreSortedMap	GetSizeAsync	int			yields
+MemoryStoreSortedMap	RemoveAsync	Void	string		yields
+MemoryStoreSortedMap	SetAsync	bool	string;Variant;int64;Variant		yields
+MemoryStoreSortedMap	UpdateAsync	Tuple	string;WeakFunctionRef;int64		yields
+MeshContentProvider	GetContentMemoryData	ValueTable		RobloxScript	
+MeshPart	ApplyMesh	Void	Instance		
+MeshPart	GetSurfaceSlotsAsync	ValueArray			yields
+MessagingService	PublishAsync	Void	string;Variant?		yields
+MessagingService	SubscribeAsync	Connection	string;WeakFunctionRef		yields
+MicroProfilerService	GetDataInRange	int	~int;~int;~int;~Buffer;~int		
+MicroProfilerService	GetDataSize	int	int		
+MicroProfilerService	ProcessCommand	int	~Buffer;~int;~int;~Buffer;~int;~int		
+MicroProfilerService	DumpToFileAsync	string	int;int	RobloxScript	
+Model	AddPersistentPlayer	Void	Instance		
+Model	BreakJoints	Void			
+Model	GetBoundingBox	CoordinateFrame			
+Model	GetExtentsSize	Vector3			
+Model	GetModelCFrame	CoordinateFrame			
+Model	GetModelSize	Vector3			
+Model	GetPersistentPlayers	Instances			
+Model	GetPrimaryPartCFrame	CoordinateFrame			
+Model	GetScale	float			
+Model	MakeJoints	Void			
+Model	MoveTo	Void	Vector3		
+Model	RemovePersistentPlayer	Void	Instance		
+Model	ResetOrientationToIdentity	Void			
+Model	ScaleTo	Void	float		
+Model	SetIdentityOrientation	Void			
+Model	SetPrimaryPartCFrame	Void	CoordinateFrame		
+Model	TranslateBy	Void	Vector3		
+Model	breakJoints	Void			
+Model	makeJoints	Void			
+Model	move	Void	Vector3		
+Model	moveTo	Void	Vector3		
+ModerationService	BindReviewableContentEventProcessor	Connection	int;WeakFunctionRef		
+ModerationService	BindViolationProcessor	Connection	int;WeakFunctionRef		
+ModerationService	CreateReviewableContentKey	string	Content		
+ModerationService	MockViolationCallbackAsync	Void	ValueTable		yields
+ModerationService	CreateReviewableContentAsync	string	ValueTable		yields
+ModerationService	InternalRequestReviewableContentReviewAsync	Void	ValueTable	InternalTest	
+MomentsService	CheckMomentTextStatusAsync	Tuple	string	RobloxScript	
+MomentsService	CreatePostAsync	ValueTable	ValueTable	RobloxScript	
+MomentsService	FetchPostAsync	Buffer	int64	RobloxScript	
+MomentsService	GenerateMomentTextAsync	Tuple	Object;string?	RobloxScript	
+Motor	SetDesiredAngle	Void	float		
+NetworkPeer	InitializeRemoteAllowList	Void	ValueArray	RobloxScript	
+NetworkPeer	SetOutgoingKBPSLimit	Void	int	Plugin	
+NetworkReplicator	GetPlayer	Instance			
+NotificationService	ActionEnabled	Void	Enum:AppShellActionType	RobloxScript	
+NotificationService	ActionTaken	Void	Enum:AppShellActionType	RobloxScript	
+NotificationService	CancelAllNotification	Void	int64	LocalUser	
+NotificationService	CancelNotification	Void	int64;int	LocalUser	
+NotificationService	ScheduleNotification	Void	int64;int;string;int	LocalUser	
+NotificationService	SubscribeToRccEventNamespace	Void	string	RobloxScript	
+NotificationService	SubscribeToTopic	Void	string;string?	RobloxScript	
+NotificationService	SwitchedToAppShellFeature	Void	Enum:AppShellFeature	RobloxScript	
+NotificationService	UnsubscribeFromTopic	Void	string	RobloxScript	
+NotificationService	GetScheduledNotifications	ValueArray	int64	LocalUser	
+Object	GetPropertyChangedSignal	EventInstance	string		
+Object	IsA	bool	string		
+Object	isA	bool	string		
+OpenCloudApiV1	CreateModel	OpenCloudModel	string		
+OpenCloudApiV1	CreateUserNotificationAsync	OpenCloudModel	string;OpenCloudModel		yields
+OpenCloudService	GetApiV1	Instance			
+OpenCloudService	RegisterOpenCloud	Void	string;string;WeakFunctionRef	RobloxScript	
+OpenCloudService	RegistrationComplete	Void		RobloxScript	
+OpenCloudService	HttpRequestAsync	ValueTable	ValueTable	RobloxScript	
+OpenCloudService	InvokeAsync	ValueTable	string;string;ValueTable;ValueTable?		yields
+OrderedDataStore	GetSortedAsync	Instance	bool;int;Variant;Variant		yields
+PVInstance	GetPivot	CoordinateFrame			
+PVInstance	PivotTo	Void	CoordinateFrame		
+PackageService	GetOverrides	Object	Instance	RobloxScript	
+PackageService	RevertAttributeOverridesAsync	Void	Instance;ValueArray;ValueArray	RobloxScript	
+PackageService	RevertInstanceOverridesAsync	Void	Instance;ValueArray	RobloxScript	
+PackageService	RevertPropertyOverridesAsync	Void	Instance;ValueArray;ValueArray	RobloxScript	
+PackageService	UpdateAsync	Instance	Instance;int64?	RobloxScript	
+Pages	GetCurrentPage	ValueArray			
+Pages	AdvanceToNextPageAsync	Void			yields
+PartOperation	SubstituteGeometry	Void	Instance		
+ParticleEmitter	Clear	Void			
+ParticleEmitter	Emit	Void	int?		
+ParticleEmitter	FastForward	Void	int	RobloxScript	
+ParticleEmitter2D	Clear	Void			
+ParticleEmitter2D	Emit	Void	int?		
+ParticleEmitter2D	FastForward	Void	int	RobloxScript	
+Path	GetPointCoordinates	ValueArray			
+Path	GetWaypoints	ValueArray			
+Path	CheckOcclusionAsync	int	int		yields
+Path	ComputeAsync	Void	Vector3;Vector3		yields
+Path2D	GetBoundingRect	Rect2D			
+Path2D	GetControlPoint	Path2DControlPoint	int		
+Path2D	GetControlPoints	ValueArray			
+Path2D	GetLength	float			
+Path2D	GetMaxControlPoints	int			
+Path2D	GetPositionOnCurve	UDim2	float		
+Path2D	GetPositionOnCurveArcLength	UDim2	float		
+Path2D	GetSegmentCount	int		RobloxScript	
+Path2D	GetTangentOnCurve	Vector2	float		
+Path2D	GetTangentOnCurveArcLength	Vector2	float		
+Path2D	InsertControlPoint	Void	int;Path2DControlPoint		
+Path2D	RemoveControlPoint	Void	int		
+Path2D	SetControlPoints	Void	ValueArray		
+Path2D	UpdateControlPoint	Void	int;Path2DControlPoint		
+Path3D	GetControlPoint	ValueTable	int	RobloxScript	
+Path3D	GetControlPoints	ValueArray		RobloxScript	
+Path3D	GetLength	float		RobloxScript	
+Path3D	GetMaxControlPoints	int		RobloxScript	
+Path3D	GetPositionOnCurve	Vector3	float	RobloxScript	
+Path3D	GetPositionOnCurveArcLength	Vector3	float	RobloxScript	
+Path3D	GetSegmentCount	int		RobloxScript	
+Path3D	GetTangentOnCurve	Vector3	float	RobloxScript	
+Path3D	GetTangentOnCurveArcLength	Vector3	float	RobloxScript	
+Path3D	InsertControlPoint	Void	int;ValueTable	RobloxScript	
+Path3D	RemoveControlPoint	Void	int	RobloxScript	
+Path3D	SetControlPoints	Void	ValueArray	RobloxScript	
+Path3D	UpdateControlPoint	Void	int;ValueTable	RobloxScript	
+PathfindingService	CreatePath	Instance	ValueTable?		
+PathfindingService	ComputeRawPathAsync	Instance	Vector3;Vector3;float		yields
+PathfindingService	ComputeSmoothPathAsync	Instance	Vector3;Vector3;float		yields
+PathfindingService	FindPathAsync	Instance	Vector3;Vector3		yields
+PermissionsService	GetIsThirdPartyAssetAllowed	bool		RobloxScript	
+PermissionsService	GetIsThirdPartyPurchaseAllowed	bool		RobloxScript	
+PermissionsService	GetIsThirdPartyTeleportAllowed	bool		RobloxScript	
+PermissionsService	GetPermissions	ValueArray	string	RobloxScript	
+PermissionsService	SetPermissions	Void	string;ValueArray	RobloxScript	
+PhysicsService	CollisionGroupContainsPart	bool	string;Instance		
+PhysicsService	CollisionGroupSetCollidable	Void	string;string;bool		
+PhysicsService	CollisionGroupsAreCollidable	bool	string;string		
+PhysicsService	CreateCollisionGroup	int	string		
+PhysicsService	GetCollisionGroupId	int	string		
+PhysicsService	GetCollisionGroupName	string	int		
+PhysicsService	GetCollisionGroups	ValueArray			
+PhysicsService	GetMaxCollisionGroups	int			
+PhysicsService	GetRegisteredCollisionGroups	ValueArray			
+PhysicsService	IkSolve	Void	Instance;CoordinateFrame;float;float	RobloxScript	
+PhysicsService	IsCollisionGroupRegistered	bool	string		
+PhysicsService	LocalIkSolve	Void	Instance;CoordinateFrame;float;float	LocalUser	
+PhysicsService	RegisterCollisionGroup	Void	string		
+PhysicsService	RemoveCollisionGroup	Void	string		
+PhysicsService	RenameCollisionGroup	Void	string;string		
+PhysicsService	SetPartCollisionGroup	Void	Instance;string		
+PhysicsService	UnregisterCollisionGroup	Void	string		
+PlacesService	StartPlaySolo	Void		RobloxScript	
+PlacesService	StopPlaySolo	Void		RobloxScript	
+PlayerGui	GetTopbarTransparency	float			
+PlayerGui	SetTopbarTransparency	Void	float		
+PlayerScripts	ClearComputerCameraMovementModes	Void			
+PlayerScripts	ClearComputerMovementModes	Void			
+PlayerScripts	ClearTouchCameraMovementModes	Void			
+PlayerScripts	ClearTouchMovementModes	Void			
+PlayerScripts	GetRegisteredComputerCameraMovementModes	ValueArray		RobloxScript	
+PlayerScripts	GetRegisteredComputerMovementModes	ValueArray		RobloxScript	
+PlayerScripts	GetRegisteredTouchCameraMovementModes	ValueArray		RobloxScript	
+PlayerScripts	GetRegisteredTouchMovementModes	ValueArray		RobloxScript	
+PlayerScripts	RegisterComputerCameraMovementMode	Void	Enum:ComputerCameraMovementMode		
+PlayerScripts	RegisterComputerMovementMode	Void	Enum:ComputerMovementMode		
+PlayerScripts	RegisterTouchCameraMovementMode	Void	Enum:TouchCameraMovementMode		
+PlayerScripts	RegisterTouchMovementMode	Void	Enum:TouchMovementMode		
+PlayerViewService	GetDeviceCameraCFrame	CoordinateFrame	Instance		
+PlayerViewService	GetDeviceCameraCFrameForSelfView	CoordinateFrame		RobloxScript	
+PlayerViewService	OnCameraCFrameReplicationRequest	Void		RobloxScript	
+PlayerViewService	UpdateDeviceCFrame	Void	Instance;CoordinateFrame?;int64?	RobloxScript	
+Players	Chat	Void	string	Plugin	
+Players	CreateLocalPlayer	Instance		LocalUser	
+Players	CreateThumbnailPlayer	Instance		RobloxScript	
+Players	GetPlayerByUserId	Instance	User		
+Players	GetPlayerFromCharacter	Instance	Instance		
+Players	GetPlayers	Instances			
+Players	ReportAbuse	Void	Instance;string;string	LocalUser	
+Players	ReportAbuseV3	Void	Instance;string	RobloxScript	
+Players	ReportAvatarAbuse	Void	int64;ValueTable	RobloxScript	
+Players	ReportChatAbuse	Void	ValueArray;ValueArray;ValueTable	RobloxScript	
+Players	ResetLocalPlayer	Void		LocalUser	
+Players	SetChatStyle	Void	Enum:ChatStyle?	Plugin	
+Players	SetLocalPlayerInfo	Void	int64;string;string;Enum:MembershipType;bool;bool?;Enum:AgeCheckStatus?	RobloxScript	
+Players	TeamChat	Void	string	Plugin	
+Players	WhisperChat	Void	string;Instance	LocalUser	
+Players	getPlayers	Instances			
+Players	playerFromCharacter	Instance	Instance		
+Players	players	Instances			
+Players	BanAsync	Void	ValueTable		yields
+Players	CreateHumanoidModelFromDescription	Instance	Instance;Enum:HumanoidRigType;Enum:AssetTypeVerification?		yields
+Players	CreateHumanoidModelFromDescriptionAsync	Instance	Instance;Enum:HumanoidRigType;Enum:AssetTypeVerification?		yields
+Players	CreateHumanoidModelFromUserId	Instance	User		yields
+Players	CreateHumanoidModelFromUserIdAsync	Instance	User		yields
+Players	GetBanHistoryAsync	Instance	User		yields
+Players	GetCharacterAppearanceAsync	Instance	User		yields
+Players	GetCharacterAppearanceInfoAsync	ValueTable	User		yields
+Players	GetFriendsAsync	Instance	User		yields
+Players	GetHumanoidDescriptionFromOutfitId	Instance	int64		yields
+Players	GetHumanoidDescriptionFromOutfitIdAsync	Instance	int64		yields
+Players	GetHumanoidDescriptionFromUserId	Instance	User		yields
+Players	GetHumanoidDescriptionFromUserIdAsync	Instance	User		yields
+Players	GetNameFromUserIdAsync	string	User		yields
+Players	GetProfileConfigurationFromUserIdAsync	ValueTable	User		yields
+Players	GetUserIdFromNameAsync	int64	string		yields
+Players	GetUserThumbnailAsync	Tuple	User;Enum:ThumbnailType;Enum:ThumbnailSize		yields
+Players	UnbanAsync	Void	ValueTable		yields
+PluginManagementService	SetAutoUpdate	Void	int64;bool	RobloxScript	
+PluginManagementService	GetOTAPluginVersion	int64	string?	RobloxScript	
+PluginManagementService	ListPluginGuisAsync	ValueTable		RobloxScript	
+PointsService	GetAwardablePoints	int			
+PointsService	AwardPoints	Tuple	int64;int		yields
+PointsService	GetGamePointBalance	int	int64		yields
+PointsService	GetPointBalance	int	int64		yields
+PolicyService	CanViewBrandProjectAsync	bool	Instance;string		yields
+PolicyService	GetPolicyInfoForPlayerAsync	ValueTable	Instance		yields
+PolicyService	GetPolicyInfoForServerRobloxOnlyAsync	ValueTable		RobloxScript	
+PopLatencyService	GetForcedPop	string		RobloxScript	
+PopLatencyService	GetSnapshot	Variant		RobloxScript	
+PopLatencyService	IsEnabled	bool		RobloxScript	
+PopLatencyService	SetForcedPop	Void	string	RobloxScript	
+Pose	AddSubPose	Void	Instance		
+Pose	GetSubPoses	Instances			
+Pose	RemoveSubPose	Void	Instance		
+ProceduralModel	ForceGeneration	bool			
+ProceduralModel	WaitForGenerationAsync	bool			yields
+ProximityPrompt	InputHoldBegin	Void			
+ProximityPrompt	InputHoldEnd	Void			
+PublishService	PublishDescendantAssets	bool	Instance	RobloxScript	
+PublishService	TagEmoteAnimation	Void	Instance	RobloxScript	
+PublishService	CreateAssetAndWaitForAssetId	int64	Instances;string;Enum:AssetCreatorType;int64;string;string;string;int?;ValueTable?	RobloxScript	
+PublishService	CreateAssetOrAssetVersionAndPollAssetWithTelemetryAsync	ValueTable	string;Enum:AssetCreatorType;int64;string;int64;string;string;string;string;int?	RobloxScript	
+PublishService	CreateAssetOrAssetVersionAndPollAssetWithTelemetryAsyncWithAddParam	ValueTable	string;ValueTable	RobloxScript	
+PublishService	CreateAssetOrAssetVersionAndPollAssetWithTelemetryAsyncWithAddParamErrorJson	ValueTable	string;ValueTable	RobloxScript	
+PublishService	PublishCageMeshAsync	ContentId	Instance;Enum:CageType	RobloxScript	
+PublishService	PublishDescendantAssetsAsync	bool	Instance	RobloxScript	
+QueueService	GetStandardQueue	Instance	string		
+RecommendationService	LogActionEvent	Void	Enum:RecommendationActionType;string;string;ValueTable?		
+RecommendationService	LogImpressionEvent	Void	Enum:RecommendationImpressionType;string;string;ValueTable?		
+RecommendationService	LogPreferenceEvent	Void	Enum:RecommendationPreferenceType;Enum:RecommendationPreferenceTargetType;string;string?;string?		
+RecommendationService	GenerateItemListAsync	Instance	ValueTable		yields
+RecommendationService	GetRecommendationItemAsync	ValueTable	string		yields
+RecommendationService	RegisterItemAsync	ValueTable	Instance;ValueTable		yields
+RecommendationService	RemoveItemAsync	Void	string		yields
+RecommendationService	UpdateItemAsync	Void	ValueTable		yields
+ReflectionService	GetClass	ValueTable	~string;~ValueTable?		
+ReflectionService	GetClasses	ValueArray	ValueTable?		
+ReflectionService	GetEventsOfClass	ValueArray	~string;~ValueTable?		
+ReflectionService	GetMethodsOfClass	ValueArray	~string;~ValueTable?		
+ReflectionService	GetPropertiesOfClass	ValueArray	~string;~ValueTable?		
+ReflectionService	GetPropertyNames	ValueArray	string	RobloxScript	
+ReflectionService	GetStyledPropertyNames	ValueArray	string	RobloxScript	
+RemoteCommandService	ExecuteCommand	Object	string;Tuple	RobloxScript	
+RemoteCommandService	GetExecutingPlayer	Instance		RemoteCommand	
+RemoteCommandService	GetReceivedUpdateSignal	EventInstance		RemoteCommand	
+RemoteCommandService	GetStoppingSignal	EventInstance		RemoteCommand	
+RemoteCommandService	SendUpdate	Void	Tuple	RemoteCommand	
+RemoteCommandService	ExecuteCommandAsync	Tuple	string;Tuple	RobloxScript	
+RemoteEvent	FireAllClients	Void	Tuple		
+RemoteEvent	FireClient	Void	Instance;Tuple		
+RemoteEvent	FireServer	Void	Tuple		
+RemoteFunction	InvokeClient	Tuple	Instance;Tuple		yields
+RemoteFunction	InvokeServer	Tuple	Tuple		yields
+RenderingTest	RenderdocTriggerCapture	Void			
+ReplicatedFirst	IsDefaultLoadingGuiRemoved	bool		RobloxScript	
+ReplicatedFirst	IsFinishedReplicating	bool		RobloxScript	
+ReplicatedFirst	RemoveDefaultLoadingScreen	Void			
+ReplicatedFirst	SetDefaultLoadingGuiRemoved	Void		RobloxScript	
+RocketPropulsion	Abort	Void			
+RocketPropulsion	Fire	Void			
+RocketPropulsion	fire	Void			
+RotationCurve	GetKeyAtIndex	RotationCurveKey	int		
+RotationCurve	GetKeyIndicesAtTime	ValueArray	float		
+RotationCurve	GetKeys	ValueArray			
+RotationCurve	GetValueAtTime	CoordinateFrame	float		
+RotationCurve	InsertKey	ValueArray	RotationCurveKey		
+RotationCurve	RemoveKeyAtIndex	int	int;int?		
+RotationCurve	SetKeys	int	ValueArray		
+RunService	BindToAnimation	Connection	WeakFunctionRef;Enum:StepFrequency?;int?		
+RunService	BindToAnimationParallel	Connection	WeakFunctionRef;Enum:StepFrequency?;int?		
+RunService	BindToRenderStep	Void	string;int;WeakFunctionRef		
+RunService	BindToSimulation	Connection	WeakFunctionRef;Enum:StepFrequency?;int?		
+RunService	BindToSimulationParallel	Connection	WeakFunctionRef;Enum:StepFrequency?;int?		
+RunService	GetControlAndVariantRolloutFlags	Tuple		RobloxScript	
+RunService	GetCoreScriptVersion	string		RobloxScript	
+RunService	GetPhysicsStepId	int64		RobloxScript	
+RunService	GetPredictionStatus	Enum	Instance		
+RunService	GetRobloxClientChannel	string		RobloxScript	
+RunService	GetRobloxClientIxpEnrolledExperiments	string		RobloxScript	
+RunService	GetRobloxGuiFocused	bool		RobloxScript	
+RunService	GetRobloxVersion	string		RobloxScript	
+RunService	GetTotalScriptPlusExecutionTime	double		RobloxScript	
+RunService	IsClient	bool			
+RunService	IsEdit	bool		PluginOrOpenCloud	
+RunService	IsResimulating	bool			
+RunService	IsRunMode	bool			
+RunService	IsRunning	bool			
+RunService	IsServer	bool			
+RunService	IsStudio	bool			
+RunService	IsTeamCreateViewer	bool		RobloxScript	
+RunService	IsTeamTest	bool		RobloxScript	
+RunService	Pause	Void		Plugin	
+RunService	Reset	Void		Plugin	
+RunService	Run	Void		Plugin	
+RunService	Set3dRenderingEnabled	Void	bool	RobloxScript	
+RunService	SetPredictionMode	Void	Instance;Enum:PredictionMode		
+RunService	SetRobloxGuiFocused	Void	bool	RobloxScript	
+RunService	Stop	Void		Plugin	
+RunService	UnbindFromRenderStep	Void	string		
+RunService	getThrottleFramerateEnabled	bool		RobloxScript	
+RunService	setThrottleFramerateEnabled	Void	bool	RobloxScript	
+SceneAnalysisService	GetAnimationMemoryAsync	ValueTable			yields
+SceneAnalysisService	GetAudioMemoryAsync	ValueTable			yields
+SceneAnalysisService	GetCollisionGeometryMemoryAsync	ValueTable			yields
+SceneAnalysisService	GetInstanceCompositionAsync	ValueTable			yields
+SceneAnalysisService	GetScriptMemoryAsync	ValueTable			yields
+SceneAnalysisService	GetTriangleCompositionAsync	ValueTable			yields
+SceneAnalysisService	GetUnparentedInstancesAsync	ValueTable			yields
+Script	GetHash	string		LocalUser	
+ScriptContext	AddCoreScriptLocal	Void	string;Instance	RobloxScript	
+ScriptContext	CompressLuaApp	Void		RobloxScript	
+ScriptContext	EnableCoverage	Void	Instance	PluginOrOpenCloud	
+ScriptContext	GetCoverageStats	ValueArray		PluginOrOpenCloud	
+ScriptContext	GetLuauHeapInstanceReferenceReport	ValueTable	string	RobloxScript	
+ScriptContext	GetLuauHeapMemoryReport	ValueTable	string	RobloxScript	
+ScriptContext	ReportLuaRequireCount	Void		RobloxScript	
+ScriptContext	SetTimeout	Void	double	Plugin	
+ScriptProfilerService	ClientRequestData	Void	Instance	Plugin	
+ScriptProfilerService	ClientStart	Void	Instance;int	Plugin	
+ScriptProfilerService	ClientStop	Void	Instance	Plugin	
+ScriptProfilerService	DeserializeJSON	ValueTable	string	Plugin	
+ScriptProfilerService	SaveScriptProfilingData	string	string;string	RobloxScript	
+ScriptProfilerService	ServerRequestData	Void		Plugin	
+ScriptProfilerService	ServerStart	Void	int	Plugin	
+ScriptProfilerService	ServerStop	Void		Plugin	
+ScriptService	ResolveModulePath	Instance	~Instance;~string		
+ScrollingFrame	ClearInertialScrolling	Void		RobloxScript	
+ScrollingFrame	GetSampledInertialVelocity	Vector2		RobloxScript	
+ScrollingFrame	GetScrollVelocity	Vector2			
+ScrollingFrame	ResetScrollVelocity	Void			
+ScrollingFrame	ScrollToTop	Void		RobloxScript	
+Seat	Sit	Void	Instance		
+Selection	Add	Void	Instances	Plugin	
+Selection	AddFocusCallback	Connection	int;WeakFunctionRef	RobloxScript	
+Selection	ClearTerrainSelectionHack	Void		RobloxScript	
+Selection	Get	Instances		Plugin	
+Selection	Remove	Void	Instances	Plugin	
+Selection	Set	Void	Instances	Plugin	
+Selection	SetTerrainSelectionHack	Void	Vector3;Vector3	RobloxScript	
+SensorBase	Sense	Void			
+ServiceProvider	FindService	Instance	string		
+ServiceProvider	GetService	Instance	string		
+ServiceProvider	getService	Instance	string		
+ServiceProvider	service	Instance	string		
+ServiceVisibilityService	SetServiceVisibilityPreference	Void	Instance;bool	RobloxScript	
+SharedTableRegistry	GetSharedTable	SharedTable	string		
+SharedTableRegistry	SetSharedTable	Void	string;SharedTable?		
+SkateboardPlatform	ApplySpecificImpulse	Void	Vector3		
+SlimContentProvider	GetContentMemoryData	ValueTable		RobloxEngine	
+Smoke	FastForward	Void	int	RobloxScript	
+SocialService	GetPlayersByPartyId	Instances	string		
+SocialService	HideSelfView	Void			
+SocialService	InvokeGameInvitePromptClosed	Void	Instance;ValueArray	RobloxScript	
+SocialService	InvokeIrisInvite	Void	Instance;string;ValueArray	RobloxScript	
+SocialService	InvokeIrisInvitePromptClosed	Void	Instance	RobloxScript	
+SocialService	InvokeShareSheetClosed	Void		RobloxScript	
+SocialService	PromptGameInvite	Void	Instance;Instance?		
+SocialService	PromptPhoneBook	Void	Instance;string		
+SocialService	PromptRsvpToEventCompleted	Void	string;bool;Enum:RsvpStatus;Enum:RsvpStatus?	RobloxScript	
+SocialService	RateExperiencePromptCompleted	Void	Enum:ExperienceRatingResult	RobloxScript	
+SocialService	ShowSelfView	Void	Enum:SelfViewPosition?		
+SocialService	SignalFeedbackSubmissionCompleted	Void	string;ValueTable	RobloxScript	
+SocialService	SignalFeedbackSubmissionPermissionDenied	Void		RobloxScript	
+SocialService	UpdatePlayerPartyData	Void	string	RobloxScript	
+SocialService	CanSendCallInviteAsync	bool	Instance		yields
+SocialService	CanSendGameInviteAsync	bool	Instance;User?		yields
+SocialService	GetEventRsvpStatusAsync	Enum	string		yields
+SocialService	GetExperienceEventAsync	ValueTable	string		yields
+SocialService	GetPartyAsync	ValueArray	string		yields
+SocialService	GetUpcomingExperienceEventsAsync	ValueArray			yields
+SocialService	PromptFeedbackSubmissionAsync	Void	ValueTable?		yields
+SocialService	PromptLinkSharing	Tuple	Instance;ValueTable?		yields
+SocialService	PromptLinkSharingAsync	Tuple	Instance;ValueTable?		yields
+SocialService	PromptRateExperienceAsync	Enum			yields
+SocialService	PromptRsvpToEventAsync	Enum	string		yields
+Sound	GetPlaybackState	string		RobloxScript	
+Sound	GetUnderlyingAudioPlayer	Instance		RobloxScript	
+Sound	GetWorldCFrame	CoordinateFrame		RobloxScript	
+Sound	Pause	Void			
+Sound	Play	Void			
+Sound	Resume	Void			
+Sound	Stop	Void			
+Sound	pause	Void			
+Sound	play	Void			
+Sound	stop	Void			
+SoundService	BeginRecording	bool		RobloxScript	
+SoundService	DebugClearDetachedPlaybacks	Void		RobloxScript	
+SoundService	EnableDetachedPlaybackMetadata	Void		RobloxScript	
+SoundService	GetAudioApiByDefault	bool		RobloxScript	
+SoundService	GetAudioInstances	ValueArray		RobloxScript	
+SoundService	GetDetachedPlaybackData	ValueTable		RobloxScript	
+SoundService	GetInputDevice	Tuple		InternalTest	
+SoundService	GetInputDevices	Tuple		RobloxScript	
+SoundService	GetListener	Tuple			
+SoundService	GetListenerWorldCFrame	CoordinateFrame		RobloxScript	
+SoundService	GetMixerTime	double			
+SoundService	GetOutputDevice	Tuple		RobloxScript	
+SoundService	GetOutputDevices	Tuple		RobloxScript	
+SoundService	GetPeakLevel	float		RobloxScript	
+SoundService	GetSoundMemoryData	ValueTable		RobloxScript	
+SoundService	InsertAsset	Instances	ContentId;string;bool?	RobloxScript	
+SoundService	OpenAttenuationCurveEditor	Void	Instances	Plugin	
+SoundService	OpenDirectionalCurveEditor	Void	Instances	Plugin	
+SoundService	PlayLocalSound	Void	Instance		
+SoundService	SetAudioApiByDefault	Void	bool	RobloxScript	
+SoundService	SetInputDevice	Void	Variant;string	InternalTest	
+SoundService	SetListener	Void	Enum:ListenerType;Tuple		
+SoundService	SetOutputDevice	Void	string;string	RobloxScript	
+SoundService	SetRecordingDevice	bool	int	RobloxScript	
+SoundService	SetSoundEnabled	Void	bool	RobloxScript	
+SoundService	EndRecording	ValueTable		RobloxScript	
+SoundService	GetRecordingDevices	ValueTable		RobloxScript	
+Sparkles	FastForward	Void	int	RobloxScript	
+StandardQueue	BatchCommitAsync	Void	string;ValueArray		yields
+StandardQueue	PublishAsync	Void	Variant;string?		yields
+StandardQueue	SubscribeAsync	Connection	string;WeakFunctionRef		yields
+StarterGui	GetCoreGuiEnabled	bool	Enum:CoreGuiType		
+StarterGui	RegisterGetCore	Void	string;WeakFunctionRef	RobloxScript	
+StarterGui	RegisterSetCore	Void	string;WeakFunctionRef	RobloxScript	
+StarterGui	SetCore	Void	string;Variant?		
+StarterGui	SetCoreGuiEnabled	Void	Enum:CoreGuiType;bool		
+StarterGui	GetCore	Variant	string		yields
+StarterPlayer	ClearDefaults	Void		RobloxScript	
+StartupMessageService	ExecuteActionButton	Void		RobloxScript	
+StartupMessageService	GetStartupMessage	Variant		RobloxScript	
+Stats	GetBrowserTrackerId	string		RobloxScript	
+Stats	GetHarmonyQualityLevel	int		InternalTest	
+Stats	GetMemoryCategoryNames	ValueArray		InternalTest	
+Stats	GetMemoryUsageMbAllCategories	ValueArray		InternalTest	
+Stats	GetMemoryUsageMbAllCategoriesFiltered	ValueArray	int;int	InternalTest	
+Stats	GetMemoryUsageMbFiltered	float	int;int	InternalTest	
+Stats	GetMemoryUsageMbForTag	float	Enum:DeveloperMemoryTag		
+Stats	GetTotalMemoryUsageMb	float			
+Stats	ResetHarmonyMemoryTarget	Void		InternalTest	
+Stats	SetHarmonyMemoryTarget	Void	int	InternalTest	
+Stats	GetPaginatedMemoryByTexture	ValueTable	Enum:TextureQueryType;int;int	RobloxScript	
+StatsItem	GetValue	double		Plugin	
+StatsItem	GetValueString	string		Plugin	
+StopWatchReporter	FinishTask	Void	int	RobloxScript	
+StopWatchReporter	SendReport	Void	string	RobloxScript	
+StopWatchReporter	StartTask	int	string;string	RobloxScript	
+StudioTestService	AddPlayers	Void	int		
+StudioTestService	CanLeaveTest	bool			
+StudioTestService	EndTest	Void	Variant		
+StudioTestService	GetTestArgs	Variant			
+StudioTestService	LeaveTest	Void			
+StudioTestService	ExecuteMultiplayerTestAsync	Variant	int;Variant	Plugin	
+StudioTestService	ExecutePlayModeAsync	Variant	Variant	Plugin	
+StudioTestService	ExecuteRunModeAsync	Variant	Variant	Plugin	
+StudioTheme	GetColor	Color3	Enum:StudioStyleGuideColor;Enum:StudioStyleGuideModifier?	Plugin	
+StyleBase	GetStyleRules	Instances			
+StyleBase	InsertStyleRule	Void	Instance;int?		
+StyleBase	SetStyleRules	Void	Instances		
+StyleQuery	GetCondition	Variant	string		
+StyleQuery	GetConditions	ValueTable			
+StyleQuery	SetCondition	Void	string;Variant?		
+StyleQuery	SetConditions	Void	ValueTable		
+StyleRule	GetDefaultPropertyTransition	Variant			
+StyleRule	GetProperties	ValueTable			
+StyleRule	GetPropertiesResolved	ValueTable		RobloxScript	
+StyleRule	GetProperty	Variant	string		
+StyleRule	GetPropertyResolved	Variant	string	RobloxScript	
+StyleRule	GetPropertyTransitions	ValueTable			
+StyleRule	SetDefaultPropertyTransition	Void	Variant?		
+StyleRule	SetProperties	Void	ValueTable		
+StyleRule	SetProperty	Void	string;Variant?		
+StyleRule	SetPropertyTransition	Void	string;Variant?		
+StyleRule	SetPropertyTransitions	Void	ValueTable		
+StyleSheet	GetDerives	Instances			
+StyleSheet	SetDerives	Void	Instances		
+StylingService	GetAppliedStyles	ValueArray	Instance	RobloxScript	
+StylingService	GetStyleInfo	ValueTable	Instance	RobloxScript	
+StylingService	GetStyleSheetDerivesChain	Instances	Instance	RobloxScript	
+StylingService	GetStyleSheetInfo	ValueTable	Instance	RobloxScript	
+StylingService	UpdateUnitTestOnly	Void		RobloxScript	
+Team	GetPlayers	Instances			
+Teams	GetTeams	Instances			
+Teams	RebalanceTeams	Void			
+TeleportOptions	GetTeleportData	Variant			
+TeleportOptions	SetTeleportData	Void	Variant		
+TeleportService	Block	Void		RobloxScript	
+TeleportService	GetArrivingTeleportGui	Instance			
+TeleportService	GetLocalPlayerTeleportData	Variant			
+TeleportService	GetTeleportSetting	Variant	string		
+TeleportService	GetThirdPartyTeleportInfo	Tuple	bool	RobloxScript	
+TeleportService	PromptExperienceDetailsCompleted	Void	Enum:PromptExperienceDetailsResult;string?	RobloxScript	
+TeleportService	SetTeleportGui	Void	Instance		
+TeleportService	SetTeleportSetting	Void	string;Variant		
+TeleportService	Teleport	Void	int64;Instance?;Variant?;Instance?		
+TeleportService	TeleportCancel	Void		RobloxScript	
+TeleportService	TeleportReconnect	Void		RobloxScript	
+TeleportService	TeleportSwitchServer	Void	ValueArray?	RobloxScript	
+TeleportService	TeleportToPlaceInstance	Void	int64;string;Instance?;string?;Variant?;Instance?		
+TeleportService	TeleportToPrivateServer	Void	int64;string;Instances;string?;Variant?;Instance?		
+TeleportService	TeleportToSpawnByName	Void	int64;string;Instance?;Variant?;Instance?		
+TeleportService	TeleportTrustedBackForth	Void	bool	RobloxScript	
+TeleportService	TeleportTrustedBackHistory	Void	int64	RobloxScript	
+TeleportService	TeleportedPlacesBackHistory	ValueArray		RobloxScript	
+TeleportService	TeleportedUniversesBackHistory	ValueArray		RobloxScript	
+TeleportService	GetPlayerPlaceInstanceAsync	Tuple	User		yields
+TeleportService	PromptExperienceDetailsAsync	Enum	Instance;int64		yields
+TeleportService	ReserveServer	Tuple	int64		yields
+TeleportService	ReserveServerAsync	Tuple	int64		yields
+TeleportService	TeleportAsync	Instance	int64;Instances;Instance?		yields
+TeleportService	TeleportPartyAsync	string	int64;Instances;Variant?;Instance?		yields
+TeleportService	UnblockAsync	Tuple		RobloxScript	
+Terrain	AutowedgeCell	bool	int;int;int		
+Terrain	AutowedgeCells	Void	Region3Int16		
+Terrain	CanSmoothVoxelsBeUpgraded	bool		RobloxScript	
+Terrain	CellCenterToWorld	Vector3	int;int;int		
+Terrain	CellCornerToWorld	Vector3	int;int;int		
+Terrain	Clear	Void			
+Terrain	ClearVoxelsAsync_beta	Void	~Region3;~ValueArray		
+Terrain	ConvertToSmooth	Void		Plugin	
+Terrain	CopyRegion	Instance	Region3Int16		
+Terrain	CountCells	int			
+Terrain	CreateVoxelBuffer_beta	Object		RobloxScript	
+Terrain	FillBall	Void	Vector3;float;Enum:Material		
+Terrain	FillBallSlot	Void	Vector3;float;int	RobloxScript	
+Terrain	FillBlock	Void	CoordinateFrame;Vector3;Enum:Material		
+Terrain	FillBlockSlot	Void	CoordinateFrame;Vector3;int	RobloxScript	
+Terrain	FillCylinder	Void	CoordinateFrame;float;float;Enum:Material		
+Terrain	FillCylinderSlot	Void	CoordinateFrame;float;float;int	RobloxScript	
+Terrain	FillRegion	Void	Region3;float;Enum:Material		
+Terrain	FillRegionSlot	Void	Region3;float;int	RobloxScript	
+Terrain	FillWedge	Void	CoordinateFrame;Vector3;Enum:Material		
+Terrain	FillWedgeSlot	Void	CoordinateFrame;Vector3;int	RobloxScript	
+Terrain	GenerateWaterFlowMap	Void	bool	RobloxScript	
+Terrain	GetCell	Tuple	int;int;int		
+Terrain	GetMaterialColor	Color3	Enum:Material		
+Terrain	GetMaterialSlot	Tuple	int		
+Terrain	GetTerrainWireframe	ValueArray	CoordinateFrame;Vector3	RobloxScript	
+Terrain	GetWaterCell	Tuple	int;int;int		
+Terrain	IsMaterialSlotInvalid	bool	int	RobloxScript	
+Terrain	IterateVoxelsAsync_beta	Object	~Region3;~int;~ValueArray		
+Terrain	ModifyVoxelsAsync_beta	Object	~Region3;~int;~ValueArray		
+Terrain	PasteRegion	Void	Instance;Vector3Int16;bool		
+Terrain	ReadVoxelChannels	ValueTable	~Region3;~float;~ValueArray		
+Terrain	ReadVoxels	Tuple	~Region3;~float		
+Terrain	ReadVoxelsAsync_beta	Object	~Region3;~int;~ValueArray		
+Terrain	ReplaceMaterial	Void	Region3;float;Enum:Material;Enum:Material		
+Terrain	ReplaceMaterialInTransform	Void	CoordinateFrame;Vector3;Enum:Material;Enum:Material	RobloxScript	
+Terrain	ReplaceMaterialInTransformSubregion	Void	CoordinateFrame;Vector3;Enum:Material;Enum:Material;Region3Int16	RobloxScript	
+Terrain	ReplaceMaterialInTransformSubregionSlot	Void	CoordinateFrame;Vector3;int;int;Region3Int16	RobloxScript	
+Terrain	ResetMaterialSlot	Void	int		
+Terrain	ResetWaterFlowMap	Void		RobloxScript	
+Terrain	SetCell	Void	int;int;int;Enum:CellMaterial;Enum:CellBlock;Enum:CellOrientation		
+Terrain	SetCells	Void	Region3Int16;Enum:CellMaterial;Enum:CellBlock;Enum:CellOrientation		
+Terrain	SetMaterialColor	Void	Enum:Material;Color3		
+Terrain	SetMaterialInTransform	Void	CoordinateFrame;Vector3;Enum:Material	RobloxScript	
+Terrain	SetMaterialInTransformSubregion	Void	CoordinateFrame;Vector3;Enum:Material;Region3Int16	RobloxScript	
+Terrain	SetMaterialInTransformSubregionSlot	Void	CoordinateFrame;Vector3;int;Region3Int16	RobloxScript	
+Terrain	SetMaterialSlot	Void	int;Enum:Material;string;Color3		
+Terrain	SetWaterCell	Void	int;int;int;Enum:WaterForce;Enum:WaterDirection		
+Terrain	SmoothRegion	Tuple	Region3;float;float	RobloxScript	
+Terrain	SmoothRegionMaterialSlots	Tuple	Region3;float;float	RobloxScript	
+Terrain	WorldToCell	Vector3	Vector3		
+Terrain	WorldToCellPreferEmpty	Vector3	Vector3		
+Terrain	WorldToCellPreferSolid	Vector3	Vector3		
+Terrain	WriteVoxelChannels	Void	~Region3;~float;~ValueTable		
+Terrain	WriteVoxels	Void	~Region3;~float;~ValueArray;~ValueArray		
+Terrain	WriteVoxelsAsync_beta	Object	~Region3;~int;~ValueArray		
+Terrain	DrawBufferAsync	Void	CoordinateFrame;float;int;Object;ValueTable	RobloxScript	
+Terrain	ReadBufferAsync	Object	Region3;int	RobloxScript	
+TerrainIterateOperation	CommitBlock	EventInstance	ValueTable		
+TerrainModifyOperation	CommitBlock	EventInstance	ValueTable		
+TerrainRegion	ApplyTransform	Void	CoordinateFrame;Vector3	RobloxScript	
+TerrainRegion	ApplyTransformSubregion	Instance	CoordinateFrame;Vector3;Region3Int16	RobloxScript	
+TerrainRegion	ConvertToSmooth	Void		Plugin	
+TerrainRegion	GetRegionWireframe	ValueArray		RobloxScript	
+TerrainWriteOperation	CommitBlock	EventInstance	ValueTable		
+TerrainWriteOperation	GetBlock	ValueTable			
+TestCase	Assert	Void	bool;string?;Instance;int?	InternalTest	
+TestCase	AssertLegacy	Void	bool;string?;Instance;int?	InternalTest	
+TestCase	Check	Void	Variant;Variant;string?		
+TestCase	EndTest	Void	string?;Instance;int?	InternalTest	
+TestCase	GetTestTags	ValueArray			
+TestCase	Message	Void	string;Instance;int?	InternalTest	
+TestCase	Require	Void	Variant;Variant;string?		
+TestCase	RequireLegacy	Void	bool;string?;Instance;int?	InternalTest	
+TestExecutionContext	Skip	Void	string?		
+TestFailure	GetActual	Variant			
+TestFailure	GetExpected	Variant			
+TestFailure	GetSource	Instance			
+TestResult	GetFailures	ValueArray			
+TestResult	GetTestTags	ValueArray			
+TestRunResult	GetTests	ValueArray			
+TestService	Check	Void	bool;string;Instance?;int?		
+TestService	Checkpoint	Void	string;Instance?;int?		
+TestService	ConvertSlimAcrToObj	string	string;string	RobloxScript	
+TestService	CreateAndSavePropertySet	string	Instance	RobloxScript	
+TestService	CreateExtraAssetsFileFromPropertySet	string	string	RobloxScript	
+TestService	Done	Void			
+TestService	Error	Void	string;Instance?;int?		
+TestService	Fail	Void	string;Instance?;int?		
+TestService	FetchExtraAssets	string	string	RobloxScript	
+TestService	GetTestControlSchema	ValueTable	string	InternalTest	
+TestService	GetTestControls	ValueTable	string	InternalTest	
+TestService	ListTests	ValueArray			
+TestService	Message	Void	string;Instance?;int?		
+TestService	RegisterSuite	Object	string;ValueTable?		
+TestService	RegisterTest	Object	string;WeakFunctionRef;ValueTable?		
+TestService	RegisterTestLegacy	Object	ValueTable	InternalTest	
+TestService	Require	Void	bool;string;Instance?;int?		
+TestService	ResetTestControl	Void	string;string	InternalTest	
+TestService	ResetTestRegistry	Void			
+TestService	ScopeTime	ValueTable			
+TestService	SetTestControl	Void	string;string;Variant	InternalTest	
+TestService	SignalProfilingCapture	Void	string?;ValueTable?	InternalTest	
+TestService	SignalProfilingStart	Void	string?;ValueTable?	InternalTest	
+TestService	SignalProfilingStop	Void	string?	InternalTest	
+TestService	StartTestSession	Void		InternalTest	
+TestService	StopTestSession	Void		InternalTest	
+TestService	TakeSnapshot	Void	string;Instance	InternalTest	
+TestService	TranscodePropertySet	string	string;string	RobloxScript	
+TestService	Warn	Void	bool;string;Instance?;int?		
+TestService	getTestSessionProviderStats	ValueTable	string	InternalTest	
+TestService	isFeatureEnabled	bool	string		
+TestService	CaptureScreenshotAsync	Tuple	string?;ValueTable?	InternalTest	
+TestService	FetchTestControlsAsync	Tuple	string	InternalTest	
+TestService	RequestValidationAsync	Tuple	string;string;Variant	InternalTest	
+TestService	Run	Void		Plugin	
+TestService	RunAsync	Void		Plugin	
+TestService	RunTestsAsync	Object	ValueTable?		yields
+TestService	StartAudioCaptureAsync	Tuple	string?;ValueTable?	InternalTest	
+TestService	StartVideoCaptureAsync	Tuple	string?;ValueTable?	InternalTest	
+TestService	StopAudioCaptureAsync	Tuple		InternalTest	
+TestService	StopVideoCaptureAsync	Tuple		InternalTest	
+TestSuite	GetTestTags	ValueArray			
+TestSuite	RegisterTest	Object	string;WeakFunctionRef;ValueTable?		
+TextBox	CaptureFocus	Void			
+TextBox	IsFocused	bool			
+TextBox	ReleaseFocus	Void	bool?		
+TextBox	ResetKeyboardMode	Void		RobloxScript	
+TextBox	SetTextFromInput	Void	string	RobloxScript	
+TextButton	SetTextFromInput	Void	string	RobloxScript	
+TextChannel	DisplaySystemMessage	Instance	string;string?		
+TextChannel	SetDirectChatRequester	Void	Instance		
+TextChannel	AddUserAsync	Tuple	User		yields
+TextChannel	SendAsync	Instance	string;string?		yields
+TextChannel	SendDictatedSpeechAsync	Instance	string	RobloxScript	
+TextChannel	SendInternalAsync	Instance	string;string?	RobloxScript	
+TextChannel	SendPresetAsync	Instance	string	RobloxScript	
+TextChatService	ChatIsLoaded	Void		RobloxScript	
+TextChatService	DisplayBubble	Void	Instance;string		
+TextChatService	GetTextChannelWindows	ValueArray		RobloxScript	
+TextChatService	HasAllocatedUniverseChatContext	bool	string	RobloxScript	
+TextChatService	IsProtectedChatEnabled	bool		RobloxScript	
+TextChatService	SendEnableChatButtonClicked	Void		RobloxScript	
+TextChatService	SendEnableChatButtonShown	Void		RobloxScript	
+TextChatService	SendExpChatLoadSuccess	Void	int;ValueTable;string?;string?	RobloxScript	
+TextChatService	SendExpChatMessageClientRendered	Void	Instance;string?;int64?;string?;ValueArray?	RobloxScript	
+TextChatService	SendExpChatWindowScroll	Void	string?;string?	RobloxScript	
+TextChatService	SendExpChatWindowStatusChange	Void	int;int;int;int;string?;string?	RobloxScript	
+TextChatService	SendTextChatCommandClientSent	Void	string;string?;string?	RobloxScript	
+TextChatService	setModerationModeEnabled	bool	int64;bool	RobloxScript	
+TextChatService	CanUserChatAsync	bool	User		yields
+TextChatService	CanUsersChatAsync	bool	User;User		yields
+TextChatService	CanUsersDirectChatAsync	ValueArray	User;ValueArray		yields
+TextChatService	CanUsersWhisperAsync	bool	User;User	RobloxScript	
+TextChatService	GetChatGroupsAsync	ValueArray	Instances		yields
+TextChatService	GetChatableUserCountAsync	int	User;string	RobloxScript	
+TextChatService	GetPresetsAsync	ValueTable		RobloxScript	
+TextChatService	OnUserChatSettingUpdateAsync	bool	string;string	RobloxScript	
+TextChatService	SendDictatedSpeechUniverseChatAsync	Instance	string	RobloxScript	
+TextChatService	SendUniverseChatMessageAsync	Instance	string;string	RobloxScript	
+TextChatService	SendUniverseChatPresetAsync	Instance	string	RobloxScript	
+TextDocument	ReadAsync	string		PluginOrOpenCloud	
+TextFilterResult	GetChatForUserAsync	string	int64		yields
+TextFilterResult	GetNonChatStringForBroadcastAsync	string			yields
+TextFilterResult	GetNonChatStringForUserAsync	string	int64		yields
+TextFilterTranslatedResult	GetTranslationForLocale	Instance	string		
+TextFilterTranslatedResult	GetTranslations	ValueTable			
+TextGenerator	GenerateTextAsync	ValueTable	ValueTable		yields
+TextLabel	SetTextFromInput	Void	string	RobloxScript	
+TextService	GetFontMemoryData	ValueTable		RobloxScript	
+TextService	GetTextSize	Vector2	string;int;Enum:Font;Vector2		
+TextService	SetResolutionScale	Void	float	RobloxScript	
+TextService	FilterAndTranslateStringAsync	Instance	string;int64;ValueArray;Enum:TextFilterContext?		yields
+TextService	FilterStringAsync	Instance	string;int64;Enum:TextFilterContext?		yields
+TextService	GetFamilyInfoAsync	ValueTable	ContentId		yields
+TextService	GetTextBoundsAsync	Vector2	Instance		yields
+TextService	GetTextSizeOffsetAsync	float	int;Font		yields
+Tool	Activate	Void			
+Tool	Deactivate	Void			
+Trail	Clear	Void			
+Translator	FormatByKey	string	string;Variant?		
+Translator	RobloxOnlyTranslate	string	Instance;string	RobloxScript	
+Translator	Translate	string	Instance;string		
+TweenBase	Cancel	Void			
+TweenBase	Pause	Void			
+TweenBase	Play	Void			
+TweenService	Create	Instance	Instance;TweenInfo;ValueTable		
+TweenService	GetValue	float	float;Enum:EasingStyle;Enum:EasingDirection		
+TweenService	SmoothDamp	Variant	Variant;Variant;Variant;float;float?;float?		
+UGCValidationService	AreInstanceTreesEquivalent	bool	Instance;Instance	RobloxScript	
+UGCValidationService	CalculateAverageEditableCageMeshDistance	float	Object;Object;Object;CoordinateFrame;CoordinateFrame	RobloxScript	
+UGCValidationService	CalculateEditableMeshInsideMeshPercentage	float	Object;Object;CoordinateFrame;Vector3	RobloxScript	
+UGCValidationService	CalculateEditableMeshModifiedCageBoundingBox	Tuple	ValueArray;Object;CoordinateFrame;Object;CoordinateFrame	RobloxScript	
+UGCValidationService	CalculateEditableMeshNumModifiedCageUVsInSet	Tuple	ValueArray;Object;CoordinateFrame;Object;CoordinateFrame	RobloxScript	
+UGCValidationService	CalculateEditableMeshTotalSurfaceArea	float	Object;Vector3	RobloxScript	
+UGCValidationService	CalculateEditableMeshUniqueUVCount	int	Object	RobloxScript	
+UGCValidationService	CheckEditableMeshInCameraFrustum	bool	Object;Vector3;CoordinateFrame;CoordinateFrame	RobloxScript	
+UGCValidationService	CreateEditableImageFromBinaryStringRobloxOnly	Object	Instance	RobloxScript	
+UGCValidationService	CreateEditableMeshFromBinaryStringRobloxOnly	Object	Instance	RobloxScript	
+UGCValidationService	GetBoundingBoxManipulationData	ValueMap	ValueArray;ValueArray;ValueArray	RobloxScript	
+UGCValidationService	GetDynamicHeadEditableMeshInactiveControls	Tuple	Object;ValueArray	RobloxScript	
+UGCValidationService	GetEditableCagingRelevancyMetrics	Tuple	Object;Object;Object;Vector3;Vector3	RobloxScript	
+UGCValidationService	GetEditableImageSize	Vector2	Object	RobloxScript	
+UGCValidationService	GetEditableMeshMaxNearbyVerticesCollisions	int	Object;Vector3	RobloxScript	
+UGCValidationService	GetEditableMeshSkinningTransferJointsInfo	ValueTable	Object	RobloxScript	
+UGCValidationService	GetEditableMeshTriCount	int	Object	RobloxScript	
+UGCValidationService	GetEditableMeshVertColors	ValueArray	Object	RobloxScript	
+UGCValidationService	GetEditableMeshVerticesSimilarityRate	float	Object;Vector3	RobloxScript	
+UGCValidationService	GetEditableMeshVerts	ValueArray	Object	RobloxScript	
+UGCValidationService	GetExpectedTposeRotation	CoordinateFrame	Enum:RigLabel;Instance	RobloxScript	
+UGCValidationService	GetFacsDrivenJointNamesFromEditableMesh	Tuple	Object	RobloxScript	
+UGCValidationService	GetLayeredClothingPostDeformationSize	Vector3	Instance;Object;Vector3	RobloxScript	
+UGCValidationService	GetMaximalJointDistancesWithinFacs	ValueArray	Object	RobloxScript	
+UGCValidationService	GetMinAndMaxMeshSizeAcrossAllFacs	ValueArray	Object	RobloxScript	
+UGCValidationService	GetPropertyValue	Variant	Instance;string	RobloxScript	
+UGCValidationService	GetSkinnedJointNamesFromEditableMesh	Tuple	Object	RobloxScript	
+UGCValidationService	IsEditableMeshNumCoplanarIntersectionsOverLimit	bool	Object;int;Vector3;bool	RobloxScript	
+UGCValidationService	RegisterAlternateMesh	Void	string;Instance	RobloxScript	
+UGCValidationService	RegisterUGCValidationFunction	Void	WeakFunctionRef	RobloxScript	
+UGCValidationService	ReportUGCValidationCounter	Void	bool;string	RobloxScript	
+UGCValidationService	ReportUGCValidationFailureTelemetry	Void	string	RobloxScript	
+UGCValidationService	ReportUGCValidationTelemetry	Void	string;ValueTable	RobloxScript	
+UGCValidationService	ResetCollisionFidelity	Void	Instance;Enum:CollisionFidelity?	RobloxScript	
+UGCValidationService	ResetCollisionFidelityWithEditableMeshDataLua	Void	Instance;Object;Enum:CollisionFidelity?	RobloxScript	
+UGCValidationService	SetMeshIdBlocking	Void	Instance;string	RobloxScript	
+UGCValidationService	ValidateDynamicHeadEditableMesh	bool	Object	RobloxScript	
+UGCValidationService	ValidateEditableMeshCageMeshIntersection	Tuple	Object;Object;Object	RobloxScript	
+UGCValidationService	ValidateEditableMeshCageUVCoincident	bool	Object	RobloxScript	
+UGCValidationService	ValidateEditableMeshCageUVTriangleArea	bool	Object	RobloxScript	
+UGCValidationService	ValidateEditableMeshFacialBounds	bool	Object;float;Vector3	RobloxScript	
+UGCValidationService	ValidateEditableMeshFacialExpressiveness	float	Object;float;Vector3	RobloxScript	
+UGCValidationService	ValidateEditableMeshMisMatchUV	bool	Object;Object	RobloxScript	
+UGCValidationService	ValidateEditableMeshOverlappingVertices	bool	Object	RobloxScript	
+UGCValidationService	ValidateEditableMeshTriangleArea	bool	Object	RobloxScript	
+UGCValidationService	ValidateEditableMeshUVDuplicates	int	ValueArray;Object	RobloxScript	
+UGCValidationService	ValidateEditableMeshUVSpace	bool	Object	RobloxScript	
+UGCValidationService	ValidateEditableMeshUVValuesInReference	bool	ValueArray;Object	RobloxScript	
+UGCValidationService	ValidateEditableMeshUniqueUVCount	bool	Object;int	RobloxScript	
+UGCValidationService	ValidateEditableMeshVertColors	bool	Object;bool?	RobloxScript	
+UGCValidationService	ValidateHSRMeshIds	bool	Instance;Instance	RobloxScript	
+UGCValidationService	ValidateLeaderSkinnedVertsNearCageIslands	bool	Object;Object;ValueArray;CoordinateFrame;float	RobloxScript	
+UGCValidationService	ValidatePartBBoxAfterFullFacs	bool	Object;Object;Vector3;Vector3;float	RobloxScript	
+UGCValidationService	ValidatePropertiesSensible	Tuple	Instance;ValueTable?	RobloxScript	
+UGCValidationService	ValidateSkinnedEditableMesh	bool	Object	RobloxScript	
+UGCValidationService	CalculateBodyMaxCageDistance	Tuple	ValueArray	RobloxScript	
+UGCValidationService	CanLoadAsset	bool	string	RobloxScript	
+UGCValidationService	CreateEditableImageOriginalSizeAsync	Object	string	RobloxScript	
+UGCValidationService	DoesMeshHaveSkinningData	bool	string	RobloxScript	
+UGCValidationService	DoesSurfaceAppearanceMatchTexturePackAsync	bool	Instance	RobloxScript	
+UGCValidationService	FetchAssetWithFormat	Instances	ContentId;string	RobloxScript	
+UGCValidationService	GetLayeredClothingPostDeformationSizeAsync	Vector3	Instance;Object;Vector3	RobloxScript	
+UGCValidationService	GetMeshDataBinaryString	Instance	string	RobloxScript	
+UGCValidationService	GetMeshVerts	ValueArray	string	RobloxScript	
+UGCValidationService	GetSerializedSizeExcludingCollisionAsync	double	Instances	RobloxScript	
+UGCValidationService	IsDeformedLayeredClothingOutOfRenderBounds	bool	Instance	RobloxScript	
+UIDragDetector	AddConstraintFunction	Connection	int;WeakFunctionRef		
+UIDragDetector	GetReferencePosition	UDim2			
+UIDragDetector	GetReferenceRotation	float			
+UIDragDetector	SetDragStyleFunction	Void	WeakFunctionRef		
+UIGridStyleLayout	ApplyLayout	Void			
+UIGridStyleLayout	SetCustomSortFunction	Void	WeakFunctionRef?		
+UIPageLayout	JumpTo	Void	Instance		
+UIPageLayout	JumpToIndex	Void	int		
+UIPageLayout	Next	Void			
+UIPageLayout	Previous	Void			
+UniqueIdLookupService	GetInstanceByRfc4122String	Instance	string	RobloxScript	
+UniqueIdLookupService	GetOrCreateUniqueId	string	Instance	RobloxScript	
+UniqueIdLookupService	GetOrCreateUniqueIdRemoteCommand	string	Instance	RemoteCommand	
+UnreliableRemoteEvent	FireAllClients	Void	Tuple		
+UnreliableRemoteEvent	FireClient	Void	Instance;Tuple		
+UnreliableRemoteEvent	FireServer	Void	Tuple		
+UserInputService	CreateVirtualInput	Object	Instance?		
+UserInputService	CreateVirtualInputForPluginGuiId	Object	string	RobloxScript	
+UserInputService	GamepadSupports	bool	Enum:UserInputType;Enum:KeyCode		
+UserInputService	GetConnectedGamepads	ValueArray			
+UserInputService	GetDeviceAcceleration	Instance			
+UserInputService	GetDeviceGravity	Instance			
+UserInputService	GetDeviceLevel	Enum		RobloxScript	
+UserInputService	GetDeviceRotation	Tuple			
+UserInputService	GetDeviceType	Enum		RobloxScript	
+UserInputService	GetFocusedTextBox	Instance			
+UserInputService	GetGamepadConnected	bool	Enum:UserInputType		
+UserInputService	GetGamepadState	Instances	Enum:UserInputType		
+UserInputService	GetImageForKeyCode	ContentId	Enum:KeyCode		
+UserInputService	GetKeysPressed	Instances			
+UserInputService	GetLastInputType	Enum			
+UserInputService	GetMouseButtonsPressed	Instances			
+UserInputService	GetMouseDelta	Vector2			
+UserInputService	GetMouseLocation	Vector2			
+UserInputService	GetNavigationGamepads	ValueArray			
+UserInputService	GetPasteText	string		RobloxScript	
+UserInputService	GetPlatform	Enum		RobloxScript	
+UserInputService	GetStringForKeyCode	string	Enum:KeyCode;Enum:KeyCodeStringFormat?		
+UserInputService	GetSupportedGamepadKeyCodes	ValueArray	Enum:UserInputType		
+UserInputService	GetUserCFrame	CoordinateFrame	Enum:UserCFrame		
+UserInputService	IsGamepadButtonDown	bool	Enum:UserInputType;Enum:KeyCode		
+UserInputService	IsKeyDown	bool	Enum:KeyCode		
+UserInputService	IsMouseButtonPressed	bool	Enum:UserInputType		
+UserInputService	IsNavigationGamepad	bool	Enum:UserInputType		
+UserInputService	RecenterUserHeadCFrame	Void			
+UserInputService	SendAppUISizes	Void	Vector2;Vector2;Vector2;Vector2	RobloxScript	
+UserInputService	SetNavigationGamepad	Void	Enum:UserInputType;bool		
+UserService	GetUserFromGlobalUserIdAsync	User	int64		yields
+UserService	GetUserInfosByUserIdsAsync	ValueArray	ValueArray		yields
+VRService	GetTouchpadMode	Enum	Enum:VRTouchpad		
+VRService	GetUserCFrame	CoordinateFrame	Enum:UserCFrame		
+VRService	GetUserCFrameEnabled	bool	Enum:UserCFrame		
+VRService	IsMaquettes	bool		RobloxScript	
+VRService	IsVRAppBuild	bool		RobloxScript	
+VRService	RecenterUserHeadCFrame	Void			
+VRService	RequestNavigation	Void	CoordinateFrame;Enum:UserCFrame		
+VRService	SetTouchpadMode	Void	Enum:VRTouchpad;Enum:VRTouchpadMode		
+ValueCurve	GetKeyAtIndex	ValueCurveKey	int		
+ValueCurve	GetKeyIndicesAtTime	ValueArray	float		
+ValueCurve	GetKeys	ValueArray			
+ValueCurve	GetValueAtTime	Variant	float		
+ValueCurve	InsertKey	ValueArray	ValueCurveKey		
+ValueCurve	InsertKeyValue	ValueArray	float;Variant;Enum:KeyInterpolationMode?		
+ValueCurve	RemoveKeyAtIndex	int	int;int?		
+ValueCurve	SetKeys	int	ValueArray		
+Vector3Curve	GetValueAtTime	ValueArray	float		
+Vector3Curve	X	Instance			
+Vector3Curve	Y	Instance			
+Vector3Curve	Z	Instance			
+VehicleSeat	Sit	Void	Instance		
+VideoCaptureService	ClearMockInput	Void		InternalTest	
+VideoCaptureService	GetCameraDevices	ValueMap		RobloxScript	
+VideoCaptureService	SetMockInputAsync	Tuple	Content	InternalTest	
+VideoDisplay	GetConnectedWires	Instances	string		
+VideoDisplay	GetInputPins	ValueArray			
+VideoDisplay	GetOutputPins	ValueArray			
+VideoFrame	Pause	Void			
+VideoFrame	Play	Void			
+VideoFrame	SetStudioPreview	Void	bool	RobloxScript	
+VideoPlayer	GetConnectedWires	Instances	string		
+VideoPlayer	GetInputPins	ValueArray			
+VideoPlayer	GetOutputPins	ValueArray			
+VideoPlayer	Pause	Void			
+VideoPlayer	Play	Void			
+VideoPlayer	SetStudioPreview	Void	bool	RobloxScript	
+VideoPlayer	Unload	Void			
+VideoPlayer	LoadAsync	Enum			yields
+VideoSampler	GetSamplesAtTimesAsync	ValueArray	ValueArray		yields
+VideoService	GameStreamingEnabled	bool		RobloxScript	
+VideoService	CreateVideoSamplerAsync	Object	Content;ValueTable?		yields
+ViewportFrame	CaptureSnapshotAsync	ContentId		RobloxScript	
+VirtualInput	SendKey	Void	bool;Enum:KeyCode;bool?		
+VirtualInput	SendMouseButton	Void	Vector2;Enum:UserInputType;bool;int?		
+VirtualInput	SendMouseDelta	Void	Vector2		
+VirtualInput	SendMousePosition	Void	Vector2		
+VirtualInput	SendPointerAction	Void	Vector2;ValueTable		
+VirtualInput	SendTextInput	Void	string		
+VirtualInputManager	Dump	Void		RobloxScript	
+VirtualInputManager	HandleGamepadAxisInput	Void	int;Enum:KeyCode;float;float;float	RobloxScript	
+VirtualInputManager	HandleGamepadButtonInput	Void	int;Enum:KeyCode;int	RobloxScript	
+VirtualInputManager	HandleGamepadConnect	Void	int	RobloxScript	
+VirtualInputManager	HandleGamepadDisconnect	Void	int	RobloxScript	
+VirtualInputManager	SendAccelerometerEvent	Void	float;float;float	RobloxScript	
+VirtualInputManager	SendGravityEvent	Void	float;float;float	RobloxScript	
+VirtualInputManager	SendGyroscopeEvent	Void	float;float;float;float	RobloxScript	
+VirtualInputManager	SendKeyEvent	Void	bool;Enum:KeyCode;bool;Instance	RobloxScript	
+VirtualInputManager	SendMouseButtonEvent	Void	int;int;int;bool;Instance;int	RobloxScript	
+VirtualInputManager	SendMouseMoveDeltaEvent	Void	float;float;Instance	RobloxScript	
+VirtualInputManager	SendMouseMoveEvent	Void	float;float;Instance	RobloxScript	
+VirtualInputManager	SendMouseWheelEvent	Void	float;float;bool;Instance	RobloxScript	
+VirtualInputManager	SendScroll	Void	float;float;float;float;ValueTable;Instance	RobloxScript	
+VirtualInputManager	SendTextInputCharacterEvent	Void	string;Instance	RobloxScript	
+VirtualInputManager	SendTouchEvent	Void	int64;int;float;float	RobloxScript	
+VirtualInputManager	SetInputTypesToIgnore	Void	Variant	RobloxScript	
+VirtualInputManager	StartPlaying	Void	string	RobloxScript	
+VirtualInputManager	StartPlayingJSON	Void	string	RobloxScript	
+VirtualInputManager	StartRecording	Void		RobloxScript	
+VirtualInputManager	StopPlaying	Void		RobloxScript	
+VirtualInputManager	StopRecording	Void		RobloxScript	
+VirtualInputManager	sendRobloxEvent	Void	string;string;string	RobloxScript	
+VirtualInputManager	sendThemeChangeEvent	Void	string	RobloxScript	
+VirtualInputManager	WaitForInputEventsProcessed	Void		RobloxScript	
+VirtualUser	Button1Down	Void	Vector2;CoordinateFrame?	LocalUser	
+VirtualUser	Button1Up	Void	Vector2;CoordinateFrame?	LocalUser	
+VirtualUser	Button2Down	Void	Vector2;CoordinateFrame?	LocalUser	
+VirtualUser	Button2Up	Void	Vector2;CoordinateFrame?	LocalUser	
+VirtualUser	CaptureController	Void		LocalUser	
+VirtualUser	ClickButton1	Void	Vector2;CoordinateFrame?	LocalUser	
+VirtualUser	ClickButton2	Void	Vector2;CoordinateFrame?	LocalUser	
+VirtualUser	MoveMouse	Void	Vector2;CoordinateFrame?	LocalUser	
+VirtualUser	SetKeyDown	Void	string	LocalUser	
+VirtualUser	SetKeyUp	Void	string	LocalUser	
+VirtualUser	StartRecording	Void		LocalUser	
+VirtualUser	StopRecording	string		LocalUser	
+VirtualUser	TypeKey	Void	string	LocalUser	
+VoiceChatInternal	GetAndClearCallFailureMessage	string		RobloxScript	
+VoiceChatInternal	GetAudioProcessingSettings	Tuple		RobloxScript	
+VoiceChatInternal	GetChannelId	string		RobloxScript	
+VoiceChatInternal	GetGroupId	string		RobloxScript	
+VoiceChatInternal	GetMicDevices	Tuple		RobloxScript	
+VoiceChatInternal	GetParticipants	ValueArray		RobloxScript	
+VoiceChatInternal	GetSessionId	string		RobloxScript	
+VoiceChatInternal	GetVoiceChatApiVersion	int		RobloxScript	
+VoiceChatInternal	GetVoiceChatAvailable	int		RobloxScript	
+VoiceChatInternal	GetVoiceExperienceId	string		RobloxScript	
+VoiceChatInternal	IsContextVoiceEnabled	bool		RobloxScript	
+VoiceChatInternal	IsPublishPaused	bool		RobloxScript	
+VoiceChatInternal	IsSubscribePaused	bool	int64	RobloxScript	
+VoiceChatInternal	JoinByGroupId	bool	string;bool?	RobloxScript	
+VoiceChatInternal	JoinByGroupIdToken	bool	string;bool;bool?	RobloxScript	
+VoiceChatInternal	Leave	Void		RobloxScript	
+VoiceChatInternal	LogPublisherWebRTCStats	bool		RobloxScript	
+VoiceChatInternal	LogSubscriptionWebRTCStats	bool		RobloxScript	
+VoiceChatInternal	PublishPause	bool	bool	RobloxScript	
+VoiceChatInternal	SetMicDevice	Void	string;string	RobloxScript	
+VoiceChatInternal	SubscribeBlock	bool	int64	RobloxScript	
+VoiceChatInternal	SubscribePause	bool	int64;bool	RobloxScript	
+VoiceChatInternal	SubscribePauseAll	bool	bool	RobloxScript	
+VoiceChatInternal	SubscribeRetry	bool	int64	RobloxScript	
+VoiceChatInternal	SubscribeUnblock	bool	int64	RobloxScript	
+VoiceChatInternal	IsVoiceEnabledForUserIdAsync	bool	int64	RobloxScript	
+VoiceChatService	getInternalChannelId	string		RobloxScript	
+VoiceChatService	getInternalGroupId	string		RobloxScript	
+VoiceChatService	getInternalPublishPause	bool		RobloxScript	
+VoiceChatService	getInternalSessionId	string		RobloxScript	
+VoiceChatService	getInternalSubscribePause	bool	int64	RobloxScript	
+VoiceChatService	getInternalSubscribePauseAll	bool		RobloxScript	
+VoiceChatService	getInternalVoiceChatApiVersion	int		RobloxScript	
+VoiceChatService	isInternalPublishPaused	bool		RobloxScript	
+VoiceChatService	joinVoice	Void		RobloxScript	
+VoiceChatService	lastVoiceChatConnectivity	ValueTable		RobloxScript	
+VoiceChatService	lastVoiceChatRemoteOperations	ValueTable		RobloxScript	
+VoiceChatService	lastVoiceChatStats	ValueTable		RobloxScript	
+VoiceChatService	lastVoiceChatSubscriptions	ValueTable		RobloxScript	
+VoiceChatService	leaveVoice	Void	Enum:VoiceClientLeaveReasons?	RobloxScript	
+VoiceChatService	notifyServerACSCleanup	Void		RobloxScript	
+VoiceChatService	rejoinVoice	Void		RobloxScript	
+VoiceChatService	GetChatGroupsAsync	ValueArray	Instances		yields
+VoiceChatService	IsVoiceEnabledForUserIdAsync	bool	User		yields
+WebStreamClient	Close	Void			
+WebStreamClient	Send	Void	string		
+Wire	RenameToDefault	Void		RobloxScript	
+WireframeHandleAdornment	AddLine	Void	Vector3;Vector3		
+WireframeHandleAdornment	AddLines	Void	ValueArray		
+WireframeHandleAdornment	AddPath	Void	ValueArray;bool		
+WireframeHandleAdornment	AddText	Void	Vector3;string;int?		
+WireframeHandleAdornment	Clear	Void			
+Workspace	ApplyRecommendedStreamingSettings	bool		Plugin	
+Workspace	BreakJoints	Void	Instances	Plugin	
+Workspace	CalculateJumpDistance	float	float;float;float	RobloxScript	
+Workspace	CalculateJumpHeight	float	float;float	RobloxScript	
+Workspace	CalculateJumpPower	float	float;float	RobloxScript	
+Workspace	ExperimentalSolverIsEnabled	bool		LocalUser	
+Workspace	GetNumAwakeParts	int			
+Workspace	GetPhysicsThrottling	int			
+Workspace	GetRealPhysicsFPS	double			
+Workspace	GetServerTimeNow	double			
+Workspace	JoinToOutsiders	Void	Instances;Enum:JointCreationMode		
+Workspace	MakeJoints	Void	Instances	Plugin	
+Workspace	PGSIsEnabled	bool			
+Workspace	SetAvatarUnificationMode	Void	Enum:AvatarUnificationMode	RobloxScript	
+Workspace	SetMeshPartHeadsAndAccessories	Void	Enum:MeshPartHeadsAndAccessories	RobloxScript	
+Workspace	SetPhysicsThrottleEnabled	Void	bool	LocalUser	
+Workspace	UnjoinFromOutsiders	Void	Instances		
+Workspace	ZoomToExtents	Void		Plugin	
+WorkspaceAnnotation	GetAbsolutePosition	Vector3		RobloxScript	
+WorkspaceAnnotation	SetAdorneeOffsetFromAbsolutePosition	Void	Vector3	RobloxScript	
+WorldRoot	ArePartsTouchingOthers	bool	Instances;float?		
+WorldRoot	Blockcast	RaycastResult	CoordinateFrame;Vector3;Vector3;RaycastParams?		
+WorldRoot	BulkMoveTo	Void	Instances;ValueArray;Enum:BulkMoveMode?		
+WorldRoot	CacheCurrentTerrain	string	string;Vector3;float	RobloxScript	
+WorldRoot	ClearCachedTerrain	bool	string	RobloxScript	
+WorldRoot	CollisionGroupSetCollidable	Void	string;string;bool		
+WorldRoot	CollisionGroupsAreCollidable	bool	string;string		
+WorldRoot	FindPartOnRay	Tuple	Ray;Instance?;bool?;bool?		
+WorldRoot	FindPartOnRayWithIgnoreList	Tuple	Ray;Instances;bool?;bool?		
+WorldRoot	FindPartOnRayWithWhitelist	Tuple	Ray;Instances;bool?		
+WorldRoot	FindPartsInRegion3	Instances	Region3;Instance?;int?		
+WorldRoot	FindPartsInRegion3WithIgnoreList	Instances	Region3;Instances;int?		
+WorldRoot	FindPartsInRegion3WithWhiteList	Instances	Region3;Instances;int?		
+WorldRoot	GetAwakeContactNormals	ValueArray		RobloxScript	
+WorldRoot	GetAwakeContactParts	ValueArray		RobloxScript	
+WorldRoot	GetAwakeContactPositions	ValueArray		RobloxScript	
+WorldRoot	GetAwakeRootParts	Instances		RobloxScript	
+WorldRoot	GetMaxCollisionGroups	int			
+WorldRoot	GetPartBoundsInBox	Instances	~CoordinateFrame;~Vector3;~OverlapParams?		
+WorldRoot	GetPartBoundsInRadius	Instances	~Vector3;~float;~OverlapParams?		
+WorldRoot	GetPartsInPart	Instances	~Instance;~OverlapParams?		
+WorldRoot	GetRegisteredCollisionGroups	ValueArray			
+WorldRoot	IKMoveTo	Void	Instance;CoordinateFrame;float?;float?;Enum:IKCollisionsMode?	Plugin	
+WorldRoot	IsCollisionGroupRegistered	bool	string		
+WorldRoot	IsRegion3Empty	bool	Region3;Instance?		
+WorldRoot	IsRegion3EmptyWithIgnoreList	bool	Region3;Instances		
+WorldRoot	Raycast	RaycastResult	Vector3;Vector3;RaycastParams?		
+WorldRoot	RaycastCachedTerrain	RaycastResult	string;Vector3;Vector3;bool	RobloxScript	
+WorldRoot	RegisterCollisionGroup	Void	string		
+WorldRoot	RenameCollisionGroup	Void	string;string		
+WorldRoot	SetInsertPoint	Void	Vector3	RobloxScript	
+WorldRoot	Shapecast	RaycastResult	Instance;Vector3;RaycastParams?;CoordinateFrame?;Vector3?		
+WorldRoot	Simulate	Void	float	RobloxEngine	
+WorldRoot	Spherecast	RaycastResult	Vector3;float;Vector3;RaycastParams?		
+WorldRoot	StepPhysics	Void	float;Instances?	Plugin	
+WorldRoot	UnregisterCollisionGroup	Void	string		
+WorldRoot	findPartOnRay	Tuple	Ray;Instance?;bool?;bool?		
+WorldRoot	findPartsInRegion3	Instances	Region3;Instance?;int?		
+WrapDeformer	SetCageMeshContent	Void	Content;CoordinateFrame?		
+WrapDeformer	CreateEditableMeshAsync	Object			yields
+WrapDeformer	GetDeformedCFrameAsync	CoordinateFrame	CoordinateFrame		yields
+WrapTarget	CreateTextureInCageSpaceAsync	Object	Object;ValueTable?		yields
+WrapTarget	CreateTextureInTargetSpaceAsync	Object	Object;Instance		yields
+WrapTextureTransfer	PrepareProjectionMeshDataAsync	Void			yields

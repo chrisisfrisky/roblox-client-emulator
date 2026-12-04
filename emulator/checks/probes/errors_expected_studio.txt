@@ -1,0 +1,168 @@
+BrickColor.New 1 ok:BrickColor:Really black
+BrickColor.New 2 invalid argument #1 to 'New' (Color3 expected, got nil)
+BrickColor.New 3 ok:BrickColor:White
+BrickColor.New 4 ok:BrickColor:Medium stone grey
+BrickColor.New 5 invalid argument #1 to 'New' (Color3 expected, got boolean)
+BrickColor.New 6 invalid argument #1 to 'New' (Color3 expected, got table)
+BrickColor.New 7 invalid argument #1 to 'New' (Color3 expected, got function)
+BrickColor.New 8 invalid argument #1 to 'New' (Color3 expected, got buffer)
+BrickColor.New 9 ok:BrickColor:New Yeller
+BrickColor.New 10 ok:BrickColor:Lime green
+BrickColor.New 11 ok:BrickColor:Lime green
+BrickColor.New 12 ok:BrickColor:Lime green
+BrickColor.New 13 ok:BrickColor:Really black
+BrickColor.New 14 ok:BrickColor:Lime green
+BrickColor.New 15 ok:BrickColor:Really red
+BrickColor.New 16 ok:BrickColor:Really black
+BrickColor.New 17 ok:BrickColor:Really black
+BrickColor.New 18 ok:BrickColor:Medium stone grey
+BrickColor.New 19 ok:BrickColor:Medium stone grey
+BrickColor.New 20 ok:BrickColor:Medium stone grey
+BrickColor.New 21 invalid argument #1 to 'New' (Color3 expected, got Vector3)
+BrickColor.palette 1 Argument 1 missing or nil
+BrickColor.palette 2 Argument 1 missing or nil
+BrickColor.palette 3 ok:BrickColor:Slime green
+BrickColor.palette 4 Unable to cast string to int
+BrickColor.palette 5 ok:BrickColor:Slime green
+BrickColor.palette 6 Unable to cast Array to int
+BrickColor.palette 7 Unable to cast Function to int
+BrickColor.palette 8 Unable to cast buffer to int
+BrickColor.palette 9 ok:BrickColor:Slime green
+BrickColor.palette 10 Unable to cast string to int
+BrickColor.palette 11 Unable to cast Array to int
+BrickColor.palette 12 Unable to cast buffer to int
+BrickColor.palette 13 Unable to cast buffer to int
+BrickColor.palette 14 Unable to cast buffer to int
+BrickColor.palette 15 ok:BrickColor:Slime green
+BrickColor.palette 16 Unable to cast string to int
+BrickColor.palette 17 Unable to cast Array to int
+BrickColor.palette 18 palette index out of bounds (-2147483648)
+BrickColor.palette 19 palette index out of bounds (-2147483648)
+BrickColor.palette 20 palette index out of bounds (-1)
+BrickColor.palette 21 Unable to cast Vector3 to int
+Font.fromId 1 missing argument #1 to 'fromId' (number expected)
+Font.fromId 2 invalid argument #1 to 'fromId' (number expected, got nil)
+Font.fromId 3 ok:Font:Font { Family = rbxassetid://1, Weight = Regular, Style = Normal }
+Font.fromId 4 invalid argument #1 to 'fromId' (number expected, got string)
+Font.fromId 5 invalid argument #1 to 'fromId' (number expected, got boolean)
+Font.fromId 6 invalid argument #1 to 'fromId' (number expected, got table)
+Font.fromId 7 invalid argument #1 to 'fromId' (number expected, got function)
+Font.fromId 8 invalid argument #1 to 'fromId' (number expected, got buffer)
+Font.fromId 9 Invalid value for enum 'FontWeight'
+Font.fromId 10 invalid argument #1 to 'fromId' (number expected, got string)
+Font.fromId 11 invalid argument #1 to 'fromId' (number expected, got table)
+Font.fromId 12 invalid argument #1 to 'fromId' (number expected, got buffer)
+Font.fromId 13 invalid argument #1 to 'fromId' (number expected, got buffer)
+Font.fromId 14 invalid argument #1 to 'fromId' (number expected, got buffer)
+Font.fromId 15 Invalid value for enum 'FontWeight'
+Font.fromId 16 invalid argument #1 to 'fromId' (number expected, got string)
+Font.fromId 17 invalid argument #1 to 'fromId' (number expected, got table)
+Font.fromId 18 ID passed to Font.fromId must be greater than zero.
+Font.fromId 19 ok:Font:Font { Family = rbxassetid://9007199254740992, Weight = Regular, Style = Normal }
+Font.fromId 20 ID passed to Font.fromId must be greater than zero.
+Font.fromId 21 invalid argument #1 to 'fromId' (number expected, got Vector3)
+Vector3.FromAxis 1 Argument 1 missing or nil
+Vector3.FromAxis 2 Argument 1 missing or nil
+Vector3.FromAxis 3 ok:Vector3:0, 1, 0
+Vector3.FromAxis 4 Unable to cast string to Axis
+Vector3.FromAxis 5 Unable to cast bool to Axis
+Vector3.FromAxis 6 Unable to cast Array to Axis
+Vector3.FromAxis 7 Unable to cast Function to Axis
+Vector3.FromAxis 8 Unable to cast buffer to Axis
+Vector3.FromAxis 9 ok:Vector3:0, 1, 0
+Vector3.FromAxis 10 Unable to cast string to Axis
+Vector3.FromAxis 11 Unable to cast Array to Axis
+Vector3.FromAxis 12 Unable to cast buffer to Axis
+Vector3.FromAxis 13 Unable to cast buffer to Axis
+Vector3.FromAxis 14 Unable to cast buffer to Axis
+Vector3.FromAxis 15 ok:Vector3:0, 1, 0
+Vector3.FromAxis 16 Unable to cast string to Axis
+Vector3.FromAxis 17 Unable to cast Array to Axis
+Vector3.FromAxis 18 Unable to cast double to Axis
+Vector3.FromAxis 19 Unable to cast double to Axis
+Vector3.FromAxis 20 Unable to cast double to Axis
+Vector3.FromAxis 21 Unable to cast Vector3 to Axis
+Vector3.fromNormalId 1 Argument 1 missing or nil
+Vector3.fromNormalId 2 Argument 1 missing or nil
+Vector3.fromNormalId 3 ok:Vector3:0, 1, 0
+Vector3.fromNormalId 4 Unable to cast string to NormalId
+Vector3.fromNormalId 5 Unable to cast bool to NormalId
+Vector3.fromNormalId 6 Unable to cast Array to NormalId
+Vector3.fromNormalId 7 Unable to cast Function to NormalId
+Vector3.fromNormalId 8 Unable to cast buffer to NormalId
+Vector3.fromNormalId 9 ok:Vector3:0, 1, 0
+Vector3.fromNormalId 10 Unable to cast string to NormalId
+Vector3.fromNormalId 11 Unable to cast Array to NormalId
+Vector3.fromNormalId 12 Unable to cast buffer to NormalId
+Vector3.fromNormalId 13 Unable to cast buffer to NormalId
+Vector3.fromNormalId 14 Unable to cast buffer to NormalId
+Vector3.fromNormalId 15 ok:Vector3:0, 1, 0
+Vector3.fromNormalId 16 Unable to cast string to NormalId
+Vector3.fromNormalId 17 Unable to cast Array to NormalId
+Vector3.fromNormalId 18 Unable to cast double to NormalId
+Vector3.fromNormalId 19 Unable to cast double to NormalId
+Vector3.fromNormalId 20 Unable to cast double to NormalId
+Vector3.fromNormalId 21 Unable to cast Vector3 to NormalId
+bit32.lshift 1 missing argument #2 to 'lshift' (number expected)
+bit32.lshift 2 missing argument #2 to 'lshift' (number expected)
+bit32.lshift 3 missing argument #2 to 'lshift' (number expected)
+bit32.lshift 4 missing argument #2 to 'lshift' (number expected)
+bit32.lshift 5 missing argument #2 to 'lshift' (number expected)
+bit32.lshift 6 missing argument #2 to 'lshift' (number expected)
+bit32.lshift 7 missing argument #2 to 'lshift' (number expected)
+bit32.lshift 8 missing argument #2 to 'lshift' (number expected)
+bit32.lshift 9 ok:number:4
+bit32.lshift 10 invalid argument #1 to 'lshift' (number expected, got string)
+bit32.lshift 11 invalid argument #1 to 'lshift' (number expected, got table)
+bit32.lshift 12 invalid argument #1 to 'lshift' (number expected, got buffer)
+bit32.lshift 13 invalid argument #2 to 'lshift' (number expected, got string)
+bit32.lshift 14 invalid argument #1 to 'lshift' (number expected, got buffer)
+bit32.lshift 15 invalid argument #2 to 'lshift' (number expected, got string)
+bit32.lshift 16 invalid argument #2 to 'lshift' (number expected, got string)
+bit32.lshift 17 invalid argument #2 to 'lshift' (number expected, got table)
+bit32.lshift 18 missing argument #2 to 'lshift' (number expected)
+bit32.lshift 19 missing argument #2 to 'lshift' (number expected)
+bit32.lshift 20 missing argument #2 to 'lshift' (number expected)
+bit32.lshift 21 missing argument #2 to 'lshift' (number expected)
+math.ldexp 1 missing argument #2 to 'ldexp' (number expected)
+math.ldexp 2 missing argument #2 to 'ldexp' (number expected)
+math.ldexp 3 missing argument #2 to 'ldexp' (number expected)
+math.ldexp 4 missing argument #2 to 'ldexp' (number expected)
+math.ldexp 5 missing argument #2 to 'ldexp' (number expected)
+math.ldexp 6 missing argument #2 to 'ldexp' (number expected)
+math.ldexp 7 missing argument #2 to 'ldexp' (number expected)
+math.ldexp 8 missing argument #2 to 'ldexp' (number expected)
+math.ldexp 9 ok:number:4
+math.ldexp 10 invalid argument #1 to 'ldexp' (number expected, got string)
+math.ldexp 11 invalid argument #1 to 'ldexp' (number expected, got table)
+math.ldexp 12 invalid argument #1 to 'ldexp' (number expected, got buffer)
+math.ldexp 13 invalid argument #2 to 'ldexp' (number expected, got string)
+math.ldexp 14 invalid argument #1 to 'ldexp' (number expected, got buffer)
+math.ldexp 15 invalid argument #2 to 'ldexp' (number expected, got string)
+math.ldexp 16 invalid argument #2 to 'ldexp' (number expected, got string)
+math.ldexp 17 invalid argument #2 to 'ldexp' (number expected, got table)
+math.ldexp 18 missing argument #2 to 'ldexp' (number expected)
+math.ldexp 19 missing argument #2 to 'ldexp' (number expected)
+math.ldexp 20 missing argument #2 to 'ldexp' (number expected)
+math.ldexp 21 missing argument #2 to 'ldexp' (number expected)
+utf8.graphemes 1 missing argument #1 to 'graphemes' (string expected)
+utf8.graphemes 2 invalid argument #1 to 'graphemes' (string expected, got nil)
+utf8.graphemes 3 ok:function:function: 0xADDR
+utf8.graphemes 4 ok:function:function: 0xADDR
+utf8.graphemes 5 invalid argument #1 to 'graphemes' (string expected, got boolean)
+utf8.graphemes 6 invalid argument #1 to 'graphemes' (string expected, got table)
+utf8.graphemes 7 invalid argument #1 to 'graphemes' (string expected, got function)
+utf8.graphemes 8 invalid argument #1 to 'graphemes' (string expected, got buffer)
+utf8.graphemes 9 ok:function:function: 0xADDR
+utf8.graphemes 10 ok:function:function: 0xADDR
+utf8.graphemes 11 invalid argument #1 to 'graphemes' (string expected, got table)
+utf8.graphemes 12 invalid argument #1 to 'graphemes' (string expected, got buffer)
+utf8.graphemes 13 invalid argument #1 to 'graphemes' (string expected, got buffer)
+utf8.graphemes 14 invalid argument #1 to 'graphemes' (string expected, got buffer)
+utf8.graphemes 15 invalid argument #2 to 'graphemes' (number expected, got string)
+utf8.graphemes 16 invalid argument #2 to 'graphemes' (number expected, got string)
+utf8.graphemes 17 invalid argument #1 to 'graphemes' (string expected, got table)
+utf8.graphemes 18 ok:function:function: 0xADDR
+utf8.graphemes 19 ok:function:function: 0xADDR
+utf8.graphemes 20 ok:function:function: 0xADDR
+utf8.graphemes 21 invalid argument #1 to 'graphemes' (string expected, got Vector3)

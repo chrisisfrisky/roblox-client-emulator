@@ -1,0 +1,306 @@
+brick	1	White	0.94901967	0.952941239	0.952941239
+brick	2	Grey	0.631372571	0.647058845	0.635294139
+brick	3	Light yellow	0.976470649	0.913725555	0.600000024
+brick	5	Brick yellow	0.843137324	0.772549093	0.603921592
+brick	6	Light green (Mint)	0.760784388	0.854902029	0.721568644
+brick	9	Light reddish violet	0.909803987	0.729411781	0.784313798
+brick	11	Pastel Blue	0.501960814	0.733333349	0.858823597
+brick	12	Light orange brown	0.796078503	0.517647088	0.258823544
+brick	18	Nougat	0.800000072	0.556862772	0.411764741
+brick	21	Bright red	0.768627524	0.156862751	0.10980393
+brick	22	Med. reddish violet	0.768627524	0.43921572	0.627451003
+brick	23	Bright blue	0.0509803966	0.411764741	0.674509823
+brick	24	Bright yellow	0.960784376	0.80392164	0.188235313
+brick	25	Earth orange	0.384313762	0.278431386	0.196078449
+brick	26	Black	0.105882362	0.164705887	0.207843155
+brick	27	Dark grey	0.427451015	0.431372583	0.423529446
+brick	28	Dark green	0.156862751	0.498039246	0.278431386
+brick	29	Medium green	0.631372571	0.768627524	0.549019635
+brick	36	Lig. Yellowich orange	0.952941239	0.811764777	0.607843161
+brick	37	Bright green	0.294117659	0.592156887	0.294117659
+brick	38	Dark orange	0.627451003	0.372549027	0.207843155
+brick	39	Light bluish violet	0.756862819	0.792156935	0.870588303
+brick	40	Transparent	0.92549026	0.92549026	0.92549026
+brick	41	Tr. Red	0.80392164	0.329411775	0.294117659
+brick	42	Tr. Lg blue	0.756862819	0.874509871	0.941176534
+brick	43	Tr. Blue	0.482352972	0.713725507	0.909803987
+brick	44	Tr. Yellow	0.968627512	0.945098102	0.552941203
+brick	45	Light blue	0.70588237	0.823529482	0.894117713
+brick	47	Tr. Flu. Reddish orange	0.850980461	0.521568656	0.423529446
+brick	48	Tr. Green	0.517647088	0.713725507	0.552941203
+brick	49	Tr. Flu. Green	0.972549081	0.945098102	0.517647088
+brick	50	Phosph. White	0.92549026	0.909803987	0.870588303
+brick	100	Light red	0.933333397	0.768627524	0.713725507
+brick	101	Medium red	0.854902029	0.525490224	0.478431404
+brick	102	Medium blue	0.431372583	0.600000024	0.792156935
+brick	103	Light grey	0.78039223	0.756862819	0.717647076
+brick	104	Bright violet	0.419607878	0.196078449	0.48627454
+brick	105	Br. yellowish orange	0.886274576	0.607843161	0.250980407
+brick	106	Bright orange	0.854902029	0.521568656	0.254901975
+brick	107	Bright bluish green	0	0.56078434	0.611764729
+brick	108	Earth yellow	0.407843173	0.360784322	0.262745112
+brick	110	Bright bluish violet	0.262745112	0.329411775	0.576470613
+brick	111	Tr. Brown	0.749019623	0.717647076	0.694117665
+brick	112	Medium bluish violet	0.407843173	0.454901993	0.674509823
+brick	113	Tr. Medi. reddish violet	0.898039281	0.678431392	0.784313798
+brick	115	Med. yellowish green	0.78039223	0.823529482	0.235294133
+brick	116	Med. bluish green	0.333333343	0.647058845	0.686274529
+brick	118	Light bluish green	0.717647076	0.843137324	0.835294187
+brick	119	Br. yellowish green	0.643137276	0.741176486	0.278431386
+brick	120	Lig. yellowish green	0.850980461	0.894117713	0.654901981
+brick	121	Med. yellowish orange	0.905882418	0.674509823	0.345098048
+brick	123	Br. reddish orange	0.82745105	0.435294151	0.298039228
+brick	124	Bright reddish violet	0.572549045	0.223529428	0.470588267
+brick	125	Light orange	0.917647123	0.721568644	0.572549045
+brick	126	Tr. Bright bluish violet	0.647058845	0.647058845	0.796078503
+brick	127	Gold	0.862745166	0.737254918	0.505882382
+brick	128	Dark nougat	0.68235296	0.478431404	0.349019617
+brick	131	Silver	0.611764729	0.639215708	0.65882355
+brick	133	Neon orange	0.835294187	0.450980425	0.239215702
+brick	134	Neon green	0.847058892	0.866666734	0.337254912
+brick	135	Sand blue	0.454901993	0.525490224	0.615686297
+brick	136	Sand violet	0.529411793	0.48627454	0.564705908
+brick	137	Medium orange	0.878431439	0.596078455	0.392156899
+brick	138	Sand yellow	0.58431375	0.541176498	0.450980425
+brick	140	Earth blue	0.125490203	0.227450997	0.337254912
+brick	141	Earth green	0.152941182	0.274509817	0.176470593
+brick	143	Tr. Flu. Blue	0.811764777	0.886274576	0.968627512
+brick	145	Sand blue metallic	0.474509835	0.533333361	0.631372571
+brick	146	Sand violet metallic	0.58431375	0.556862772	0.639215708
+brick	147	Sand yellow metallic	0.576470613	0.529411793	0.403921604
+brick	148	Dark grey metallic	0.34117648	0.345098048	0.34117648
+brick	149	Black metallic	0.0862745121	0.113725498	0.196078449
+brick	150	Light grey metallic	0.670588255	0.678431392	0.674509823
+brick	151	Sand green	0.470588267	0.564705908	0.509803951
+brick	153	Sand red	0.58431375	0.474509835	0.466666698
+brick	154	Dark red	0.482352972	0.180392161	0.184313729
+brick	157	Tr. Flu. Yellow	1	0.964705944	0.482352972
+brick	158	Tr. Flu. Red	0.882353008	0.643137276	0.760784388
+brick	168	Gun metallic	0.458823562	0.423529446	0.384313762
+brick	176	Red flip/flop	0.592156887	0.411764741	0.356862754
+brick	178	Yellow flip/flop	0.70588237	0.517647088	0.333333343
+brick	179	Silver flip/flop	0.53725493	0.529411793	0.533333361
+brick	180	Curry	0.843137324	0.662745118	0.294117659
+brick	190	Fire Yellow	0.976470649	0.839215755	0.180392161
+brick	191	Flame yellowish orange	0.909803987	0.670588255	0.176470593
+brick	192	Reddish brown	0.411764741	0.250980407	0.156862751
+brick	193	Flame reddish orange	0.811764777	0.376470625	0.141176477
+brick	194	Medium stone grey	0.639215708	0.635294139	0.647058845
+brick	195	Royal blue	0.274509817	0.403921604	0.643137276
+brick	196	Dark Royal blue	0.137254909	0.278431386	0.545098066
+brick	198	Bright reddish lilac	0.556862772	0.258823544	0.521568656
+brick	199	Dark stone grey	0.388235331	0.372549027	0.384313762
+brick	200	Lemon metalic	0.509803951	0.541176498	0.36470589
+brick	208	Light stone grey	0.898039281	0.894117713	0.874509871
+brick	209	Dark Curry	0.690196097	0.556862772	0.266666681
+brick	210	Faded green	0.43921572	0.58431375	0.470588267
+brick	211	Turquoise	0.474509835	0.709803939	0.709803939
+brick	212	Light Royal blue	0.623529434	0.764705956	0.913725555
+brick	213	Medium Royal blue	0.423529446	0.505882382	0.717647076
+brick	216	Rust	0.564705908	0.298039228	0.164705887
+brick	217	Brown	0.48627454	0.360784322	0.274509817
+brick	218	Reddish lilac	0.588235319	0.43921572	0.623529434
+brick	219	Lilac	0.419607878	0.384313762	0.607843161
+brick	220	Light lilac	0.654901981	0.662745118	0.807843208
+brick	221	Bright purple	0.80392164	0.384313762	0.596078455
+brick	222	Light purple	0.894117713	0.678431392	0.784313798
+brick	223	Light pink	0.862745166	0.564705908	0.58431375
+brick	224	Light brick yellow	0.941176534	0.835294187	0.627451003
+brick	225	Warm yellowish orange	0.921568692	0.721568644	0.498039246
+brick	226	Cool yellow	0.992156923	0.917647123	0.552941203
+brick	232	Dove blue	0.490196109	0.733333349	0.866666734
+brick	268	Medium lilac	0.203921586	0.168627456	0.458823562
+brick	301	Slime green	0.313725501	0.427451015	0.329411775
+brick	302	Smoky grey	0.356862754	0.36470589	0.411764741
+brick	303	Dark blue	0	0.0627451017	0.690196097
+brick	304	Parsley green	0.172549024	0.396078467	0.113725498
+brick	305	Steel blue	0.321568638	0.48627454	0.68235296
+brick	306	Storm blue	0.200000018	0.345098048	0.509803951
+brick	307	Lapis	0.0627451017	0.164705887	0.862745166
+brick	308	Dark indigo	0.239215702	0.0823529437	0.521568656
+brick	309	Sea green	0.203921586	0.556862772	0.250980407
+brick	310	Shamrock	0.356862754	0.603921592	0.298039228
+brick	311	Fossil	0.623529434	0.631372571	0.674509823
+brick	312	Mulberry	0.349019617	0.13333334	0.349019617
+brick	313	Forest green	0.121568635	0.501960814	0.113725498
+brick	314	Cadet blue	0.623529434	0.678431392	0.752941251
+brick	315	Electric blue	0.0352941193	0.53725493	0.811764777
+brick	316	Eggplant	0.482352972	0	0.482352972
+brick	317	Moss	0.48627454	0.611764729	0.419607878
+brick	318	Artichoke	0.541176498	0.670588255	0.521568656
+brick	319	Sage green	0.725490212	0.768627524	0.694117665
+brick	320	Ghost grey	0.792156935	0.796078503	0.819607913
+brick	321	Lilac	0.654901981	0.368627459	0.607843161
+brick	322	Plum	0.482352972	0.184313729	0.482352972
+brick	323	Olivine	0.580392182	0.745098054	0.505882382
+brick	324	Laurel green	0.65882355	0.741176486	0.600000024
+brick	325	Quill grey	0.874509871	0.874509871	0.870588303
+brick	327	Crimson	0.592156887	0	0
+brick	328	Mint	0.694117665	0.898039281	0.650980413
+brick	329	Baby blue	0.596078455	0.760784388	0.858823597
+brick	330	Carnation pink	1	0.596078455	0.862745166
+brick	331	Persimmon	1	0.349019617	0.349019617
+brick	332	Maroon	0.458823562	0	0
+brick	333	Gold	0.937254965	0.721568644	0.21960786
+brick	334	Daisy orange	0.972549081	0.850980461	0.427451015
+brick	335	Pearl	0.905882418	0.905882418	0.92549026
+brick	336	Fog	0.78039223	0.831372619	0.894117713
+brick	337	Salmon	1	0.580392182	0.580392182
+brick	338	Terra Cotta	0.745098054	0.407843173	0.384313762
+brick	339	Cocoa	0.337254912	0.141176477	0.141176477
+brick	340	Wheat	0.945098102	0.905882418	0.78039223
+brick	341	Buttermilk	0.996078491	0.952941239	0.733333349
+brick	342	Mauve	0.878431439	0.698039234	0.815686345
+brick	343	Sunrise	0.831372619	0.564705908	0.741176486
+brick	344	Tawny	0.588235319	0.333333343	0.333333343
+brick	345	Rust	0.56078434	0.298039228	0.164705887
+brick	346	Cashmere	0.82745105	0.745098054	0.588235319
+brick	347	Khaki	0.886274576	0.862745166	0.737254918
+brick	348	Lily white	0.929411829	0.917647123	0.917647123
+brick	349	Seashell	0.913725555	0.854902029	0.854902029
+brick	350	Burgundy	0.533333361	0.24313727	0.24313727
+brick	351	Cork	0.737254918	0.607843161	0.36470589
+brick	352	Burlap	0.78039223	0.674509823	0.470588267
+brick	353	Beige	0.792156935	0.749019623	0.639215708
+brick	354	Oyster	0.733333349	0.701960802	0.698039234
+brick	355	Pine Cone	0.423529446	0.345098048	0.294117659
+brick	356	Fawn brown	0.627451003	0.517647088	0.309803933
+brick	357	Hurricane grey	0.58431375	0.53725493	0.533333361
+brick	358	Cloudy grey	0.670588255	0.65882355	0.619607866
+brick	359	Linen	0.686274529	0.580392182	0.513725519
+brick	360	Copper	0.588235319	0.403921604	0.400000036
+brick	361	Medium brown	0.337254912	0.258823544	0.211764723
+brick	362	Bronze	0.494117677	0.407843173	0.247058839
+brick	363	Flint	0.411764741	0.400000036	0.360784322
+brick	364	Dark taupe	0.352941185	0.298039228	0.258823544
+brick	365	Burnt Sienna	0.415686309	0.223529428	0.0352941193
+brick	1001	Institutional white	0.972549081	0.972549081	0.972549081
+brick	1002	Mid gray	0.80392164	0.80392164	0.80392164
+brick	1003	Really black	0.0666666701	0.0666666701	0.0666666701
+brick	1004	Really red	1	0	0
+brick	1005	Deep orange	1	0.690196097	0
+brick	1006	Alder	0.70588237	0.501960814	1
+brick	1007	Dusty Rose	0.639215708	0.294117659	0.294117659
+brick	1008	Olive	0.756862819	0.745098054	0.258823544
+brick	1009	New Yeller	1	1	0
+brick	1010	Really blue	0	0	1
+brick	1011	Navy blue	0	0.125490203	0.376470625
+brick	1012	Deep blue	0.129411772	0.329411775	0.725490212
+brick	1013	Cyan	0.0156862754	0.686274529	0.92549026
+brick	1014	CGA brown	0.666666687	0.333333343	0
+brick	1015	Magenta	0.666666687	0	0.666666687
+brick	1016	Pink	1	0.400000036	0.800000072
+brick	1017	Deep orange	1	0.686274529	0
+brick	1018	Teal	0.0705882385	0.933333397	0.831372619
+brick	1019	Toothpaste	0	1	1
+brick	1020	Lime green	0	1	0
+brick	1021	Camo	0.227450997	0.490196109	0.0823529437
+brick	1022	Grime	0.498039246	0.556862772	0.392156899
+brick	1023	Lavender	0.549019635	0.356862754	0.623529434
+brick	1024	Pastel light blue	0.686274529	0.866666734	1
+brick	1025	Pastel orange	1	0.788235366	0.788235366
+brick	1026	Pastel violet	0.694117665	0.654901981	1
+brick	1027	Pastel blue-green	0.623529434	0.952941239	0.913725555
+brick	1028	Pastel green	0.800000072	1	0.800000072
+brick	1029	Pastel yellow	1	1	0.800000072
+brick	1030	Pastel brown	1	0.800000072	0.600000024
+brick	1031	Royal purple	0.384313762	0.145098045	0.819607913
+brick	1032	Hot pink	1	0	0.749019623
+palette	141 301 107 26 1012 303 1011 304 28 1018 302 305 306 307 308 1021 309 310 1019 135 102 23 1010 312 313 37 1022 1020 1027 311 315 1023 1031 316 151 317 318 319 1024 314 1013 1006 321 322 104 1008 119 323 324 325 320 11 1026 1016 1032 1015 327 1005 1009 29 328 1028 208 45 329 330 331 1004 21 332 333 24 334 226 1029 335 336 342 343 338 1007 339 133 106 340 341 1001 1 9 1025 337 344 345 1014 105 346 347 348 349 1030 125 101 350 192 351 352 353 354 1002 5 18 217 355 356 153 357 358 359 360 38 361 362 199 194 363 364 365 1003
+material	Plastic	0.699999988	0.300000012	0.5	1	1	0.300000012
+material	SmoothPlastic	0.699999988	0.200000003	0.5	1	1	0.200000003
+material	Neon	0.699999988	0.300000012	0.200000003	1	1	0.300000012
+material	Wood	0.349999994	0.479999989	0.200000003	1	1	0.25
+material	WoodPlanks	0.349999994	0.479999989	0.200000003	1	1	0.25
+material	Marble	2.56299996	0.200000003	0.170000002	1	1	0.00999999978
+material	Basalt	2.69099998	0.699999988	0.150000006	0.300000012	1	0.200000003
+material	Slate	2.69099998	0.400000006	0.200000003	1	1	0.0299999993
+material	CrackedLava	2.69099998	0.649999976	0.150000006	1	1	0.349999994
+material	Concrete	2.40300012	0.699999988	0.200000003	0.300000012	1	0.0500000007
+material	Limestone	2.69099998	0.5	0.150000006	1	1	0.150000006
+material	Granite	2.69099998	0.400000006	0.200000003	1	1	0.200000003
+material	Pavement	2.69099998	0.5	0.170000002	0.300000012	1	0.600000024
+material	Brick	1.92200005	0.800000012	0.150000006	0.300000012	1	0.349999994
+material	Pebble	2.40300012	0.400000006	0.170000002	1	1.5	0.400000006
+material	Cobblestone	2.69099998	0.5	0.170000002	1	1	0.449999988
+material	Rock	2.69099998	0.5	0.170000002	1	1	0.150000006
+material	Sandstone	2.69099998	0.5	0.150000006	5	1	0.200000003
+material	CorrodedMetal	7.8499999	0.699999988	0.200000003	1	1	0.150000006
+material	DiamondPlate	7.8499999	0.349999994	0.25	1	1	0.0500000007
+material	Foil	2.70000005	0.400000006	0.25	1	1	0.100000001
+material	Metal	7.8499999	0.400000006	0.25	1	1	0.100000001
+material	Grass	0.899999976	0.400000006	0.100000001	1	1.5	0.699999988
+material	LeafyGrass	0.899999976	0.400000006	0.100000001	2	2	0.75
+material	Sand	1.602	0.5	0.0500000007	5	2.5	0.550000012
+material	Fabric	0.699999988	0.349999994	0.0500000007	1	1	0.649999976
+material	Snow	0.899999976	0.300000012	0.0299999993	3	4	0.800000012
+material	Mud	0.899999976	0.300000012	0.0700000003	3	4	0.649999976
+material	Ground	0.899999976	0.449999988	0.100000001	1	1	0.600000024
+material	Asphalt	2.3599999	0.800000012	0.200000003	0.300000012	1	0.400000006
+material	Salt	2.16499996	0.5	0.0500000007	1	1	0.150000006
+material	Ice	0.91900003	0.0199999996	0.150000006	3	1	0.200000003
+material	Glacier	0.91900003	0.0500000007	0.150000006	2	1	0.699999988
+material	Glass	2.40300012	0.25	0.200000003	1	1	0.100000001
+material	ForceField	2.40300012	0.25	0.200000003	1	1	0
+material	Air	0.00999999978	0.00999999978	0.00999999978	1	1	0.00999999978
+material	Water	1	0.00499999989	0.00999999978	1	1	0.00999999978
+material	Cardboard	0.699999988	0.5	0.0500000007	1	2	0.550000012
+material	Carpet	1.10000002	0.400000006	0.25	1	2	0.649999976
+material	CeramicTiles	2.4000001	0.50999999	0.200000003	1	1	0.0399999991
+material	ClayRoofTiles	2	0.50999999	0.200000003	1	1	0.300000012
+material	RoofShingles	2.3599999	0.800000012	0.200000003	0.300000012	1	0.300000012
+material	Leather	0.860000014	0.349999994	0.25	1	1	0.649999976
+material	Plaster	0.75	0.600000024	0.200000003	0.300000012	1	0.300000012
+material	Rubber	1.29999995	1.5	0.949999988	3	2	0.5
+font	Legacy	rbxasset://fonts/families/LegacyArial.json	Regular	Normal
+font	Arial	rbxasset://fonts/families/Arial.json	Regular	Normal
+font	ArialBold	rbxasset://fonts/families/Arial.json	Bold	Normal
+font	SourceSans	rbxasset://fonts/families/SourceSansPro.json	Regular	Normal
+font	SourceSansBold	rbxasset://fonts/families/SourceSansPro.json	Bold	Normal
+font	SourceSansLight	rbxasset://fonts/families/SourceSansPro.json	Light	Normal
+font	SourceSansItalic	rbxasset://fonts/families/SourceSansPro.json	Regular	Italic
+font	Bodoni	rbxasset://fonts/families/AccanthisADFStd.json	Regular	Normal
+font	Garamond	rbxasset://fonts/families/Guru.json	Regular	Normal
+font	Cartoon	rbxasset://fonts/families/ComicNeueAngular.json	Regular	Normal
+font	Code	rbxasset://fonts/families/Inconsolata.json	Regular	Normal
+font	Highway	rbxasset://fonts/families/HighwayGothic.json	Regular	Normal
+font	SciFi	rbxasset://fonts/families/Zekton.json	Regular	Normal
+font	Arcade	rbxasset://fonts/families/PressStart2P.json	Regular	Normal
+font	Fantasy	rbxasset://fonts/families/Balthazar.json	Regular	Normal
+font	Antique	rbxasset://fonts/families/RomanAntique.json	Regular	Normal
+font	SourceSansSemibold	rbxasset://fonts/families/SourceSansPro.json	SemiBold	Normal
+font	Gotham	rbxasset://fonts/families/GothamSSm.json	Regular	Normal
+font	GothamMedium	rbxasset://fonts/families/GothamSSm.json	Medium	Normal
+font	GothamBold	rbxasset://fonts/families/GothamSSm.json	Bold	Normal
+font	GothamBlack	rbxasset://fonts/families/GothamSSm.json	Heavy	Normal
+font	AmaticSC	rbxasset://fonts/families/AmaticSC.json	Regular	Normal
+font	Bangers	rbxasset://fonts/families/Bangers.json	Regular	Normal
+font	Creepster	rbxasset://fonts/families/Creepster.json	Regular	Normal
+font	DenkOne	rbxasset://fonts/families/DenkOne.json	Regular	Normal
+font	Fondamento	rbxasset://fonts/families/Fondamento.json	Regular	Normal
+font	FredokaOne	rbxasset://fonts/families/FredokaOne.json	Regular	Normal
+font	GrenzeGotisch	rbxasset://fonts/families/GrenzeGotisch.json	Regular	Normal
+font	IndieFlower	rbxasset://fonts/families/IndieFlower.json	Regular	Normal
+font	JosefinSans	rbxasset://fonts/families/JosefinSans.json	Regular	Normal
+font	Jura	rbxasset://fonts/families/Jura.json	Regular	Normal
+font	Kalam	rbxasset://fonts/families/Kalam.json	Regular	Normal
+font	LuckiestGuy	rbxasset://fonts/families/LuckiestGuy.json	Regular	Normal
+font	Merriweather	rbxasset://fonts/families/Merriweather.json	Regular	Normal
+font	Michroma	rbxasset://fonts/families/Michroma.json	Regular	Normal
+font	Nunito	rbxasset://fonts/families/Nunito.json	Regular	Normal
+font	Oswald	rbxasset://fonts/families/Oswald.json	Regular	Normal
+font	PatrickHand	rbxasset://fonts/families/PatrickHand.json	Regular	Normal
+font	PermanentMarker	rbxasset://fonts/families/PermanentMarker.json	Regular	Normal
+font	Roboto	rbxasset://fonts/families/Roboto.json	Regular	Normal
+font	RobotoCondensed	rbxasset://fonts/families/RobotoCondensed.json	Regular	Normal
+font	RobotoMono	rbxasset://fonts/families/RobotoMono.json	Regular	Normal
+font	Sarpanch	rbxasset://fonts/families/Sarpanch.json	Regular	Normal
+font	SpecialElite	rbxasset://fonts/families/SpecialElite.json	Regular	Normal
+font	TitilliumWeb	rbxasset://fonts/families/TitilliumWeb.json	Regular	Normal
+font	Ubuntu	rbxasset://fonts/families/Ubuntu.json	Regular	Normal
+font	BuilderSans	rbxasset://fonts/families/BuilderSans.json	Regular	Normal
+font	BuilderSansMedium	rbxasset://fonts/families/BuilderSans.json	Medium	Normal
+font	BuilderSansBold	rbxasset://fonts/families/BuilderSans.json	Bold	Normal
+font	BuilderSansExtraBold	rbxasset://fonts/families/BuilderSans.json	ExtraBold	Normal
+font	Arimo	rbxasset://fonts/families/Arimo.json	Regular	Normal
+font	ArimoBold	rbxasset://fonts/families/Arimo.json	Bold	Normal

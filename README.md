@@ -1,0 +1,78 @@
+# roblox-client-emulator
+
+an offline roblox client emulator. it runs a client script, raw bytecode or luau source, in a native luau vm against a
+fake roblox, and shows what the script touched, what it tried to send and what it compared.
+
+every behaviour of the fake is measured against roblox studio: error texts, datatype results, layout and physics
+numbers. so a script that fingerprints its environment gets the answers a real client would give.
+
+## what is in here
+
+    emulator/      the emulator: run.py, check.py, the fake roblox (rbx/), the c++ vm host (host/), checks and tests
+    dashboard/     a local web app over the emulator
+    scripts/       format.py, spacing.py, strip_comments.py
+    docs/          the dashboard's api
+    dashboard.bat  opens the dashboard
+
+## requirements
+
+- windows, python 3.11
+- [zig](https://ziglang.org/download/), the host is built with `zig c++`
+- optional: roblox studio, for the live bridge (`run.py --live`) and for measuring behaviour again
+- optional: `pip install pywebview`, so the dashboard opens in its own window instead of an edge app window
+
+## setup
+
+    python emulator/host/setup_luau.py     # downloads luau 0.748 and applies two small engine patches
+    python emulator/host/build.py          # builds emuhost.exe and luau-compile.exe, set ZIG=path\to\zig.exe if zig is not on the path
+
+## use
+
+    cd emulator
+    python run.py path\to\script.luau --seconds 60
+    python run.py path\to\script.bin --remotes path\to\remotes.txt --trace --checks
+    python check.py                        # every fidelity check at once, prints the scores
+
+`emulator/README.md` has every option, the layout of `rbx/` and `host/`, and how the checks work.
+
+## dashboard
+
+`dashboard.bat`, or `python dashboard/server.py --open`. it shows a run as a timeline: what the script asked, what it
+was told, what it sent and how it ended. scripts you put in a `my_scripts` folder next to `dashboard` show up in it.
+
+## mcp server
+
+`dashboard/mcp_server.py` lets an ai agent work in the same place you do. it speaks mcp over stdio, starts the
+dashboard if it is not running, and works through the dashboard's api, so you see what the agent does live and it sees
+what you select.
+
+`.mcp.json` registers it for claude code when you open the repository root. for another client, run
+`python dashboard/mcp_server.py` from the repository root.
+
+its 36 tools:
+
+- runs: `start_run`, `wait_run`, `stop_run`, `get_run`, `list_runs`, `get_log`, `compare_runs`
+- evidence: `query_events`, `events_around`, `inspect_event`, `get_story`, `get_surface`, `list_strings`,
+  `get_profile`, `find_value_origin`
+- cases: `list_cases`, `get_case`, `create_case`, `update_case`, `run_experiment`, `add_question`, `close_question`,
+  `add_finding`, `add_note`, `set_label`, `list_labels`, `pin_event`
+- with you: `get_ui_selection`, `point_user_to`, `get_messages`, `mark_message_done`, `get_activity`, `dashboard_url`
+- scripts: `list_games`, `list_scripts`, `get_game`
+
+## formatting
+
+    pip install black clang-format
+    python scripts/format.py               # stylua, black, clang-format, prettier, then spacing
+
+## status
+
+`python emulator/check.py` reports 602/602 error texts, 381/381 datatype values bit identical, 61/66 behaviour cases
+identical and 97.4% of the probe lines matching studio.
+
+## licence
+
+gpl-2.0-or-later, see `LICENSE`. parts of the emulator are derived from a gpl-2.0-or-later project, `NOTICE.md` lists
+which ones, and the other third party parts (luau, the inter font).
+
+roblox, roblox studio and luau are trademarks of roblox corporation. this project is not affiliated with, sponsored by
+or endorsed by roblox corporation.

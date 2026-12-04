@@ -1,0 +1,172 @@
+name	Accessory	Accessory
+name	Actor	Actor
+name	AlignOrientation	AlignOrientation
+name	AlignPosition	AlignPosition
+name	AngularVelocity	AngularVelocity
+name	Animation	Animation
+name	AnimationController	AnimationController
+name	Animator	Animator
+name	Atmosphere	Atmosphere
+name	Attachment	Attachment
+name	Beam	Beam
+name	BillboardGui	BillboardGui
+name	BindableEvent	Event
+name	BindableFunction	Function
+name	BodyGyro	BodyGyro
+name	BodyPosition	BodyPosition
+name	BodyVelocity	BodyVelocity
+name	BoolValue	Value
+name	BoxHandleAdornment	BoxHandleAdornment
+name	BrickColorValue	Value
+name	CFrameValue	Value
+name	Camera	Camera
+name	CanvasGroup	CanvasGroup
+name	ClickDetector	ClickDetector
+name	Clouds	Clouds
+name	Color3Value	Value
+name	ColorCorrectionEffect	ColorCorrection
+name	Configuration	Configuration
+name	CornerWedgePart	CornerWedge
+name	Decal	Decal
+name	Dialog	Dialog
+name	Explosion	Explosion
+name	FileMesh	Mesh
+name	Fire	Fire
+name	Folder	Folder
+name	ForceField	ForceField
+name	Frame	Frame
+name	Highlight	Highlight
+name	HingeConstraint	HingeConstraint
+name	Humanoid	Humanoid
+name	HumanoidDescription	HumanoidDescription
+name	ImageButton	ImageButton
+name	ImageLabel	ImageLabel
+name	IntValue	Value
+name	LineForce	LineForce
+name	LinearVelocity	LinearVelocity
+name	LocalScript	LocalScript
+name	ManualWeld	ManualWeld
+name	MeshPart	MeshPart
+name	Model	Model
+name	ModuleScript	ModuleScript
+name	Motor	Motor
+name	Motor6D	Motor6D
+name	NumberValue	Value
+name	ObjectValue	Value
+name	Pants	Clothing
+name	Part	Part
+name	ParticleEmitter	ParticleEmitter
+name	Path2D	Path2D
+name	PointLight	PointLight
+name	ProximityPrompt	ProximityPrompt
+name	RayValue	Value
+name	RemoteEvent	RemoteEvent
+name	RemoteFunction	RemoteFunction
+name	RopeConstraint	RopeConstraint
+name	ScreenGui	ScreenGui
+name	Script	Script
+name	ScrollingFrame	ScrollingFrame
+name	Seat	Seat
+name	SelectionBox	SelectionBox
+name	Shirt	Clothing
+name	ShirtGraphic	Shirt Graphic
+name	Sky	Sky
+name	Smoke	Smoke
+name	Sound	Sound
+name	SoundGroup	SoundGroup
+name	Sparkles	Sparkles
+name	SpawnLocation	SpawnLocation
+name	SpecialMesh	Mesh
+name	SpotLight	SpotLight
+name	SpringConstraint	SpringConstraint
+name	StringValue	Value
+name	SurfaceGui	SurfaceGui
+name	SurfaceLight	SurfaceLight
+name	Team	Team
+name	TextBox	TextBox
+name	TextButton	TextButton
+name	TextLabel	TextLabel
+name	Texture	Texture
+name	Tool	Tool
+name	Torque	Torque
+name	Trail	Trail
+name	TrussPart	Truss
+name	UIAspectRatioConstraint	UIAspectRatioConstraint
+name	UICorner	UICorner
+name	UIGradient	UIGradient
+name	UIGridLayout	UIGridLayout
+name	UIListLayout	UIListLayout
+name	UIPadding	UIPadding
+name	UIPageLayout	UIPageLayout
+name	UIScale	UIScale
+name	UISizeConstraint	UISizeConstraint
+name	UIStroke	UIStroke
+name	UITableLayout	UITableLayout
+name	UITextSizeConstraint	UITextSizeConstraint
+name	UnreliableRemoteEvent	UnreliableRemoteEvent
+name	Vector3Value	Value
+name	VectorForce	VectorForce
+name	VehicleSeat	VehicleSeat
+name	VideoFrame	VideoFrame
+name	ViewportFrame	ViewportFrame
+name	WedgePart	Wedge
+name	Weld	Weld
+name	WeldConstraint	WeldConstraint
+name	WorldModel	WorldModel
+service	Workspace	Workspace	Workspace
+service	Players	Players	Players
+service	Lighting	Lighting	Lighting
+service	ReplicatedStorage	ReplicatedStorage	ReplicatedStorage
+service	ReplicatedFirst	ReplicatedFirst	ReplicatedFirst
+service	StarterGui	StarterGui	StarterGui
+service	StarterPack	StarterPack	StarterPack
+service	StarterPlayer	StarterPlayer	StarterPlayer
+service	SoundService	SoundService	SoundService
+service	TweenService	TweenService	TweenService
+service	RunService	Run Service	RunService
+service	UserInputService	UserInputService	UserInputService
+service	ContextActionService	ContextActionService	ContextActionService
+service	HttpService	HttpService	HttpService
+service	Debris	Debris	Debris
+service	CollectionService	CollectionService	CollectionService
+service	PhysicsService	PhysicsService	PhysicsService
+service	TextService	TextService	TextService
+service	Teams	Teams	Teams
+service	MarketplaceService	MarketplaceService	MarketplaceService
+service	TeleportService	Teleport Service	TeleportService
+service	GuiService	GuiService	GuiService
+service	ContentProvider	ContentProvider	ContentProvider
+service	PathfindingService	PathfindingService	PathfindingService
+service	TextChatService	TextChatService	TextChatService
+service	Chat	Chat	Chat
+service	LocalizationService	LocalizationService	LocalizationService
+service	PolicyService	PolicyService	PolicyService
+service	GroupService	GroupService	GroupService
+service	BadgeService	BadgeService	BadgeService
+service	SocialService	SocialService	SocialService
+service	VRService	VRService	VRService
+service	HapticService	HapticService	HapticService
+service	Stats	Stats	Stats
+service	LogService	LogService	LogService
+service	AssetService	AssetService	AssetService
+service	InsertService	InsertService	InsertService
+service	ProximityPromptService	ProximityPromptService	ProximityPromptService
+service	MaterialService	MaterialService	MaterialService
+service	AvatarEditorService	AvatarEditorService	AvatarEditorService
+service	NetworkClient	NetworkClient	NetworkClient
+service	ScriptContext	Script Context	ScriptContext
+service	ServerStorage	ServerStorage	ServerStorage
+service	ServerScriptService	ServerScriptService	ServerScriptService
+service	AnalyticsService	AnalyticsService	AnalyticsService
+service	TestService	TestService	TestService
+service	VoiceChatService	VoiceChatService	VoiceChatService
+service	VirtualInputManager	VirtualInputManager	VirtualInputManager
+service	VirtualUser	Instance	VirtualUser
+service	GamepadService	GamepadService	GamepadService
+service	NotificationService	NotificationService	NotificationService
+service	MessagingService	MessagingService	MessagingService
+service	DataStoreService	DataStoreService	DataStoreService
+service	MemoryStoreService	MemoryStoreService	MemoryStoreService
+service	CaptureService	CaptureService	CaptureService
+service	GeometryService	GeometryService	GeometryService
+service	EncodingService	EncodingService	EncodingService
