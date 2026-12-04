@@ -7,9 +7,11 @@
 
 #include <fcntl.h>
 #include <io.h>
+#include <xmmintrin.h>
 
 int main(int argc, char** argv)
 {
+    _MM_SET_FLUSH_ZERO_MODE(_MM_FLUSH_ZERO_ON);
     int level = 1;
     const char* path = nullptr;
 

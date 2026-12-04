@@ -493,10 +493,11 @@ return function(D, api, P, R)
 		end
 
 		local own = info.signatures[key]
-		local slot = own or key
+		local special = info.name .. ":" .. key
+		local slot = methods[special] and special or own or key
 
 		if not engine[slot] then
-			local real = methods[key] or (key:find("^%l") and methods[key:sub(1, 1):upper() .. key:sub(2)])
+			local real = methods[special] or methods[key] or (key:find("^%l") and methods[key:sub(1, 1):upper() .. key:sub(2)])
 			local impl = real
 
 			if not impl then
@@ -1867,7 +1868,13 @@ return function(D, api, P, R)
 		return coroutine.yield()
 	end
 
+	local emptyHandle = {}
+
 	local function attributeOut(value)
+		if value == emptyHandle then
+			return D.instanceHandle(nil)
+		end
+
 		if typeof(value) == "Instance" and D.instanceHandle then
 			return D.instanceHandle(value)
 		end
@@ -1940,6 +1947,11 @@ return function(D, api, P, R)
 		if kind == "InstanceHandle" then
 			value = D.handleTarget(value)
 			kind = typeof(value)
+
+			if value == nil then
+				value = emptyHandle
+				kind = "Instance"
+			end
 		end
 
 		if not attributeTypes[kind] then
@@ -2555,6 +2567,7 @@ return function(D, api, P, R)
 	end
 
 	local keyNames = {
+		InstanceHandle = "InstanceRef",
 		["function"] = "Function",
 		table = "Table",
 		vector = "Vector3",

@@ -285,6 +285,7 @@ end
 D.kind = kind
 
 local perRead = {
+	InstanceHandle = true,
 	CFrame = true,
 	Color3 = true,
 	BrickColor = true,

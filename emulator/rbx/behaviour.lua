@@ -5638,6 +5638,10 @@ return function(D, I, api, R)
 		return { { id = 0, name = "Default", mask = -1 } }
 	end
 
+	methods["ValueCurve:GetKeyAtIndex"] = function()
+		return D.blankValueKey()
+	end
+
 	function methods.GetMaxCollisionGroups()
 		return 32
 	end

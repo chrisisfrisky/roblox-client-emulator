@@ -37,6 +37,10 @@ return function(D, tables)
 		local entry =
 			{ number = number, name = row[2], r = tonumber(row[3]), g = tonumber(row[4]), b = tonumber(row[5]) }
 
+		for _, channel in ipairs({ "r", "g", "b" }) do
+			entry[channel] = D.f32(math.floor(entry[channel] * 255 + 0.5) * D.f32(1 / 255))
+		end
+
 		bricks[number] = entry
 		byName[entry.name] = byName[entry.name] or number
 		order[#order + 1] = number
@@ -1381,6 +1385,10 @@ return function(D, tables)
 			end,
 		})
 
+		function D.blankValueKey()
+			return make({ Time = 0, Interpolation = D.enum("KeyInterpolationMode", "Constant") })
+		end
+
 		D.ValueCurveKey = {
 			new = c(function(...)
 				local n = select("#", ...)
@@ -1768,6 +1776,7 @@ return function(D, tables)
 	end
 
 	D.seal(handleMeta)
+	D.metas.InstanceHandle = handleMeta
 	D.instanceHandle = handle
 
 	function D.handleTarget(value)
