@@ -8894,6 +8894,20 @@ return function(D, I, api, R)
 
 		I.unreadableId = unreadable
 
+		local function badQuery(id)
+			local lower = id:lower()
+
+			if lower:match("^https?://[%w%.]*roblox%.com/asset/?%?id=") then
+				for key, value in lower:gmatch("&([^=&]*)=?([^&]*)") do
+					if key ~= "version" or not value:match("^%d+$") then
+						return true
+					end
+				end
+			end
+
+			return false
+		end
+
 		local function refuse(id)
 			local problem = unreadable(id)
 
@@ -8978,7 +8992,7 @@ return function(D, I, api, R)
 
 			if type(callback) == "function" then
 				for _, id in ipairs(ids) do
-					callback(id, item("AssetFetchStatus", unreadable(id) and "Failure" or "Success"))
+					callback(id, item("AssetFetchStatus", (unreadable(id) or badQuery(id)) and "Failure" or "Success"))
 				end
 			end
 		end

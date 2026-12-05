@@ -2257,7 +2257,7 @@ return function(D, I, api, R)
 
 		local uri = type(content) == "string" and content or content.Uri or ""
 
-		if uri == "" then
+		if not uri:match("^%l+://") then
 			plain("Failed to load mesh " .. uri)
 		end
 
@@ -2282,6 +2282,12 @@ return function(D, I, api, R)
 			if size.X > 2048 or size.Y > 2048 or size.Z > 2048 then
 				plain("Mesh extents size too large. Maximum is (2048, 2048, 2048).")
 			end
+		end
+
+		local uri = type(content) == "string" and content or typeof(content) == "Content" and content.Uri or nil
+
+		if not made and uri and uri ~= "" and not uri:match("^%l+://") then
+			plain("Failed to load mesh asset.")
 		end
 
 		wait()
