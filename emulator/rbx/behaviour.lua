@@ -2904,8 +2904,42 @@ return function(D, I, api, R)
 		end
 	end
 
-	function methods.GetAssetFetchStatus()
-		return item("AssetFetchStatus", "None")
+	do
+		local fetchStatus = {}
+		local CONTENT_ROOTS = { textures = true, fonts = true, sounds = true, sky = true, particles = true, models = true }
+		R.customContent = R.customContent or {}
+
+		local function localContent(path)
+			path = path:lower():gsub("\\", "/"):gsub("/+$", "")
+
+			for known in pairs(R.customContent) do
+				if known == path or known:sub(1, #path + 1) == path .. "/" then
+					return true
+				end
+			end
+
+			local root = path:match("^([^/]+)")
+			return root ~= nil and CONTENT_ROOTS[root] == true and not path:match("%.rbxm$")
+		end
+
+		function methods.Preload(self, id)
+			id = tostring(id or "")
+			local path = id:match("^rbxasset://(.*)$")
+
+			if not path then
+				return
+			end
+
+			local status = localContent(path) and "Success" or "Failure"
+			fetchStatus[id] = status
+			local signal = I.signal(self, id .. "AssetFetchStatusChanged")
+			I.fire(signal, item("AssetFetchStatus", "Loading"))
+			I.fire(signal, item("AssetFetchStatus", status))
+		end
+
+		function methods.GetAssetFetchStatus(_, id)
+			return item("AssetFetchStatus", fetchStatus[tostring(id)] or "None")
+		end
 	end
 
 	function methods.GetAssetFetchStatusChangedSignal(self, id)

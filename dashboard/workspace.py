@@ -1,4 +1,5 @@
 import json
+import re
 import sqlite3
 import threading
 import time
@@ -42,6 +43,8 @@ create index if not exists activity_game on activity (game, id);
 """
 
 CASE_STATES = ("open", "stuck", "done")
+CLEARABLE = ("activity", "messages", "notes", "labels", "pins")
+RUN_TEXT = re.compile(r"\d{8}-\d{6}-\d{3}_\d+")
 AUTHORS = ("you", "agent")
 
 
@@ -295,6 +298,49 @@ class Workspace:
         )
 
         return True
+
+    def remove_case(self, case_id, author):
+        case = self.one("select * from cases where id = ?", (case_id,))
+
+        if not case:
+            raise ValueError("no such case")
+
+        with self.lock:
+            for table in ("questions", "findings", "experiments"):
+                self.db.execute("delete from %s where case_id = ?" % table, (case_id,))
+
+            self.db.execute("delete from cases where id = ?", (case_id,))
+            self.db.commit()
+
+        self.log(case["game"], author, "remove", "removed case %d (%s)" % (case_id, case["title"]))
+
+        return True
+
+    def clear(self, what, game, author):
+        if what not in CLEARABLE:
+            raise ValueError("clear takes one of " + ", ".join(CLEARABLE))
+
+        with self.lock:
+            count = self.db.execute("delete from %s where game = ?" % what, (game,)).rowcount
+            self.db.commit()
+
+        self.log(game, author, "remove", "cleared %s (%d)" % (what, count))
+
+        return count
+
+    def run_refs(self):
+        refs = set()
+
+        for row in self.rows("select base_run, run from experiments"):
+            refs.update(v for v in (row["base_run"], row["run"]) if v)
+
+        refs.update(row["baseline"] for row in self.rows("select baseline from cases where baseline is not null"))
+        refs.update(row["run"] for row in self.rows("select run from pins"))
+
+        for row in self.rows("select evidence from findings"):
+            refs.update(RUN_TEXT.findall(row["evidence"] or ""))
+
+        return refs
 
     def _experiment(self, row):
         row = dict(row)

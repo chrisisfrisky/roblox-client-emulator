@@ -34,6 +34,28 @@ server. `R.after(t, function() R.serverFire("ReplicatedStorage.Remotes.X", args.
 OnClientEvent at game time t, and `R.serverReply("ReplicatedStorage.Remotes.F", fn)` answers its InvokeServer with fn's
 results. both show up as `server` events.
 
+## chains
+
+a run that needs more than one script, extra modules or a scripted server is a chain: one json file in
+`games/<game>/chains/<name>.json`. the dashboard lists them under chains and edits them (same file), the mcp server has
+`list_chains`/`get_chain`/`save_chain`, and from a terminal:
+
+    python run.py --chain ../games/<game>/chains/<name>.json [flags win over its settings]
+
+    title, about        shown on the dashboard
+    entry               {script, path, name}: the script that starts the run. script is dump:<n>, mine:<file> or
+                        file:<path in the game folder>; path is where it sits (default PlayerScripts.<name>)
+    then                [{script, path, class: LocalScript|Script, after: s}], started in this order, each `after`
+                        seconds after the entry first yields
+    tree                mount the game's dump too (default true; also adds its remotes)
+    mount               [{class, path, file}] one file at a path, or [{class, under, glob, numbers: [lo, hi]}] every
+                        matching file under a parent, named from the file name (`021_ModuleScript_Foo.bin` -> Foo)
+    add                 [{class, path}] empty instances, added before the mounts
+    script_for          {module path: instance path}: what that module sees as `script`
+    scenario            the stand-in server: [{reply, values} | {fire|invoke, at, args}]; {"$buffer": "<hex>"} is a buffer
+    lua                 extra setup lua, runs after all of the above and sees R
+    settings            seconds, timeout, steps, rig, invent, deferred, trace, checks, player, place, gameid, no_physics
+
 ## what did it check?
 
 `python run.py script.luau --game 123456 --checks` prints lines like

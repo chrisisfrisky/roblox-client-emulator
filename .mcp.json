@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "emulator": {
+    "roblox-client-emulator": {
       "command": "python",
       "args": ["dashboard/mcp_server.py"]
     }

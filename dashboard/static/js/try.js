@@ -16,6 +16,8 @@ const SETTINGS = [
 ];
 
 export function scriptOf(config) {
+    if (config.chain) return "chain:" + config.chain;
+
     return config.mine ? "mine:" + config.mine : "dump:" + config.number;
 }
 

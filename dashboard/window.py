@@ -154,7 +154,7 @@ def run(url, storage):
     chrome = Chrome()
 
     window = webview.create_window(
-        "emulator",
+        "roblox-client-emulator",
         url,
         js_api=chrome,
         width=1440,

@@ -229,6 +229,14 @@ static int windowedCall(lua_State* L, int nargs)
 static int standCall(lua_State* L)
 {
     int n = lua_gettop(L);
+
+    if (n == 0 && lua_type(L, lua_upvalueindex(2)) == LUA_TSTRING)
+    {
+        luaL_where(L, callerLevel(L));
+        lua_pushfstring(L, "missing argument #1 (%s expected)", lua_tostring(L, lua_upvalueindex(2)));
+        lua_concat(L, 2);
+        lua_error(L);
+    }
     lua_pushvalue(L, lua_upvalueindex(1));
     lua_insert(L, 1);
 
@@ -312,8 +320,13 @@ static int host_cfunction(lua_State* L)
 {
     luaL_checktype(L, 1, LUA_TFUNCTION);
     const char* name = luaL_optstring(L, 2, "");
+    bool need = lua_type(L, 3) == LUA_TSTRING;
     lua_pushvalue(L, 1);
-    lua_pushcclosurek(L, standCall, *name ? intern(name) : NULL, 1, standDone);
+
+    if (need)
+        lua_pushvalue(L, 3);
+
+    lua_pushcclosurek(L, standCall, *name ? intern(name) : NULL, need ? 2 : 1, standDone);
 
     return 1;
 }

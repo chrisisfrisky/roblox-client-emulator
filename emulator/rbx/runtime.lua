@@ -2091,6 +2091,93 @@ return function(
 		module("ControlModule", main, controls)
 	end
 
+	function R.scriptEnv(class, location)
+		return setmetatable(
+			{ script = R.add(class or "LocalScript", location), _G = base._G, shared = base.shared },
+			{ __index = base, __metatable = LOCKED }
+		)
+	end
+
+	local executorScripts = setmetatable({}, { __mode = "k" })
+
+	local function executorHttpGet(_, url)
+		R.emit("executor HttpGet " .. tostring(url) .. " (offline)")
+		return ""
+	end
+
+	function R.executorEnv(class, location)
+		local env = setmetatable(
+			{ script = I.create(class or "LocalScript", "LocalScript", nil), _G = base._G, shared = base.shared },
+			{ __index = base, __metatable = LOCKED }
+		)
+		local files, folders = {}, {}
+		local hidden = I.create("Folder", "HiddenUI", nil)
+
+		local function clean(path)
+			return tostring(path):gsub("\\", "/"):gsub("/+$", ""):lower()
+		end
+
+		local function logged(name, fn)
+			rawset(env, name, function(...)
+				R.emit("executor " .. name .. " " .. tostring((...)))
+				return fn(...)
+			end)
+		end
+
+		logged("getgenv", function()
+			return env
+		end)
+		logged("identifyexecutor", function()
+			return "emulator", "1"
+		end)
+		logged("gethui", function()
+			return hidden
+		end)
+		logged("writefile", function(path, data)
+			files[clean(path)] = tostring(data)
+		end)
+		logged("readfile", function(path)
+			local data = files[clean(path)]
+
+			if data == nil then
+				error("file does not exist", 2)
+			end
+
+			return data
+		end)
+		logged("isfile", function(path)
+			return files[clean(path)] ~= nil
+		end)
+		logged("makefolder", function(path)
+			folders[clean(path)] = true
+		end)
+		logged("isfolder", function(path)
+			return folders[clean(path)] == true
+		end)
+		logged("getcustomasset", function(path)
+			path = clean(path)
+
+			if files[path] == nil then
+				error("file does not exist", 2)
+			end
+
+			R.customContent[path] = true
+			return "rbxasset://" .. path
+		end)
+
+		executorScripts[rawget(env, "script")] = true
+
+		I.executorIndex = function()
+			local caller = R.scriptOf(coroutine.running())
+
+			if caller and executorScripts[caller] then
+				return executorHttpGet
+			end
+		end
+
+		return env
+	end
+
 	function R.env(scriptName, location)
 		local script = location and R.add("LocalScript", location) or I.create("LocalScript", scriptName, playerScripts)
 		D.tracer = tracer

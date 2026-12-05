@@ -29,6 +29,7 @@ import {
 import { windowChrome } from "./window.js";
 import { homeScreen } from "./home.js";
 import { scriptScreen } from "./script.js";
+import { newChain } from "./chain.js";
 import { workScreen } from "./work.js";
 import { compareScreen } from "./compare.js";
 import { details } from "./inspector.js";
@@ -133,6 +134,14 @@ function drawSideList() {
             ),
         );
     });
+
+    const chainRows = state.scripts
+        .filter(
+            (s) =>
+                s.kind === "Chain" &&
+                (!lower || s.path.toLowerCase().includes(lower) || (s.title || "").toLowerCase().includes(lower)),
+        )
+        .map((s) => scriptItem(s, here));
 
     const counts = { client: 0, module: 0, protected: 0, all: state.scripts.length };
 
@@ -246,6 +255,32 @@ function drawSideList() {
         list,
         el("div.side-title", {}, "cases"),
         caseRows.length ? caseRows : el("div.side-empty", {}, lower ? "no match" : "none"),
+        el(
+            "div.side-title.flex",
+            {},
+            el("span.grow", {}, "chains"),
+            el(
+                "button.side-add",
+                {
+                    type: "button",
+                    title: "new chain: scripts started in order, mounted modules and server steps",
+                    onclick: async () => {
+                        try {
+                            const name = await newChain(null);
+
+                            if (!name) return;
+
+                            await refreshGame();
+                            go(state.game, "script", "chain:" + name);
+                        } catch (problem) {
+                            toast(problem);
+                        }
+                    },
+                },
+                "+ new",
+            ),
+        ),
+        chainRows.length ? chainRows : el("div.side-empty", {}, lower ? "no match" : "none"),
         el("div.side-title", {}, "scripts"),
         el("div.side-seg", {}, seg),
         scriptRows.length ? scriptRows : el("div.side-empty", {}, "no match"),

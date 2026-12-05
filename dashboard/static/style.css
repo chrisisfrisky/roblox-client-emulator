@@ -1989,3 +1989,66 @@ body.app:not(.maxed) .wedge {
     height: 8px;
     cursor: ne-resize;
 }
+.side-add {
+    border: 0;
+    background: none;
+    color: var(--faint);
+    font: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+.side-add:hover {
+    color: inherit;
+}
+.chain {
+    margin-bottom: 18px;
+}
+.chain-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.chain .panel {
+    margin-bottom: 12px;
+}
+.chain-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.chain-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.chain-row > input:not(.num),
+.chain-row > select {
+    flex: 1;
+    min-width: 0;
+}
+.chain-row input.num {
+    width: 70px;
+}
+.chain-n {
+    width: 42px;
+    color: var(--faint);
+    font-size: 12px;
+}
+.chain-tools {
+    display: flex;
+    gap: 2px;
+}
+.chain-tools .btn {
+    padding: 2px 7px;
+}
+.chain textarea {
+    width: 100%;
+}
+.chain-json {
+    min-height: 420px;
+}
+.chain .check {
+    display: block;
+    margin-bottom: 8px;
+}

@@ -75,10 +75,10 @@ end
 
 D.expect = expect
 
-local function seal(meta)
+local function seal(meta, need)
 	for key, f in pairs(meta) do
 		if type(f) == "function" then
-			meta[key] = host.cfunction(f, key)
+			meta[key] = host.cfunction(f, key, need)
 		end
 	end
 

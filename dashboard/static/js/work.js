@@ -198,7 +198,15 @@ export async function workScreen(main, r) {
         const meta = el(
             "div.meta",
             {},
-            script ? el("span.path", { title: script.path }, script.path) : el("span.path", {}, run?.config.path || ""),
+            script?.kind === "Chain"
+                ? el(
+                      "a.path",
+                      { href: href(state.game, "script", script.ref), title: "edit this chain" },
+                      "edit chain " + lastPart(script.path),
+                  )
+                : script
+                  ? el("span.path", { title: script.path }, script.path)
+                  : el("span.path", {}, run?.config.path || ""),
             run
                 ? el(
                       "button.run-picker",

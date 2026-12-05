@@ -10,6 +10,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 import bridge
+import chain as chains
 import transpile
 from rbx import unicode_data
 
@@ -54,6 +55,20 @@ def tree(folder, player, work):
         out.append((kind, ".".join(parts), path, code))
 
     return out
+
+
+def compiled(path):
+    path = Path(path)
+
+    if path.suffix in (".lua", ".luau"):
+        done = subprocess.run([str(COMPILER), "--binary", "-O1", str(path)], capture_output=True)
+
+        if done.returncode:
+            sys.exit((done.stderr or done.stdout).decode("utf-8", "replace").strip() or "luau-compile failed")
+
+        return done.stdout
+
+    return unscramble(path.read_bytes())
 
 
 def unscramble(data):
@@ -523,7 +538,16 @@ def modules():
 
 def main():
     parser = argparse.ArgumentParser(description="run a client script in the native emulator")
-    parser.add_argument("script", help="raw client .bin bytecode, or a .luau/.lua source")
+    parser.add_argument("script", nargs="?", help="raw client .bin bytecode, or a .luau/.lua source")
+
+    parser.add_argument(
+        "--chain",
+        default=None,
+        help="chain json (games/<game>/chains/*.json): entry script, scripts started after it, mounted modules, "
+        "server steps and settings; flags given here win over its settings",
+    )
+
+    parser.add_argument("--chain-game", default=None, help="game folder the chain's files are in, default the chain's")
     parser.add_argument("--name", default=None, help="script name")
     parser.add_argument("--full-name", default=None, help="chunk name, default Players.<player>.PlayerScripts.<name>")
     parser.add_argument("--player", default="LocalName")
@@ -616,24 +640,47 @@ def main():
     if not HOST.exists():
         raise SystemExit("build the host first: python host/build.py")
 
+    plan = None
+
+    if args.chain:
+        try:
+            plan = chains.load_file(args.chain)
+            game = Path(args.chain_game) if args.chain_game else chains.game_of(args.chain)
+
+            for key, value in (plan.get("settings") or {}).items():
+                if getattr(args, key) == parser.get_default(key):
+                    setattr(args, key, value)
+
+            entry = plan["entry"]
+            source = chains.script_file(game, entry["script"], HERE.parent / "my_scripts")
+            args.script = args.script or str(source)
+            args.name = args.name or entry.get("name") or chains.stem_name(source)
+
+            if plan.get("tree", True) and not args.tree and (game / "dump" / "_index.txt").is_file():
+                args.tree = str(game / "dump")
+
+            if plan.get("tree", True) and not args.remotes and (game / "dump" / "_remotes.txt").is_file():
+                args.remotes = str(game / "dump" / "_remotes.txt")
+
+            later = [
+                (item, chains.script_file(game, item["script"], HERE.parent / "my_scripts"))
+                for item in plan.get("then") or []
+            ]
+
+            extra = chains.mounts(game, plan)
+        except chains.ChainError as e:
+            raise SystemExit("chain: %s" % e)
+
+    if not args.script:
+        parser.error("give a script or --chain")
+
     path = Path(args.script).resolve()
     name = args.name or path.stem.split("_", 1)[-1]
     full = args.full_name or "Players.%s.PlayerScripts.%s" % (args.player, name)
     work = Path(args.work).resolve() if args.work else HERE / "_work"
     work.mkdir(parents=True, exist_ok=True)
-
-    if path.suffix in (".lua", ".luau"):
-        done = subprocess.run([str(COMPILER), "--binary", "-O1", str(path)], capture_output=True)
-
-        if done.returncode:
-            sys.exit((done.stderr or done.stdout).decode("utf-8", "replace").strip() or "luau-compile failed")
-
-        data = done.stdout
-    else:
-        data = unscramble(path.read_bytes())
-
     code = work / (name + ".luauc")
-    code.write_bytes(data)
+    code.write_bytes(compiled(path))
 
     setup = []
 
@@ -653,12 +700,54 @@ def main():
         own = next((e for e in mounted if e[2].read_bytes() == raw), None)
 
     for entry in mounted:
-        kind, where, source, compiled = entry
+        kind, where, source, built = entry
 
         if entry is own:
             location = where
         else:
-            setup.append("R.module(%s, %s, %s)" % (quote(kind), quote(where), quote(str(compiled))))
+            setup.append("R.module(%s, %s, %s)" % (quote(kind), quote(where), quote(str(built))))
+
+    starts = []
+
+    if plan:
+        where = plan["entry"].get("path")
+        location = where.replace("LocalName", args.player) if where else location
+        full = args.full_name or location or full
+        (work / "chain").mkdir(exist_ok=True)
+        setup.append(chains.add_lua(plan, args.player))
+
+        for index, (kind, at, source) in enumerate(extra):
+            target = work / "chain" / ("%d.luauc" % index)
+            target.write_bytes(compiled(source))
+
+            setup.append(
+                "R.module(%s, %s, %s)" % (quote(kind), quote(at.replace("LocalName", args.player)), quote(str(target)))
+            )
+
+        setup.append(chains.setup_lua(plan, args.player))
+
+        for index, (item, source) in enumerate(later):
+            target = work / "chain" / ("then%d.luauc" % index)
+            target.write_bytes(compiled(source))
+
+            at = (item.get("path") or "Players.LocalName.PlayerScripts." + chains.stem_name(source)).replace(
+                "LocalName", args.player
+            )
+
+            starts.append(
+                "R.after(%r, function() local e = R.%s(%s, %s) local f, p = host.load(host.read(%s), %s, e) "
+                "if not f then host.write('LOAD ERROR ' .. tostring(p)) R.event('main', { status = 'load error', text = tostring(p) }, true) return end "
+                "host.write('STARTED ' .. %s) R.run(host.thread(e, f)) end)"
+                % (
+                    float(item.get("after", 0)),
+                    "executorEnv" if item.get("env") == "executor" else "scriptEnv",
+                    quote(item.get("class", "LocalScript")),
+                    quote(at),
+                    quote(str(target)),
+                    quote("=" + at),
+                    quote(at),
+                )
+            )
 
     if args.animations:
         setup.extend(clips(Path(args.animations)))
@@ -765,6 +854,7 @@ def main():
         "local co = host.thread(env, main)",
         "local ok, err, trace = host.resume(co)",
         "if not ok then host.write('MAIN ERROR ' .. tostring(err)) host.write(tostring(trace)) R.event('main', { status = 'error', text = tostring(err), trace = tostring(trace) }, true) else local status = coroutine.status(co) == 'dead' and 'returned' or 'yielded' host.write('MAIN ' .. status:upper() .. ' after ' .. host.steps() .. ' steps') R.event('main', { status = status, steps = host.steps() }, true) end",
+        *starts,
         "R.frames(%f)" % args.seconds,
         "R.report()",
         "host.watchreport()" if watch else "",

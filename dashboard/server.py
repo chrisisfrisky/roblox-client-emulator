@@ -1,6 +1,8 @@
 import argparse
 import ctypes
+import gc
 import json
+import os
 import re
 import secrets
 import shutil
@@ -17,7 +19,9 @@ import window
 from analyze import analyze
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "emulator"))
+import chain as chains
 import tracestore
+from chain import clean_scenario, lua_string, scenario_lua
 from api import Api, NotFound
 
 STREAM = re.compile(r"^/api/v2/(runs/[^/]+|activity)/stream$")
@@ -173,114 +177,80 @@ def project(game):
     return {"add": added}
 
 
-def lua_string(text):
-    return (
-        '"'
-        + "".join(chr(b) if 32 <= b < 127 and b not in (34, 92) else "\\%03d" % b for b in text.encode("utf-8"))
-        + '"'
-    )
-
-
-def lua_value(value, depth=0):
-
-    if depth > 6:
-        raise ValueError("scenario values nest too deep")
-
-    if value is None:
-        return "nil"
-
-    if isinstance(value, bool):
-        return "true" if value else "false"
-
-    if isinstance(value, (int, float)):
-        if value != value or value in (float("inf"), float("-inf")):
-            raise ValueError("scenario numbers must be finite")
-
-        return repr(value)
-
-    if isinstance(value, str):
-        return lua_string(value)
-
-    if isinstance(value, list):
-        return "{" + ", ".join(lua_value(v, depth + 1) for v in value[:200]) + "}"
-
-    if isinstance(value, dict):
-        return (
-            "{"
-            + ", ".join(
-                "[%s] = %s" % (lua_string(str(k)), lua_value(v, depth + 1)) for k, v in list(value.items())[:200]
-            )
-            + "}"
-        )
-
-    raise ValueError("unsupported scenario value")
-
-
-def clean_scenario(steps):
-
-    if not isinstance(steps, list):
-        raise ValueError("a scenario is a list of steps")
-
+def chain_list(game):
     out = []
 
-    for step in steps[:100]:
-        if not isinstance(step, dict):
-            raise ValueError("a scenario step is {fire, at, args} or {reply, values}")
+    for name in chains.names(GAMES / game):
+        try:
+            data = chains.load(GAMES / game, name)
 
-        if "fire" in step:
-            path, at, args = step["fire"], step.get("at", 0), step.get("args", [])
-
-            if (
-                not OBJECT_PATH.match(str(path))
-                or not isinstance(at, (int, float))
-                or isinstance(at, bool)
-                or not 0 <= at <= 3600
-            ):
-                raise ValueError("fire needs a full remote path and a time from 0 to 3600 s")
-
-            if not isinstance(args, list):
-                raise ValueError("fire args are a list")
-
-            lua_value(args)
-            out.append({"fire": path, "at": at, "args": args})
-        elif "reply" in step:
-            path, values = step["reply"], step.get("values", [])
-
-            if not OBJECT_PATH.match(str(path)) or not isinstance(values, list):
-                raise ValueError("reply needs a full remote path and a list of values")
-
-            lua_value(values)
-            out.append({"reply": path, "values": values})
-        else:
-            raise ValueError("a scenario step is {fire, at, args} or {reply, values}")
+            out.append(
+                {
+                    "name": name,
+                    "title": data.get("title") or name,
+                    "about": data.get("about") or "",
+                    "entry": data["entry"]["script"],
+                }
+            )
+        except chains.ChainError as e:
+            out.append({"name": name, "title": name, "about": "", "error": str(e)})
 
     return out
 
 
-def scenario_lua(steps, player):
-    lines = []
+def game_files(game):
+    if game not in games():
+        raise ValueError("no such game")
 
-    for step in steps:
-        if "fire" in step:
-            args = ", ".join(lua_value(a) for a in step["args"])
+    root = GAMES / game
+    out = []
 
-            lines.append(
-                "R.after(%r, function() R.serverFire(%s%s) end)\n"
-                % (
-                    float(step["at"]),
-                    lua_string(step["fire"].replace("LocalName", player)),
-                    ", " + args if args else "",
-                )
-            )
-        else:
-            values = ", ".join(lua_value(v) for v in step["values"])
+    for folder, dirs, files in os.walk(root, followlinks=True):
+        dirs[:] = sorted(d for d in dirs if not d.startswith(".") and d not in ("__pycache__", "chains"))
 
-            lines.append(
-                "R.serverReply(%s, function() return %s end)\n"
-                % (lua_string(step["reply"].replace("LocalName", player)), values or "nil")
-            )
+        for name in sorted(files):
+            if name.endswith(chains.SOURCES):
+                out.append(Path(folder, name).relative_to(root).as_posix())
 
-    return "".join(lines)
+                if len(out) >= 5000:
+                    return out
+
+    return out
+
+
+def chain_get(game, name):
+    path = chains.path_of(GAMES / game, name)
+
+    if not path.is_file():
+        raise ValueError("no chain %s" % name)
+
+    data = json.loads(path.read_text("utf-8"))
+
+    try:
+        chains.validate(dict(data))
+        error = None
+    except chains.ChainError as e:
+        error = str(e)
+
+    return {"name": name, "chain": data, "error": error}
+
+
+def chain_save(game, name, data):
+    if game not in games():
+        raise ValueError("no such game")
+
+    chains.save(GAMES / game, name, data)
+    return chain_get(game, name)
+
+
+def chain_remove(game, name):
+    path = chains.path_of(GAMES / game, name)
+
+    if not path.is_file():
+        return False
+
+    path.unlink()
+    return True
 
 
 def number_in(value, low, high, default):
@@ -298,8 +268,25 @@ def start(request):
 
     data = tree(game)
     own = request.get("mine")
+    plan = None
 
-    if own is not None:
+    if request.get("chain"):
+        frozen = RUNS / str(request.get("replay_of") or "") / "chain.json"
+
+        if RUN_ID.match(str(request.get("replay_of") or "")) and frozen.is_file():
+            plan = chains.load_file(frozen)
+        else:
+            plan = chains.load(GAMES / game, request["chain"])
+
+        request = dict(
+            {k: v for k, v in (plan.get("settings") or {}).items() if k != "timeout" and k != "steps"}, **request
+        )
+
+        source = chains.script_file(GAMES / game, plan["entry"]["script"], MINE)
+        number, own, protected = "0", None, b"LPH" in source.read_bytes()
+        entry = {"path": plan["entry"].get("path") or "chains/" + request["chain"]}
+        name = plan["entry"].get("name") or chains.stem_name(source)
+    elif own is not None:
         if own not in mine():
             raise ValueError("no such file in my_scripts")
 
@@ -341,6 +328,7 @@ def start(request):
         "game": game,
         "number": number,
         "mine": own,
+        "chain": request["chain"] if plan else None,
         "path": entry["path"],
         "name": name,
         "protected": protected,
@@ -393,13 +381,17 @@ def start(request):
                 copy.write_bytes(source.read_bytes())
                 source = copy
 
+            if plan:
+                frozen = folder / "chain.json"
+                frozen.write_text(json.dumps(plan, indent=2), "utf-8")
+                start = ["--chain", str(frozen), "--chain-game", str(GAMES / game)]
+            else:
+                start = [str(source), "--tree", str(dump), "--name=" + name]
+
             command = [
                 PYTHON,
                 str(EMULATOR / "run.py"),
-                str(source),
-                "--tree",
-                str(dump),
-                "--name=" + name,
+                *start,
                 "--seconds",
                 str(config["seconds"]),
                 "--rig",
@@ -426,7 +418,7 @@ def start(request):
             if config["input"].strip():
                 command += ["--input", config["input"]]
 
-            if (dump / "_remotes.txt").is_file():
+            if not plan and (dump / "_remotes.txt").is_file():
                 command += ["--remotes", str(dump / "_remotes.txt")]
 
             for flag in ("invent", "deferred", "trace", "checks", "profile"):
@@ -505,6 +497,29 @@ def stop(run_id=None):
             return True
 
     return False
+
+
+def remove_run(run_id):
+    if not RUN_ID.match(str(run_id)):
+        raise ValueError("bad run id")
+
+    if run_id in alive_runs():
+        raise ValueError("run %s is still running, stop it first" % run_id)
+
+    folder = RUNS / run_id
+
+    if not folder.is_dir():
+        return False
+
+    gc.collect()
+    shutil.rmtree(folder, ignore_errors=True)
+
+    if folder.exists():
+        raise ValueError("could not remove every file of %s, something still has it open" % run_id)
+
+    processes.pop(run_id, None)
+
+    return True
 
 
 def alive_runs():
@@ -767,7 +782,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def fail(message):
     if WINDOWED:
-        ctypes.windll.user32.MessageBoxW(None, message, "emulator", 0x10)
+        ctypes.windll.user32.MessageBoxW(None, message, "roblox-client-emulator", 0x10)
 
     raise SystemExit(message)
 

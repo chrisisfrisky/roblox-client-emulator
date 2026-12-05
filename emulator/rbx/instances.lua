@@ -456,6 +456,10 @@ return function(D, api, P, R)
 	local create, setParent, destroy
 	local instanceMeta = { __type = "Instance", __metatable = LOCKED }
 
+	local function notInstance(value)
+		error("invalid argument #1 (Instance expected, got " .. typeof(value) .. ")", 0)
+	end
+
 	local function fullName(self)
 		local names = {}
 		local node = nodes[self]
@@ -725,6 +729,23 @@ return function(D, api, P, R)
 
 	instanceMeta.__index = function(self, key)
 		local node = nodes[self]
+
+		if not node then
+			notInstance(self)
+		end
+
+		if type(key) ~= "string" and type(key) ~= "number" then
+			error("invalid argument #2 (string expected, got " .. typeof(key) .. ")", 0)
+		end
+
+		if I.executorIndex and (key == "HttpGet" or key == "HttpGetAsync") and node.ClassName == "DataModel" then
+			local hooked = I.executorIndex(key)
+
+			if hooked then
+				return hooked
+			end
+		end
+
 		key = current(node.info, key)
 
 		if key == "ClassName" or key == "Name" or key == "Parent" then
@@ -1512,6 +1533,10 @@ return function(D, api, P, R)
 	instanceMeta.__newindex = function(self, key, value)
 		local node = nodes[self]
 
+		if not node then
+			notInstance(self)
+		end
+
 		if type(key) ~= "string" then
 			error("\1invalid argument #2 (string expected, got " .. typeof(key) .. ")", 0)
 		end
@@ -1684,7 +1709,7 @@ return function(D, api, P, R)
 		return nodes[self].Name
 	end
 
-	D.seal(instanceMeta)
+	D.seal(instanceMeta, "Instance")
 
 	local serial = 0
 

@@ -46,10 +46,17 @@ was told, what it sent and how it ended. scripts you put in a `my_scripts` folde
 dashboard if it is not running, and works through the dashboard's api, so you see what the agent does live and it sees
 what you select.
 
-`.mcp.json` registers it for claude code when you open the repository root. for another client, run
-`python dashboard/mcp_server.py` from the repository root.
+`.mcp.json` registers it as `roblox-client-emulator` for claude code when you open the repository root. to have it in
+every folder, add it at user scope:
 
-its 36 tools:
+```
+claude mcp add -s user roblox-client-emulator -- python <repo>/dashboard/mcp_server.py
+```
+
+for another client, run `python dashboard/mcp_server.py`; it finds the dashboard from its own path, not the working
+folder.
+
+its 45 tools:
 
 - runs: `start_run`, `wait_run`, `stop_run`, `get_run`, `list_runs`, `get_log`, `compare_runs`
 - evidence: `query_events`, `events_around`, `inspect_event`, `get_story`, `get_surface`, `list_strings`,
@@ -57,7 +64,8 @@ its 36 tools:
 - cases: `list_cases`, `get_case`, `create_case`, `update_case`, `run_experiment`, `add_question`, `close_question`,
   `add_finding`, `add_note`, `set_label`, `list_labels`, `pin_event`
 - with you: `get_ui_selection`, `point_user_to`, `get_messages`, `mark_message_done`, `get_activity`, `dashboard_url`
-- scripts: `list_games`, `list_scripts`, `get_game`
+- scripts: `list_games`, `list_scripts`, `get_game`, `list_chains`, `get_chain`, `save_chain`, `remove_chain`
+- cleanup: `remove_run`, `clean_runs`, `remove_case`, `remove_item`, `clear`
 
 ## formatting
 

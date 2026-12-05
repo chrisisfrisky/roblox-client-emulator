@@ -17,12 +17,20 @@ served by `dashboard/server.py`. code in `dashboard/`: `api.py` (routes), `works
 ## scripts and runs
 
     GET  /api/v2/games                         {games, running: [run ids]}
-    GET  /api/v2/scripts?game=                 every dumped script and my_scripts file: ref, path, protected, case, last run
+    GET  /api/v2/scripts?game=                 every dumped script, my_scripts file and chain: ref, path, protected, case,
+                                               last run (chains have kind Chain and ref chain:<name>)
+    GET  /api/v2/chains?game=                  [{name, title, about, entry, error}]
+    GET  /api/v2/chains/<name>?game=           {name, chain, error}: the json as stored and what is wrong with it
+    POST /api/v2/chains/<name>                 {game, chain}: check and save games/<game>/chains/<name>.json (format in
+                                               emulator/README.md, chains)
+    POST /api/v2/chains/<name>/remove          {game}
+    GET  /api/v2/files?game=                   .bin/.lua/.luau files in the game folder, for chain mounts
     GET  /api/v2/tree?game=                    scripts, remotes, defaults, added objects, classes that can be added
-    POST /api/v2/runs                          {game, script: "dump:<n>"|"mine:<file>", seconds, rig, invent, deferred,
+    POST /api/v2/runs                          {game, script: "dump:<n>"|"mine:<file>"|"chain:<name>", seconds, rig, invent, deferred,
                                                 trace, checks, profile, input, player, place, gameid, force, watch, add,
                                                 scenario, case}. scenario: [{fire: remote path, at: s, args: [...]} |
-                                                {reply: remote path, values: [...]}], the stand-in server
+                                                {reply: remote path, values: [...]}], the stand-in server. a chain
+                                                run keeps a copy of the chain, so replays run what ran
                                                -> {id}
     GET  /api/v2/runs?game=&case=&script=&limit=   newest first: verdict, events, sent, case, experiment, author
     GET  /api/v2/runs/<id>                     config, running, verdict, trust, blockers, network, checks, errors, pins
@@ -62,6 +70,10 @@ is a wildcard, terms are and-ed, the same field twice is or-ed, `-kind:time` lea
                                                when its run ends, `result` gets one line: what moved against the base
     GET  /api/v2/experiments/<id>
     POST /api/v2/{findings|questions|notes|pins|experiments}/<id>/remove
+    POST /api/v2/cases/<id>/remove                 (with its questions, findings, experiments)
+    POST /api/v2/runs/<id>/remove                  (not while running)
+    POST /api/v2/runs/clean                        {game?, dry_run (default true), all, older_than_hours}
+    POST /api/v2/clear/{activity|messages|notes|labels|pins}   {game}
 
 ## notes, labels, pins
 

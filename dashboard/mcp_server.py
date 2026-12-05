@@ -2,6 +2,7 @@ import json
 import subprocess
 import sys
 import time
+from urllib.parse import quote
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -118,7 +119,11 @@ def run_view(data, parts):
 
     out = {
         "id": data["id"],
-        "script": ("mine:" + config["mine"]) if config.get("mine") else "dump:%s" % config.get("number"),
+        "script": (
+            "chain:" + config["chain"]
+            if config.get("chain")
+            else ("mine:" + config["mine"]) if config.get("mine") else "dump:%s" % config.get("number")
+        ),
         "path": config.get("path"),
         "running": data["running"],
         "verdict": result["verdict"]["text"],
@@ -307,7 +312,8 @@ def list_games(_):
 
 @tool(
     "list_scripts",
-    "scripts of a game (dumped ones as dump:<n>, my_scripts as mine:<file>), with protected flag, case and last run",
+    "scripts of a game (dumped ones as dump:<n>, my_scripts as mine:<file>, chains as chain:<name>), with protected "
+    "flag, case and last run",
     {
         "game": GAME,
         "grep": {"type": "string", "description": "only paths containing this"},
@@ -363,12 +369,93 @@ def get_game(a):
 
 
 @tool(
+    "list_chains",
+    "a game's chains: setups that start several scripts in order, mount modules, add objects and script the server. "
+    "run one with start_run script chain:<name>; the person edits the same files on the dashboard",
+    {"game": GAME},
+    ["game"],
+)
+def list_chains(a):
+    return get("/api/v2/chains", game=a["game"])["chains"]
+
+
+@tool("get_chain", "one chain's json and whether it is valid", {"game": GAME, "name": S}, ["game", "name"])
+def get_chain(a):
+    return get("/api/v2/chains/" + quote(a["name"]), game=a["game"])
+
+
+@tool(
+    "save_chain",
+    "create or replace a chain (games/<game>/chains/<name>.json). keys: title, about, entry {script, path, name}, "
+    "then [{script, path, class, after (s)}], tree (mount the dump, default true), mount [{class, path, file} or "
+    "{class, under, glob, numbers [lo, hi]}], add [{class, path}], script_for {module path: script path}, scenario "
+    '[{reply, values} | {fire|invoke, at, args}] ({"$buffer": hex} for buffers), lua (extra setup), settings '
+    "{seconds, timeout, ...}. files are paths inside the game folder",
+    {"game": GAME, "name": S, "chain": {"type": "object"}},
+    ["game", "name", "chain"],
+)
+def save_chain(a):
+    return post("/api/v2/chains/" + quote(a["name"]), {"game": a["game"], "chain": a["chain"]})
+
+
+@tool("remove_chain", "delete a chain file (games/<game>/chains/<name>.json)", {"game": GAME, "name": S}, ["game", "name"])
+def remove_chain(a):
+    return post("/api/v2/chains/" + quote(a["name"]) + "/remove", {"game": a["game"]})
+
+
+@tool("remove_run", "delete one run folder and its events. refuses a run that is still going", {"run": RUN}, ["run"])
+def remove_run(a):
+    return post("/api/v2/runs/" + quote(a["run"]) + "/remove", {})
+
+
+@tool(
+    "clean_runs",
+    "delete many runs at once. dry_run (default true) only lists what would go. by default keeps runs that a case "
+    "still points at (experiments, baselines, pins, finding evidence) and runs still going; all: true drops that "
+    "protection. older_than_hours keeps newer runs",
+    {"game": GAME, "dry_run": B, "all": B, "older_than_hours": {"type": "number"}},
+)
+def clean_runs(a):
+    return post("/api/v2/runs/clean", {k: a[k] for k in ("game", "dry_run", "all", "older_than_hours") if k in a})
+
+
+@tool(
+    "remove_case",
+    "delete a case with its questions, findings and experiments (their runs stay; clean_runs removes them)",
+    {"case": I},
+    ["case"],
+)
+def remove_case(a):
+    return post("/api/v2/cases/%d/remove" % a["case"], {})
+
+
+@tool(
+    "remove_item",
+    "delete one finding, question, note, pin or experiment by id",
+    {"kind": {"type": "string", "enum": ["findings", "questions", "notes", "pins", "experiments"]}, "id": I},
+    ["kind", "id"],
+)
+def remove_item(a):
+    return post("/api/v2/%s/%d/remove" % (a["kind"], a["id"]), {})
+
+
+@tool(
+    "clear",
+    "empty one of a game's lists: activity, messages, notes, labels or pins",
+    {"game": GAME, "what": {"type": "string", "enum": ["activity", "messages", "notes", "labels", "pins"]}},
+    ["game", "what"],
+)
+def clear(a):
+    return post("/api/v2/clear/" + a["what"], {"game": a["game"]})
+
+
+@tool(
     "start_run",
     "run a script in the emulator. returns the run id at once; use wait_run for the result. prefer run_experiment "
     "inside a case, so the person sees what was tried",
     {
         "game": GAME,
-        "script": {"type": "string", "description": "dump:<n> or mine:<file>"},
+        "script": {"type": "string", "description": "dump:<n>, mine:<file> or chain:<name>"},
         "settings": SETTINGS,
         "force": {"type": "object"},
         "watch": {"type": "array", "items": S},
@@ -769,7 +856,7 @@ def get_case(a):
     "start an investigation of a script. runs it once and makes that run the baseline",
     {
         "game": GAME,
-        "script": {"type": "string", "description": "dump:<n> or mine:<file>"},
+        "script": {"type": "string", "description": "dump:<n>, mine:<file> or chain:<name>"},
         "title": S,
         "goal": S,
         "settings": SETTINGS,
@@ -1015,7 +1102,7 @@ def main():
                 {
                     "protocolVersion": asked if asked in PROTOCOLS else PROTOCOLS[0],
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "emulator", "version": "0.1"},
+                    "serverInfo": {"name": "roblox-client-emulator", "version": "0.1"},
                     "instructions": "work on the emulator's cases with the person using the dashboard page. start "
                     "from list_cases / get_case; try ideas with run_experiment so they are kept; record what the "
                     "evidence shows with add_finding; read query_events with a filter instead of whole runs; check "

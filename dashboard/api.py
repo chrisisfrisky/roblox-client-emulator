@@ -3,6 +3,7 @@ import re
 import threading
 import time
 from pathlib import Path
+from urllib.parse import unquote
 
 import compare as comparing
 import story
@@ -547,6 +548,65 @@ class Api:
         self.ws.set_experiment_run(experiment_id, run_id)
         return self.ws.experiment(experiment_id)
 
+    def run_game(self, run_id):
+        try:
+            return self.config(run_id).get("game")
+        except (NotFound, ValueError):
+            return None
+
+    def forget_run(self, run_id):
+        removed = self.s.remove_run(run_id)
+        self.summaries.pop(run_id, None)
+        self.configs.pop(run_id, None)
+
+        return removed
+
+    def clean_runs(self, body, author):
+        game = body.get("game")
+        keep = set() if body.get("all") else self.ws.run_refs()
+        hours = body.get("older_than_hours")
+        cutoff = time.time() - float(hours) * 3600 if hours else None
+        alive = set(self.s.alive_runs())
+        picked, kept = [], []
+
+        if self.s.RUNS.is_dir():
+            for folder in sorted(self.s.RUNS.iterdir()):
+                if not self.s.RUN_ID.match(folder.name):
+                    continue
+
+                config = {}
+
+                try:
+                    config = self.config(folder.name)
+                except (NotFound, ValueError):
+                    pass
+
+                if game and config.get("game") != game:
+                    continue
+
+                held = folder.name in keep or config.get("replay_of") in keep or folder.name in alive
+
+                if held or cutoff and folder.stat().st_mtime > cutoff:
+                    kept.append(folder.name)
+                else:
+                    picked.append(folder.name)
+
+        if body.get("dry_run", True):
+            return {"would_remove": picked, "kept": kept}
+
+        removed, failed = [], {}
+
+        for run_id in picked:
+            try:
+                self.forget_run(run_id)
+                removed.append(run_id)
+            except ValueError as e:
+                failed[run_id] = str(e)
+
+        self.ws.log(game, author, "remove", "cleaned %d runs, kept %d" % (len(removed), len(kept)))
+
+        return {"removed": removed, "kept": kept, "failed": failed}
+
     def game(self, game):
         if game not in self.s.games():
             raise ValueError("no such game")
@@ -577,6 +637,23 @@ class Api:
                 dict(item, ref=ref, case=cases.get(ref), last=run and {"id": run["id"], "verdict": run["verdict"]})
             )
 
+        for item in self.s.chain_list(game):
+            ref = "chain:" + item["name"]
+            run = last.get(ref)
+
+            out.append(
+                {
+                    "ref": ref,
+                    "path": "chains." + item["name"],
+                    "kind": "Chain",
+                    "title": item["title"],
+                    "error": item.get("error"),
+                    "protected": False,
+                    "case": cases.get(ref),
+                    "last": run and {"id": run["id"], "verdict": run["verdict"]},
+                }
+            )
+
         for name in self.s.mine():
             ref = "mine:" + name
             run = last.get(ref)
@@ -595,7 +672,7 @@ class Api:
         return out
 
     def handle(self, method, path, query, body, author):
-        parts = [p for p in path.split("/") if p][2:]
+        parts = [unquote(p) for p in path.split("/") if p][2:]
         q = query.get
 
         if not parts:
@@ -620,6 +697,15 @@ class Api:
                     "added": self.s.project(q("game"))["add"],
                     "classes": self.s.CLASSES,
                 }
+
+            if parts == ["chains"]:
+                return {"chains": self.s.chain_list(self.game(q("game")))}
+
+            if parts == ["files"]:
+                return {"files": self.s.game_files(self.game(q("game")))}
+
+            if head == "chains" and len(parts) == 2:
+                return self.s.chain_get(self.game(q("game")), parts[1])
 
             if parts == ["cases"]:
                 return {"cases": self.ws.cases(self.game(q("game")))}
@@ -684,6 +770,36 @@ class Api:
         elif method == "POST":
             if parts == ["runs"]:
                 return {"id": self.start_run(body, author)}
+
+            if parts == ["runs", "clean"]:
+                return self.clean_runs(body, author)
+
+            if head == "runs" and len(parts) == 3 and parts[2] == "remove":
+                game = self.run_game(parts[1])
+                removed = self.forget_run(parts[1])
+                self.ws.log(game, author, "remove", "removed run %s" % parts[1])
+
+                return {"removed": removed}
+
+            if head == "cases" and len(parts) == 3 and parts[2] == "remove":
+                return {"removed": self.ws.remove_case(int(parts[1]), author)}
+
+            if head == "clear" and len(parts) == 2:
+                return {"removed": self.ws.clear(parts[1], self.game(body.get("game")), author)}
+
+            if head == "chains" and len(parts) == 2:
+                game = self.game(body.get("game"))
+                saved = self.s.chain_save(game, parts[1], body.get("chain"))
+                self.ws.log(game, author, "chain", "saved chain %s" % parts[1], "chain:" + parts[1])
+
+                return saved
+
+            if head == "chains" and len(parts) == 3 and parts[2] == "remove":
+                game = self.game(body.get("game"))
+                removed = self.s.chain_remove(game, parts[1])
+                self.ws.log(game, author, "chain", "removed chain %s" % parts[1], "chain:" + parts[1])
+
+                return {"removed": removed}
 
             if head == "runs" and len(parts) == 3 and parts[2] == "inspect":
                 return self.inspect(parts[1], body.get("seq"), author)
@@ -806,6 +922,9 @@ def finished(folder):
 
 
 def script_ref(config):
+    if config.get("chain"):
+        return "chain:" + config["chain"]
+
     return ("mine:" + config["mine"]) if config.get("mine") else ("dump:" + str(config.get("number")))
 
 
@@ -818,7 +937,10 @@ def parse_script(ref):
     if kind == "mine" and name:
         return {"mine": name}
 
-    raise ValueError("a script is dump:<number> or mine:<file name>")
+    if kind == "chain" and name:
+        return {"chain": name, "mine": None}
+
+    raise ValueError("a script is dump:<number>, mine:<file name> or chain:<name>")
 
 
 def clean_settings(settings):

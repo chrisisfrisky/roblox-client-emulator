@@ -529,7 +529,7 @@ export function scriptByRef(ref) {
     return state.scripts.find((s) => s.ref === ref);
 }
 
-export const KINDS = { LocalScript: "client", ModuleScript: "module", Script: "server" };
+export const KINDS = { LocalScript: "client", ModuleScript: "module", Script: "server", Chain: "chain" };
 
 export function redraw(container, ...children) {
     const typed = new Map();
