@@ -6,6 +6,14 @@ fake roblox, and shows what the script touched, what it tried to send and what i
 every behaviour of the fake is measured against roblox studio: error texts, datatype results, layout and physics
 numbers. so a script that fingerprints its environment gets the answers a real client would give.
 
+## what it can do
+
+an example of what has been run in it: a real game's obfuscated client anti-cheat, unmodified, booted in the order the
+game boots it, with the server's side scripted. its environment probes all pass, its scan loop runs and reports back
+like it would in a live server, and changing one thing at a time shows exactly which check fires. scripts can also
+run next to the game's in a logged, offline executor environment, which was enough to see what a popular admin script
+gets caught by, all without a live game, an account or the network.
+
 ## what is in here
 
     emulator/      the emulator: run.py, check.py, the fake roblox (rbx/), the c++ vm host (host/), checks and tests
