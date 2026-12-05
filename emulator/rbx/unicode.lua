@@ -59,10 +59,10 @@ return function(data)
 		end
 
 		if size > #s - at + 1 and rest then
-			error("End of string is invalid UTF-8", 0)
+			error("End of string is invalid UTF-8", 0)
 		end
 
-		error("String contains invalid UTF-8", 0)
+		error("String contains invalid UTF-8", 0)
 	end
 
 	local function nfd(s, padded)

@@ -103,9 +103,26 @@ return function(D, I, api, R)
 		return channel(color.R), channel(color.G), channel(color.B), clamped, alpha < 0 and clamped or alpha
 	end
 
-	local function combineName(value)
+	local function combineName(value, method, alpha)
+		if type(value) == "string" or type(value) == "number" then
+			for _, item in ipairs(D.Enum.ImageCombineType:GetEnumItems()) do
+				if item.Name == value or item.Value == value then
+					value = item
+					break
+				end
+			end
+		end
+
 		if typeof(value) ~= "EnumItem" then
 			plain("Unable to cast " .. I.arguments.castName(value) .. " to ImageCombineType")
+		end
+
+		if method and value.Value >= 8 then
+			plain("EditableImage:" .. method .. ": the requested Enum.ImageCombineType is not yet supported")
+		end
+
+		if typeof(alpha) == "EnumItem" and alpha.Name ~= "Default" then
+			plain("EditableImage:" .. method .. ": Enum.ImageAlphaType other than Default is not yet supported")
 		end
 
 		return value.Name
@@ -190,8 +207,8 @@ return function(D, I, api, R)
 
 	function body.DrawRectangle(image, ...)
 		required(5, ...)
-		local position, size, color, transparency, kind = ...
-		kind = combineName(kind)
+		local position, size, color, transparency, kind, alphaType = ...
+		kind = combineName(kind, "DrawRectangle", alphaType)
 		local r, g, b, a = paint(colorArgument(color), transparency)
 
 		if image.destroyed then
@@ -219,10 +236,10 @@ return function(D, I, api, R)
 
 	function body.DrawImage(image, ...)
 		required(1, ...)
-		local position, source, kind = ...
+		local position, source, kind, alphaType = ...
 		source = sourceOf(source, "DrawImage", "non nil")
 		required(3, ...)
-		kind = combineName(kind)
+		kind = combineName(kind, "DrawImage", alphaType)
 
 		if image.destroyed then
 			return
@@ -253,14 +270,14 @@ return function(D, I, api, R)
 
 	function body.DrawCircle(image, ...)
 		required(5, ...)
-		local center, radius, color, transparency, kind, mode = ...
+		local center, radius, color, transparency, kind, mode, alphaType = ...
 		radius = floor(radius + 0.5)
 
 		if not (radius > 0) then
 			plain("EditableImage:DrawCircle expects radius must be > 0")
 		end
 
-		kind = combineName(kind)
+		kind = combineName(kind, "DrawCircle", alphaType)
 		local r, g, b, a = paint(colorArgument(color), transparency)
 
 		if image.destroyed then
@@ -301,8 +318,8 @@ return function(D, I, api, R)
 
 	function body.DrawLine(image, ...)
 		required(5, ...)
-		local from, to, color, transparency, kind, mode = ...
-		kind = combineName(kind)
+		local from, to, color, transparency, kind, mode, alphaType = ...
+		kind = combineName(kind, "DrawLine", alphaType)
 		local r, g, b, a = paint(colorArgument(color), transparency)
 
 		if image.destroyed then
@@ -386,6 +403,10 @@ return function(D, I, api, R)
 		local position, scale, rotation, source, options = ...
 		source = sourceOf(source, "DrawImageTransformed", "non-nil")
 		options = type(options) == "table" and options or {}
+
+		if options.CombineType ~= nil then
+			combineName(options.CombineType, "DrawImageTransformed", options.AlphaBlendType)
+		end
 
 		if image.destroyed or scale.X == 0 or scale.Y == 0 then
 			return

@@ -7,6 +7,7 @@ import sys
 import threading
 import time
 from pathlib import Path
+from xml.etree import ElementTree
 
 import bridge
 import transpile
@@ -379,6 +380,60 @@ def fonts():
     return chr(10).join(out)
 
 
+def pose_table(item, out):
+    for pose in item.findall("Item[@class='Pose']"):
+        props = pose.find("Properties")
+        frame = props.find("CoordinateFrame[@name='CFrame']")
+        keys = ("X", "Y", "Z", "R00", "R01", "R02", "R10", "R11", "R12", "R20", "R21", "R22")
+        cf = ", ".join(repr(float(frame.findtext(k))) for k in keys)
+
+        out.append(
+            "[%s] = { cf = { %s }, weight = %r, style = %d }"
+            % (
+                quote(props.findtext("string[@name='Name']")),
+                cf,
+                float(props.findtext("float[@name='Weight']", "1")),
+                int(props.findtext("token[@name='EasingStyle']", "0")),
+            )
+        )
+
+        pose_table(pose, out)
+
+
+def clips(folder):
+    lines = ["R.clips = R.clips or {}"]
+
+    for path in sorted(folder.glob("*.rbxmx")):
+        sequence = ElementTree.parse(path).getroot().find("Item[@class='KeyframeSequence']")
+
+        if sequence is None or not path.stem.isdigit():
+            continue
+
+        frames = []
+
+        for keyframe in sequence.findall("Item[@class='Keyframe']"):
+            props = keyframe.find("Properties")
+            poses = []
+            pose_table(keyframe, poses)
+            at = float(props.findtext("float[@name='Time']"))
+            name = quote(props.findtext("string[@name='Name']"))
+            frames.append((at, "{ time = %r, name = %s, poses = { %s } }" % (at, name, ", ".join(poses))))
+
+        props = sequence.find("Properties")
+
+        lines.append(
+            "R.clips[%s] = { loop = %s, priority = %d, keyframes = { %s } }"
+            % (
+                quote(path.stem),
+                props.findtext("bool[@name='Loop']", "false"),
+                int(props.findtext("token[@name='Priority']", "2")),
+                ", ".join(text for _, text in sorted(frames)),
+            )
+        )
+
+    return lines
+
+
 def modules():
     cache = HERE / "_work" / "api.lua"
 
@@ -481,6 +536,7 @@ def main():
     )
 
     parser.add_argument("--setup", default=None, help="lua file run before the script, sees R")
+    parser.add_argument("--animations", default=None, help="folder of <asset id>.rbxmx clips animation ids load")
     parser.add_argument("--seconds", type=float, default=60, help="virtual seconds of frames after main")
     parser.add_argument("--steps", type=float, default=3e8, help="loop back edge and call budget")
     parser.add_argument("--no-physics", action="store_true", help="nothing falls or moves by itself")
@@ -603,6 +659,9 @@ def main():
             location = where
         else:
             setup.append("R.module(%s, %s, %s)" % (quote(kind), quote(where), quote(str(compiled))))
+
+    if args.animations:
+        setup.extend(clips(Path(args.animations)))
 
     if args.setup:
         setup.append("do\n" + Path(args.setup).read_text(encoding="utf-8") + "\nend")

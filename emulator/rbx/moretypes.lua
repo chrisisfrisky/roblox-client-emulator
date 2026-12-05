@@ -111,6 +111,26 @@ return function(D, tables)
 		return brick(best)
 	end
 
+	local function byte(v)
+		return math.floor(f32(v * 255))
+	end
+
+	function D.shownBrick(r, g, b)
+		r, g, b = byte(r), byte(g), byte(b)
+		local best, distance = 194, math.huge
+
+		for _, number in ipairs(numbers) do
+			local e = bricks[number]
+			local d = math.abs(r - byte(e.r)) + math.abs(g - byte(e.g)) + math.abs(b - byte(e.b))
+
+			if d < distance then
+				best, distance = number, d
+			end
+		end
+
+		return brick(best)
+	end
+
 	D.nearestBrick = nearest
 	D.brick = brick
 
@@ -683,6 +703,10 @@ return function(D, tables)
 				plain("Invalid type '" .. tostring(value.EnumType) .. "' for enum 'Font'")
 			end
 
+			if typeof(value) == "EnumItem" and value.Name == "Unknown" then
+				error("Enum.Font.Unknown can't be passed to Font.fromEnum", 0)
+			end
+
 			if not row then
 				plain("Invalid value for enum 'Font'")
 			end
@@ -1072,6 +1096,22 @@ return function(D, tables)
 
 			local first = rest:sub(1, 1)
 
+			if rest:match("^[Zz]%s") then
+				rest = ""
+			end
+
+			rest = rest:gsub("^ ,", ",")
+
+			if rest:match("^,%s") or rest:match("^%-[^%d%s]") then
+				return nil
+			end
+
+			rest = rest:gsub("^,[^%d%s](%d)", ",%1")
+
+			if rest:match("^:%d%d:%d%d$") then
+				rest = ""
+			end
+
 			if
 				separator == ":"
 					and (first == ";" or rest:match("^[: ]%d%d%d") or rest:match("^ %d") or rest:match("^:%d%d?%D"))
@@ -1100,18 +1140,25 @@ return function(D, tables)
 
 				local minutes, after = tail:match("^[:%-]?(%d?%d?)(.*)$")
 
+				local seconds, beyond = after:match("^[:%-](%d%d?)(.*)$")
+
+				if seconds then
+					after = beyond
+				end
+
 				if after ~= "" and not after:match("^[%s:]") or tail:match("^%d") then
 					return nil
 				end
 
 				local total = tonumber(hours) * 60 + (tonumber(minutes) or 0)
 				total = sign == "+" and total or -total
+				local extra = (tonumber(seconds) or 0) * (sign == "+" and 1 or -1)
 
 				if total > 840 or total < -720 then
 					return nil
 				end
 
-				shift = total * 60
+				shift = total * 60 + extra
 			end
 		end
 
@@ -1221,6 +1268,10 @@ return function(D, tables)
 				error("\1invalid argument #1 to 'fromObject' (Object expected, got " .. typeof(object) .. ")", 0)
 			end
 
+			if object == nil then
+				error("Expected Object, got nil.", 0)
+			end
+
 			return content("Object", nil, object)
 		end, "fromObject"),
 		fromAssetId = c(function(...)
@@ -1233,6 +1284,10 @@ return function(D, tables)
 
 			if not id then
 				error("\1invalid argument #1 to 'fromAssetId' (number expected, got " .. typeof(given) .. ")", 0)
+			end
+
+			if id ~= id or math.abs(id) == math.huge then
+				error("Invalid id. Expected a finite value.", 0)
 			end
 
 			local whole = id < 0 and math.ceil(id - 0.5) or math.floor(id + 0.5)
@@ -1262,7 +1317,25 @@ return function(D, tables)
 				RightTangent = field("RightTangent"),
 			},
 			string = function(d)
-				return typeName
+				if typeName ~= "FloatCurveKey" then
+					return string.format(
+						"{%s, %s, %s, %s, %s}",
+						d.Interpolation.Name,
+						tostring(d.Time),
+						tostring(d.Value),
+						tostring(d.LeftTangent or 0),
+						tostring(d.RightTangent or 0)
+					)
+				end
+
+				return string.format(
+					"{%s, %s, %s, %s, %s}",
+					d.Interpolation.Name,
+					tostring(d.Time),
+					tostring(d.Value),
+					tostring(d.LeftTangent),
+					tostring(d.RightTangent)
+				)
 			end,
 		})
 
@@ -1916,6 +1989,8 @@ return function(D, tables)
 
 	D.markShared = mark
 
+	local tableCount = 0
+
 	local function sharedTable(content, from)
 		local meta = { __type = "SharedTable", __metatable = "The metatable is locked" }
 		local made = host.userdata(meta)
@@ -1926,7 +2001,13 @@ return function(D, tables)
 		end
 
 		meta.__index = function(_, key)
-			return content[key]
+			local value = content[key]
+
+			if typeof(value) == "InstanceHandle" then
+				return D.instanceHandle(D.handleTarget(value))
+			end
+
+			return value
 		end
 
 		meta.__newindex = function(_, key, value)
@@ -1938,6 +2019,10 @@ return function(D, tables)
 				end
 
 				value = inner
+			end
+
+			if typeof(value) == "User" then
+				error("Users can not be stored in a SharedTable", 0)
 			end
 
 			mark(value)
@@ -1963,8 +2048,11 @@ return function(D, tables)
 			end
 		end
 
+		tableCount += 1
+		local address = string.format("SharedTable: 0x%016x", 0x1f3a2c40 + tableCount * 64)
+
 		meta.__tostring = function()
-			return "SharedTable"
+			return address
 		end
 
 		shared[made] = content

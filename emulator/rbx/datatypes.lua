@@ -184,6 +184,13 @@ local function kind(name, spec)
 	D.methodTables[name] = methods
 	local props = spec.props or {}
 	local meta = { __type = name, __metatable = LOCKED, __namecall = host.namecall }
+
+	if name == "CFrame" or name == "Vector2" then
+		meta.__notmethod = function(_, key)
+			error(key .. " is not a valid member of " .. name, 0)
+		end
+	end
+
 	local quoted = (spec.quoted or QUOTED[name]) and "'" or ""
 
 	meta.__index = function(self, key)
@@ -445,6 +452,9 @@ host.vectormeta(seal({
 	__type = "Vector3",
 	__metatable = LOCKED,
 	__namecall = host.namecall,
+	__notmethod = function(_, name)
+		error(name .. " is not a valid member of Vector3", 0)
+	end,
 	__index = function(v, key)
 		if type(key) ~= "string" then
 			error("\1invalid argument #2 (string expected, got " .. typeof(key) .. ")", 0)
@@ -463,6 +473,10 @@ host.vectormeta(seal({
 		elseif key == "Magnitude" or key == "magnitude" then
 			return vmag(v)
 		elseif key == "Unit" or key == "unit" then
+			if vmag(v) == 0 then
+				return v3(v.x / 0, v.y / 0, v.z / 0)
+			end
+
 			return vunit(v)
 		end
 
@@ -957,7 +971,7 @@ end
 D.color = color
 
 local function fromHSV(h, s, v)
-	h, s, v = f32(h), f32(s), f32(v)
+	h, s, v = math.clamp(f32(h), 0, 1), f32(s), f32(v)
 
 	if s == 0 then
 		return color(v, v, v)
@@ -1050,8 +1064,12 @@ local function quatToMatrix(x, y, z, w)
 	x, y, z, w = f32(x), f32(y), f32(z), f32(w)
 	local n = f32(f32(f32(x * x) + f32(y * y)) + f32(f32(z * z) + f32(w * w)))
 
-	if n == 0 then
+	if x == 0 and y == 0 and z == 0 and w == 0 then
 		return table.clone(IDENTITY)
+	end
+
+	if n < 1.1754943508222875e-38 then
+		n = 0
 	end
 
 	local inv = f32(1 / f32(math.sqrt(n)))
@@ -1585,7 +1603,9 @@ local makeCFrame = kind("CFrame", {
 				local own, other = d.p[axis], e.p[axis]
 				local tolerance = f32(eps * f32(math.abs(own) + 1))
 
-				if not (f32(math.abs(f32(own - other))) <= tolerance) then
+				local apart = f32(math.abs(f32(own - other)))
+
+				if own ~= other and not (apart <= tolerance and apart < math.huge) then
 					return false
 				end
 			end
@@ -3432,6 +3452,10 @@ local function constructorRules()
 	local function stamp(key, count)
 		rule("DateTime", key, function(make, n, args)
 			for i = math.min(n, count), 1, -1 do
+				if key == "fromUnixTimestamp" and type(args[i]) == "string" then
+					args[i] = tonumber(args[i]) or args[i]
+				end
+
 				if type(args[i]) ~= "number" then
 					bad(i, key, "number", args[i])
 				end

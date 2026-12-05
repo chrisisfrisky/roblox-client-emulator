@@ -441,6 +441,10 @@ return function(D, I, base)
 			and a ~= "Attributes"
 			and a ~= "HistoryId"
 		then
+			if a == "value" and tostring(node.info.defaultName) == "Value" then
+				plain("value is not a scriptable property.")
+			end
+
 			plain(tostring(a) .. " is not a valid property name.")
 		end
 	end)

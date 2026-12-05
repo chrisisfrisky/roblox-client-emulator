@@ -359,14 +359,25 @@ return function(D, I, api, R)
 			local entry = blank(fields.Key, kept(fields.Source), fields.Context)
 			entry.Example = example or ""
 
-			for key, text in pairs(values) do
+			local ordered = {}
+
+			for key in pairs(values) do
+				ordered[#ordered + 1] = key
+			end
+
+			table.sort(ordered, function(a, b)
+				return tostring(a) < tostring(b)
+			end)
+
+			for _, key in ipairs(ordered) do
+				local text = values[key]
 				local locale = I.keyName(key)
 
 				if type(text) ~= "string" then
 					plain(at .. ' "' .. locale .. '" was not a string.')
 				end
 
-				if locale ~= "" then
+				if locale ~= "" and entry.Values[normal(locale)] == nil then
 					entry.Values[normal(locale)] = kept(text)
 				end
 			end
@@ -826,7 +837,7 @@ return function(D, I, api, R)
 	local function translation(entry, locale)
 		local function found(name)
 			local text = name and entry.Values[name]
-			return text ~= "" and text or nil
+			return (text ~= "" or entry.Source == "") and text or nil
 		end
 
 		local mine = language(locale)
@@ -1107,12 +1118,16 @@ return function(D, I, api, R)
 
 			if n ~= n then
 				plain("Format type hex/HEX received nan parameter\n")
-			elseif n >= 2 ^ 64 + 1 or n < -2 ^ 63 then
+			elseif n > 2 ^ 64 or n < -2 ^ 63 then
 				plain(
 					"Number out of range for hex/HEX format ("
 						.. (math.abs(n) == math.huge and fixed(n, 2) or string.format("%.6f", n))
 						.. ")\n"
 				)
+			end
+
+			if n == 2 ^ 64 then
+				n = -2 ^ 63
 			end
 
 			return string.format(spec == "hex" and "%x" or "%X", n >= 0 and math.floor(n) or math.ceil(n))

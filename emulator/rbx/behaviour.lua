@@ -72,6 +72,10 @@ return function(D, I, api, R)
 		I.store(self, "Enabled", not value)
 	end)
 
+	derive("Terrain", "Locked", function()
+		return true
+	end)
+
 	derive("Terrain", "ExtentsSize", function(self)
 		return raw(self, "Size")
 	end)
@@ -125,7 +129,7 @@ return function(D, I, api, R)
 
 	derive("BasePart", "BrickColor", function(self)
 		local found = color(self)
-		return D.nearestBrick(found.R, found.G, found.B)
+		return D.shownBrick(found.R, found.G, found.B)
 	end, function(self, _, value)
 		if color(self) == value.Color then
 			return
@@ -232,7 +236,13 @@ return function(D, I, api, R)
 	end
 
 	local function byte(x)
-		return math.floor(f32(x * 255)) % 256 / 255
+		local v = f32(x * 255)
+
+		if not (v > -math.huge and v < math.huge) then
+			return 0
+		end
+
+		return (v < 0 and math.ceil(v) or math.floor(v)) % 256 / 255
 	end
 
 	derive("BasePart", "Color", function(self)
@@ -678,7 +688,10 @@ return function(D, I, api, R)
 		if
 			type(value) == "number"
 			or type(value) == "boolean"
-			or (type(value) == "string" and string.match(value, "^%s*[%+%-]?%.?%d"))
+			or (type(value) == "string" and (string.match(value, "^%s*[%+%-]?%.?%d") or string.match(
+				value:lower(),
+				"^%s*[%+%-]?nan"
+			) or string.match(value:lower(), "^%s*[%+%-]?inf")))
 		then
 			return
 		end
@@ -726,7 +739,7 @@ return function(D, I, api, R)
 		seen[value] = true
 
 		for key, inner in pairs(value) do
-			if type(key) ~= "string" and type(key) ~= "number" and typeof(key) ~= "Instance" then
+			if type(key) == "boolean" or type(key) == "thread" then
 				plain("Invalid table key type used")
 			end
 
@@ -774,7 +787,19 @@ return function(D, I, api, R)
 						and type(price) ~= "boolean"
 						and (not wrong or tostring(key) < wrong)
 					then
-						wrong = tostring(key)
+						local kind = typeof(key)
+
+						if kind == "number" then
+							wrong = string.format("%d", key)
+						elseif kind == "Vector3" then
+							wrong = "<Vector3> (" .. tostring(key) .. ")"
+						elseif kind == "EnumItem" then
+							wrong = "<token> (" .. tostring(key) .. ")"
+						elseif kind == "Instance" then
+							wrong = "<Instance> (" .. key:GetFullName() .. ")"
+						else
+							wrong = tostring(key)
+						end
 					end
 				end
 
@@ -882,7 +907,8 @@ return function(D, I, api, R)
 		end
 
 		if
-			type(index) == "string" and not string.match(index, "^%s*%-?%d+%s*$")
+			type(index) == "string"
+				and (not string.match(index, "^%s*%-?%d+%s*$") or math.abs(tonumber(index)) >= 2 ^ 31)
 			or typeof(index) ~= "string" and type(index) ~= "number" and type(index) ~= "boolean"
 		then
 			plain("Unable to cast " .. I.arguments.castName(index) .. " to int")
@@ -973,6 +999,10 @@ return function(D, I, api, R)
 
 	asked("GetUserThumbnailAsync", function(id, _, size)
 		local w, h = tostring(size):match("(%d+)x(%d+)$")
+
+		if id == -2 ^ 63 then
+			id = "-9223372036854775808"
+		end
 
 		return "rbxthumb://type=AvatarHeadShot&id=" .. tostring(id) .. "&w=" .. (w or "420") .. "&h=" .. (h or "420"),
 			true,
@@ -1661,8 +1691,147 @@ return function(D, I, api, R)
 		return I.create("HumanoidDescription")
 	end
 
-	function methods.GetAccessories(self)
+	do
+	local rigidFields = {
+		Hat = "HatAccessory",
+		Hair = "HairAccessory",
+		Face = "FaceAccessory",
+		Neck = "NeckAccessory",
+		Shoulder = "ShouldersAccessory",
+		Front = "FrontAccessory",
+		Back = "BackAccessory",
+		Waist = "WaistAccessory",
+	}
+	local layeredTypes = {
+		Pants = true,
+		Shirt = true,
+		Jacket = true,
+		Sweater = true,
+		Shorts = true,
+		LeftShoe = true,
+		RightShoe = true,
+		DressSkirt = true,
+		TShirt = true,
+	}
+	local fieldTypes, worn, filling = {}, setmetatable({}, { __mode = "k" }), false
+
+	for kind, field in pairs(rigidFields) do
+		fieldTypes[field] = kind
+	end
+
+	table.insert(I.onChanged, function(instance, key)
+		local kind = fieldTypes[key]
+
+		if filling or not kind or nodes[instance].ClassName ~= "HumanoidDescription" then
+			return
+		end
+
+		local wanted, order = {}, {}
+
+		for piece in tostring(raw(instance, key) or ""):gmatch("[^,]+") do
+			local id = tonumber(piece)
+
+			if id and id ~= 0 then
+				wanted[id] = true
+				order[#order + 1] = id
+			end
+		end
+
+		local list, kept = {}, {}
+
+		for _, entry in ipairs(worn[instance] or {}) do
+			if entry.layered or entry.kind ~= kind then
+				list[#list + 1] = entry
+			elseif wanted[entry.id] then
+				list[#list + 1] = entry
+				kept[entry.id] = true
+			end
+		end
+
+		for _, id in ipairs(order) do
+			if not kept[id] then
+				list[#list + 1] = { kind = kind, id = id }
+			end
+		end
+
+		worn[instance] = list
+	end)
+
+	function methods.SetAccessories(self, given, includeRigid)
+		local list = {}
+
+		if not includeRigid then
+			for _, entry in ipairs(worn[self] or {}) do
+				if not entry.layered then
+					list[#list + 1] = entry
+				end
+			end
+		end
+
+		for _, item in ipairs(given) do
+			if type(item) ~= "table" or type(item.AssetId) ~= "number" or typeof(item.AccessoryType) ~= "EnumItem" then
+				continue
+			end
+
+			local kind = item.AccessoryType.Name
+			local layered = item.Order ~= nil
+			local fits = layered and (layeredTypes[kind] or rigidFields[kind])
+				or not layered and rigidFields[kind] and item.IsLayered ~= true and includeRigid
+
+			if fits then
+				list[#list + 1] = {
+					kind = kind,
+					id = math.floor(item.AssetId + 0.5),
+					layered = layered,
+					order = item.Order,
+					puffiness = item.Puffiness,
+					position = item.Position,
+					rotation = item.Rotation,
+					scale = item.Scale,
+				}
+			end
+		end
+
+		worn[self] = list
+		filling = true
+
+		for kind, field in pairs(rigidFields) do
+			local ids = {}
+
+			for _, entry in ipairs(list) do
+				if entry.kind == kind and not entry.layered then
+					ids[#ids + 1] = tostring(entry.id)
+				end
+			end
+
+			self[field] = table.concat(ids, ",")
+		end
+
+		filling = false
+	end
+
+	function methods.GetAccessories(self, includeRigid)
 		local out = {}
+
+		if nodes[self].ClassName == "HumanoidDescription" then
+			for _, entry in ipairs(worn[self] or {}) do
+				if entry.layered or includeRigid then
+					out[#out + 1] = {
+						AccessoryType = D.enum("AccessoryType", entry.kind),
+						AssetId = entry.id,
+						IsLayered = entry.layered == true,
+						Order = entry.layered and entry.order or nil,
+						Puffiness = entry.layered and (entry.puffiness or 1) or nil,
+						Position = entry.position or v3(0, 0, 0),
+						Rotation = entry.rotation or v3(0, 0, 0),
+						Scale = entry.scale or v3(1, 1, 1),
+					}
+				end
+			end
+
+			return out
+		end
+
 		local character = nodes[self].Parent
 
 		for _, child in ipairs(character and nodes[character].children or {}) do
@@ -1672,6 +1841,7 @@ return function(D, I, api, R)
 		end
 
 		return out
+	end
 	end
 
 	do
@@ -2973,23 +3143,22 @@ return function(D, I, api, R)
 
 	local function bounds(list, rotation)
 		local low, high = { math.huge, math.huge, math.huge }, { -math.huge, -math.huge, -math.huge }
+		local back = rotation:Inverse()
 
 		for _, part in ipairs(list) do
-			local cf, size = frameOf(part), raw(part, "Size")
+			local rel, size = back * frameOf(part), raw(part, "Size")
+			local x, y, z, r00, r01, r02, r10, r11, r12, r20, r21, r22 = rel:GetComponents()
+			local hx, hy, hz = f32(size.X * 0.5), f32(size.Y * 0.5), f32(size.Z * 0.5)
+			local center = { x, y, z }
+			local rows = { { r00, r01, r02 }, { r10, r11, r12 }, { r20, r21, r22 } }
 
-			for sx = -1, 1, 2 do
-				for sy = -1, 1, 2 do
-					for sz = -1, 1, 2 do
-						local corner = rotation:PointToObjectSpace(
-							cf:PointToWorldSpace(v3(sx * size.X / 2, sy * size.Y / 2, sz * size.Z / 2))
-						)
-
-						for i, value in ipairs({ corner.X, corner.Y, corner.Z }) do
-							low[i] = math.min(low[i], value)
-							high[i] = math.max(high[i], value)
-						end
-					end
-				end
+			for i = 1, 3 do
+				local row = rows[i]
+				local half = f32(
+					f32(f32(math.abs(row[1]) * hx) + f32(math.abs(row[2]) * hy)) + f32(math.abs(row[3]) * hz)
+				)
+				low[i] = math.min(low[i], f32(center[i] - half))
+				high[i] = math.max(high[i], f32(center[i] + half))
 			end
 		end
 
@@ -2997,8 +3166,13 @@ return function(D, I, api, R)
 			return D.CFrame.new(), v3(0, 0, 0)
 		end
 
-		local center = v3((low[1] + high[1]) / 2, (low[2] + high[2]) / 2, (low[3] + high[3]) / 2)
-		return rotation + rotation:PointToWorldSpace(center), v3(high[1] - low[1], high[2] - low[2], high[3] - low[3])
+		local center = v3(
+			f32(f32(low[1] + high[1]) * 0.5),
+			f32(f32(low[2] + high[2]) * 0.5),
+			f32(f32(low[3] + high[3]) * 0.5)
+		)
+		return rotation + rotation:PointToWorldSpace(center),
+			v3(f32(high[1] - low[1]), f32(high[2] - low[2]), f32(high[3] - low[3]))
 	end
 
 	local function primary(self)
@@ -3130,7 +3304,7 @@ return function(D, I, api, R)
 			)
 		end
 
-		methods.PivotTo(self, target * pivot(self):Inverse() * pivot(self))
+		methods.PivotTo(self, target * frameOf(primary(self)):Inverse() * pivot(self))
 	end
 
 	function methods.GetPrimaryPartCFrame(self)
@@ -3490,11 +3664,25 @@ return function(D, I, api, R)
 		return not listed
 	end
 
-	local function queryable(params)
+	local function ownRoot(part)
+		local above = nodes[part].Parent
+
+		while above and not nodes[above].info.isa.WorldRoot do
+			above = nodes[above].Parent
+		end
+
+		return above
+	end
+
+	local function queryable(params, world)
 		local out = {}
 
-		for _, part in ipairs(parts(I.service("Workspace"))) do
-			if nodes[part].ClassName ~= "Terrain" and allowed(part, params) then
+		if typeof(world) ~= "Instance" or not nodes[world].info.isa.WorldRoot then
+			world = I.service("Workspace")
+		end
+
+		for _, part in ipairs(parts(world)) do
+			if nodes[part].ClassName ~= "Terrain" and ownRoot(part) == world and allowed(part, params) then
 				out[#out + 1] = part
 			end
 		end
@@ -3502,7 +3690,7 @@ return function(D, I, api, R)
 		return out
 	end
 
-	function methods.Raycast(_, origin, direction, params)
+	function methods.Raycast(world, origin, direction, params)
 		emit("Raycast")
 
 		if direction.X ^ 2 + direction.Y ^ 2 + direction.Z ^ 2 > 3.4028235e38 then
@@ -3510,11 +3698,13 @@ return function(D, I, api, R)
 		end
 
 		local best, distance, normal
+		local length = direction.Magnitude
+		local cut = length > 15000 and 15000 / length
 
-		for _, part in ipairs(queryable(params)) do
+		for _, part in ipairs(queryable(params, world)) do
 			local t, face = hitBox(part, origin, direction)
 
-			if t and (not distance or t < distance) then
+			if t and (not cut or t < cut) and (not distance or t < distance) then
 				best, distance, normal = part, t, face
 			end
 		end
@@ -4404,7 +4594,7 @@ return function(D, I, api, R)
 		return result
 	end
 
-	function methods.Spherecast(_, origin, radius, direction, params)
+	function methods.Spherecast(world, origin, radius, direction, params)
 		emit("Spherecast")
 
 		if type(radius) == "boolean" then
@@ -4437,7 +4627,7 @@ return function(D, I, api, R)
 
 		local best, bestT, contact, normal
 
-		for _, part in ipairs(queryable(params)) do
+		for _, part in ipairs(queryable(params, world)) do
 			local t, at, n = sphereHit(part, origin, radius, direction)
 
 			if t and (not bestT or t < bestT) then
@@ -4448,7 +4638,7 @@ return function(D, I, api, R)
 		return best and castResult(best, contact, normal, direction.Magnitude * bestT) or nil
 	end
 
-	function methods.Blockcast(_, frame, size, direction, params)
+	function methods.Blockcast(world, frame, size, direction, params)
 		emit("Blockcast")
 		checkSize(size)
 		checkSide(size)
@@ -4466,7 +4656,7 @@ return function(D, I, api, R)
 
 		local best, bestT, contact, normal
 
-		for _, part in ipairs(queryable(params)) do
+		for _, part in ipairs(queryable(params, world)) do
 			local t, at, n = blockHit(part, frame, size, direction)
 
 			if t and (not bestT or t < bestT) then
@@ -4753,7 +4943,15 @@ return function(D, I, api, R)
 		return out
 	end
 
-	function methods.GetPartBoundsInBox(_, ...)
+	local function withinClamp(part, x, y, z)
+		local s = solidOf(part, "Block")
+
+		return math.abs(s[1] - x) <= 7500 + s.ex
+			and math.abs(s[2] - y) <= 7500 + s.ey
+			and math.abs(s[3] - z) <= 7500 + s.ez
+	end
+
+	function methods.GetPartBoundsInBox(world, ...)
 		local cf, size, params = forward({ "CFrame", "Vector3", "OverlapParams?" }, ...)
 		local out = {}
 		local x, y, z, r00, r01, r02, r10, r11, r12, r20, r21, r22 = cf:GetComponents()
@@ -4778,8 +4976,8 @@ return function(D, I, api, R)
 
 		local query = solid(cf, size, "Block")
 
-		for _, part in ipairs(queryable(params)) do
-			if meet(query, solidOf(part, "Block")) then
+		for _, part in ipairs(queryable(params, world)) do
+			if meet(query, solidOf(part, "Block")) and withinClamp(part, x, y, z) then
 				out[#out + 1] = part
 			end
 		end
@@ -4787,7 +4985,7 @@ return function(D, I, api, R)
 		return capped(out, params)
 	end
 
-	function methods.GetPartBoundsInRadius(_, ...)
+	function methods.GetPartBoundsInRadius(world, ...)
 		local center, radius, params = forward({ "Vector3", "float", "OverlapParams?" }, ...)
 		local out = {}
 
@@ -4801,7 +4999,7 @@ return function(D, I, api, R)
 			return out
 		end
 
-		for _, part in ipairs(queryable(params)) do
+		for _, part in ipairs(queryable(params, world)) do
 			local cf, size = frameOf(part), raw(part, "Size")
 			local p = cf:PointToObjectSpace(center)
 
@@ -4811,7 +5009,7 @@ return function(D, I, api, R)
 				math.max(math.abs(p.Z) - size.Z / 2, 0)
 			)
 
-			if d.Magnitude <= radius then
+			if d.Magnitude <= radius and withinClamp(part, center.X, center.Y, center.Z) then
 				out[#out + 1] = part
 			end
 		end
@@ -4819,7 +5017,7 @@ return function(D, I, api, R)
 		return out
 	end
 
-	function methods.GetPartsInPart(_, ...)
+	function methods.GetPartsInPart(world, ...)
 		local count = select("#", ...)
 		local other, params = ...
 
@@ -4842,7 +5040,7 @@ return function(D, I, api, R)
 		local out = {}
 		local query = solidOf(other)
 
-		for _, part in ipairs(queryable(params)) do
+		for _, part in ipairs(queryable(params, world)) do
 			if part ~= other and meet(query, solidOf(part)) then
 				out[#out + 1] = part
 			end
@@ -5492,7 +5690,7 @@ return function(D, I, api, R)
 		return onRay(ray, ignoring(list))
 	end
 
-	function methods.FindPartOnRayWithWhitelist(_, ray, list)
+	function methods.FindPartOnRayWithWhitelist(world, ray, list)
 		local params = ignoring(list)
 		params.FilterType = item("RaycastFilterType", "Include")
 
@@ -5503,7 +5701,7 @@ return function(D, I, api, R)
 		local out = {}
 		local center, half = region.CFrame.Position, region.Size / 2
 
-		for _, part in ipairs(queryable(params)) do
+		for _, part in ipairs(queryable(params, world)) do
 			local cf, size = bounds({ part }, D.CFrame.new())
 			local p = cf.Position
 
@@ -5638,6 +5836,68 @@ return function(D, I, api, R)
 		return { { id = 0, name = "Default", mask = -1 } }
 	end
 
+	do
+		local bound = { animation = {}, simulation = {} }
+
+		local function bind(list, fn, priority)
+			if type(fn) ~= "function" then
+				plain("Argument 1 missing or nil")
+			end
+
+			local connection = I.namedSignal(I.service("RunService"), "boundStep"):Connect(function() end)
+			list[#list + 1] = { fn = fn, priority = priority or 2000, order = #list, connection = connection }
+
+			return connection
+		end
+
+		function methods.BindToSimulation(_, fn, _, priority)
+			return bind(bound.simulation, fn, priority)
+		end
+
+		function methods.BindToAnimation(_, fn, _, priority)
+			return bind(bound.animation, fn, priority)
+		end
+
+		R.afterPreSimulation[#R.afterPreSimulation + 1] = function(step)
+			for _, list in ipairs({ bound.animation, bound.simulation }) do
+				for i = #list, 1, -1 do
+					if not list[i].connection.Connected then
+						table.remove(list, i)
+					end
+				end
+
+				if list[1] then
+					R.flush()
+					table.sort(list, function(a, b)
+						if a.priority ~= b.priority then
+							return a.priority < b.priority
+						end
+
+						return a.order < b.order
+					end)
+
+					for _, item in ipairs(table.clone(list)) do
+						R.run(coroutine.create(item.fn), step)
+					end
+				end
+			end
+		end
+	end
+
+	methods["ValueCurve:InsertKeyValue"] = function(_, _, value)
+		if value == nil then
+			plain("Argument 2 missing or nil")
+		end
+
+		return {}
+	end
+
+	table.insert(I.onChanged, function(instance, key)
+		if key == "ModalEnabled" and nodes[instance].ClassName == "UserInputService" then
+			I.service("GuiService").TouchControlsEnabled = instance.ModalEnabled ~= true
+		end
+	end)
+
 	methods["ValueCurve:GetKeyAtIndex"] = function()
 		return D.blankValueKey()
 	end
@@ -5708,6 +5968,8 @@ return function(D, I, api, R)
 	derive("BasePart", "CollisionGroup", function(self)
 		return raw(self, "CollisionGroup")
 	end, function(self, _, value)
+		value = value:sub(1, 100)
+
 		if value ~= "" and value ~= raw(self, "CollisionGroup") then
 			I.store(self, "CollisionGroup", value)
 		end
@@ -6033,7 +6295,7 @@ return function(D, I, api, R)
 			local digits = text:match("^-?%d+%.?%d*[eE]?[+-]?%d*", position)
 			local n = digits and tonumber(digits)
 
-			if not n or n == math.huge or n == -math.huge or digits:match("^-?0%d") or digits:match("%.%f[%D]") then
+			if not n or n == math.huge or n == -math.huge or digits:match("^-?0%d") or digits:match("%.$") or digits:match("%.[eE]") then
 				fail()
 			end
 
@@ -6373,6 +6635,10 @@ return function(D, I, api, R)
 	end)
 
 	function methods.Create(self, instance, info, goals)
+		if I.keepMotion and typeof(instance) == "Instance" and type(goals) == "table" and goals.Velocity then
+			I.keepMotion(instance)
+		end
+
 		if not nodes[self] or nodes[self].ClassName ~= "TweenService" then
 			return nil
 		end
@@ -6579,7 +6845,7 @@ return function(D, I, api, R)
 		local node = nodes[self]
 		local at = node.props.TimePosition or 0
 
-		if not node.since then
+		if not node.since or I.clipSteppable and not I.clipSteppable(self) then
 			return at
 		end
 
@@ -6620,7 +6886,13 @@ return function(D, I, api, R)
 		after(self, length > 0 and speed > 0 and length / speed or nil, ended)
 	end
 
+	I.trackRun = trackRun
+
 	derive("AnimationTrack", "TimePosition", position, function(self, _, value)
+		if I.clipTime then
+			value = I.clipTime(self, value)
+		end
+
 		rebase(self, value, raw(self, "IsPlaying"))
 	end)
 
@@ -6631,6 +6903,11 @@ return function(D, I, api, R)
 		store(self, "WeightCurrent", weight or 1)
 		store(self, "IsPlaying", true)
 		trackRun(self)
+
+		if I.clipPlay then
+			I.clipPlay(self)
+		end
+
 		local animator = nodes[self].animator
 
 		if animator then
@@ -6679,6 +6956,10 @@ return function(D, I, api, R)
 				store(self, "IsPlaying", false)
 				store(self, "WeightTarget", 0)
 
+				if I.clipStop and I.clipStop(self, fade) then
+					return
+				end
+
 				after(self, fade or 0.1, function()
 					store(self, "WeightCurrent", 0)
 					I.raise(self, "Stopped")
@@ -6709,10 +6990,6 @@ return function(D, I, api, R)
 	function methods.AdjustWeight(self, weight)
 		store(self, "WeightTarget", weight or 1)
 		store(self, "WeightCurrent", weight or 1)
-	end
-
-	function methods.GetTimeOfKeyframe()
-		return 0
 	end
 
 	function methods.Play(self, ...)
@@ -6798,7 +7075,9 @@ return function(D, I, api, R)
 	function methods.Cancel(self)
 		local node = nodes[self]
 
-		if node.ClassName ~= "Tween" then
+		if node.ClassName == "AudioPlayer" then
+			return true
+		elseif node.ClassName ~= "Tween" then
 			return
 		end
 
@@ -7000,8 +7279,17 @@ return function(D, I, api, R)
 		return guiTween(self, { Size = size, Position = position }, direction, style, seconds, override, callback)
 	end
 
+	function methods.GetPhysicsThrottling()
+		return 100
+	end
+
 	function methods.AddItem(_, instance, seconds)
 		if instance == nil then
+			return
+		end
+
+		if seconds and seconds <= 0 then
+			I.methods.Destroy(instance)
 			return
 		end
 
@@ -7041,7 +7329,7 @@ return function(D, I, api, R)
 				plain("Argument 1 missing or nil")
 			end
 
-			if tonumber(id) == nil then
+			if tonumber(id) == nil or type(id) == "string" and not id:match("^%s*%-?%d+%s*$") then
 				plain("Unable to cast " .. (type(id) == "table" and "Array" or I.arguments.castName(id)) .. " to int64")
 			end
 
@@ -7060,7 +7348,11 @@ return function(D, I, api, R)
 	methods.GetRoleInGroup = group("Guest")
 	methods.GetRoleInGroupAsync = methods.GetRoleInGroup
 
-	function methods.IsFriendsWith()
+	function methods.IsFriendsWith(_, id)
+		if id == nil then
+			error("Argument 1 missing or nil", 0)
+		end
+
 		return false
 	end
 
@@ -7514,7 +7806,11 @@ return function(D, I, api, R)
 			serverOnly()
 		end
 
-		for index, player in ipairs({ from, to }) do
+		local ends = { from, to }
+
+		for index = 1, 2 do
+			local player = ends[index]
+
 			if player == nil then
 				plain("Argument " .. (index + 1) .. " missing or nil")
 			end
@@ -7601,7 +7897,7 @@ return function(D, I, api, R)
 	end
 
 	function methods.IsStudio()
-		return false
+		return R.headless == true
 	end
 
 	function methods.IsRunning()
@@ -7625,6 +7921,10 @@ return function(D, I, api, R)
 	end, function(self, _, value)
 		R.gameTime = value
 		I.changed(self, "DistributedGameTime", value)
+	end)
+
+	derive("Player", "LocaleId", function(self)
+		return R.headless and "" or raw(self, "LocaleId")
 	end)
 
 	derive("Player", "userId", function(self)
@@ -8175,6 +8475,8 @@ return function(D, I, api, R)
 			}
 		)
 
+		R.thrown = R.thrown or setmetatable({}, { __mode = "k" })
+		R.thrown[thrown] = true
 		error(thrown, 0)
 	end
 
@@ -8408,7 +8710,7 @@ return function(D, I, api, R)
 				above = nodes[above].Parent
 
 				if not above or nodes[above].ClassName ~= "Humanoid" then
-					plain(class .. " is not parented to a Humanoid. Did you call ApplyDescription()?")
+					plain((class == "AccessoryDescription" and "HumanoidDescription" or class) .. " is not parented to a Humanoid. Did you call ApplyDescription()?")
 				end
 			end
 
@@ -8437,6 +8739,7 @@ return function(D, I, api, R)
 			for _, instance in ipairs(moved) do
 				if nodes[instance].ClassName == "Sky" then
 					I.raise(I.service("Lighting"), "LightingChanged", true)
+					I.raise(I.service("Lighting"), "LightingChanged", true)
 				end
 			end
 		end)
@@ -8448,6 +8751,12 @@ return function(D, I, api, R)
 		}) do
 			derive(view == "TextColor" and "GuiObject" or "GuiObject", view, function(self)
 				local c = self[real]
+				local sum = c.R + c.G + c.B
+
+				if not (sum > -math.huge and sum < math.huge) then
+					return D.BrickColor.new(194)
+				end
+
 				return D.BrickColor.new(c.R, c.G, c.B)
 			end, function(self, _, value)
 				self[real] = value.Color
@@ -8939,10 +9248,18 @@ return function(D, I, api, R)
 		end
 
 		function methods.GetKeyframeSequenceAsync(_, id)
+			if id ~= nil and type(id) ~= "number" and not coroutine.isyieldable() then
+				plain("thread is not yieldable")
+			end
+
 			refuse(id)
 		end
 
 		function methods.GetAnimationClipAsync(_, id)
+			if id ~= nil and type(id) ~= "number" and not coroutine.isyieldable() then
+				plain("thread is not yieldable")
+			end
+
 			refuse(id)
 		end
 
@@ -9019,6 +9336,227 @@ return function(D, I, api, R)
 				end, function(self, _, value)
 					self[text] = value.Uri or ""
 				end)
+			end
+		end
+	end
+
+	do
+		local arrived = {}
+		local playing = setmetatable({}, { __mode = "k" })
+
+		local function clipOf(self)
+			local animation = nodes[self].props.Animation
+			local id = typeof(animation) == "Instance" and tostring(raw(animation, "AnimationId"))
+			local number = id and (id:match("id=(%d+)") or id:match("^rbxassetid://(%d+)"))
+
+			return R.clips and number and R.clips[number], number
+		end
+
+		local function inside(instance, class)
+			while instance do
+				if nodes[instance].info.isa[class] then
+					return true
+				end
+
+				instance = nodes[instance].Parent
+			end
+
+			return false
+		end
+
+		local function rigOf(self)
+			local animator = nodes[self].animator
+			local holder = animator and nodes[animator].Parent
+			return holder and nodes[holder].Parent
+		end
+
+		local function joints(model)
+			local out = {}
+
+			for _, other in ipairs(methods.GetDescendants(model)) do
+				if nodes[other].info.isa.Motor6D or nodes[other].ClassName == "Bone" then
+					out[#out + 1] = other
+				end
+			end
+
+			return out
+		end
+
+		local function steppable(self)
+			local model = rigOf(self)
+
+			return model ~= nil
+				and (inside(model, "Workspace") or inside(model, "WorldModel"))
+				and #joints(model) > 0
+		end
+
+		I.clipSteppable = function(self)
+			if clipOf(self) and not steppable(self) then
+				return false
+			end
+
+			return true
+		end
+
+		I.clipTime = function(self, value)
+			local length = raw(self, "Length") or 0
+
+			if not clipOf(self) or length <= 0 then
+				return value
+			end
+
+			value = f32(value)
+
+			if raw(self, "Looped") then
+				return f32(math.fmod(math.fmod(value, length) + length, length))
+			end
+
+			return math.clamp(value, 0, length)
+		end
+
+		local function arrive(self, clip, number)
+			arrived[number] = true
+			store(self, "Length", f32(clip.keyframes[#clip.keyframes].time))
+			store(self, "Looped", clip.loop)
+			store(self, "Priority", D.Enum.AnimationPriority:FromValue(clip.priority))
+
+			if raw(self, "IsPlaying") then
+				I.trackRun(self)
+			end
+		end
+
+		local load = methods.LoadAnimation
+
+		function methods.LoadAnimation(self, animation)
+			local track = load(self, animation)
+			local clip, number = clipOf(track)
+
+			if clip then
+				store(track, "Length", 0)
+
+				if inside(nodes[track].animator, "DataModel") then
+					if arrived[number] then
+						arrive(track, clip, number)
+					else
+						R.after(1 / 60, function()
+							arrive(track, clip, number)
+						end)
+					end
+				end
+			end
+
+			return track
+		end
+
+		I.clipPlay = function(self)
+			if clipOf(self) then
+				playing[self] = true
+
+				if not steppable(self) then
+					store(self, "WeightCurrent", 0)
+				end
+			end
+		end
+
+		I.clipStop = function(self, fade)
+			if not clipOf(self) or fade ~= 0 then
+				return false
+			end
+
+			playing[self] = nil
+
+			if rigOf(self) and (inside(rigOf(self), "Workspace") or inside(rigOf(self), "WorldModel")) then
+				local animator = nodes[self].animator
+				local list = nodes[animator].tracks
+				local index = table.find(list, self)
+
+				if index then
+					table.remove(list, index)
+				end
+			end
+
+			I.raise(self, "Stopped")
+			I.raise(self, "Ended")
+			return true
+		end
+
+		function methods.GetTimeOfKeyframe(self, name)
+			local clip = clipOf(self)
+
+			if not clip then
+				return 0
+			end
+
+			if raw(self, "Length") <= 0 then
+				plain("Invalid operation for this animation format.")
+			end
+
+			for _, keyframe in ipairs(clip.keyframes) do
+				if keyframe.name == name then
+					return f32(keyframe.time)
+				end
+			end
+
+			plain("Could not find a keyframe by that name!")
+		end
+
+		local function sample(clip, at, key)
+			local before, after, from, to
+
+			for _, keyframe in ipairs(clip.keyframes) do
+				local pose = keyframe.poses[key]
+
+				if pose then
+					if keyframe.time <= at then
+						before, from = pose, keyframe.time
+					elseif not after then
+						after, to = pose, keyframe.time
+					end
+				end
+			end
+
+			if not before then
+				return after
+			elseif not after or before.style == 1 then
+				return before
+			end
+
+			local alpha = (at - from) / (to - from)
+
+			return {
+				cf = D.CFrame.new(table.unpack(before.cf)):Lerp(D.CFrame.new(table.unpack(after.cf)), alpha),
+				weight = before.weight + (after.weight - before.weight) * alpha,
+			}
+		end
+
+		R.physics[#R.physics + 1] = function()
+			local posed = {}
+
+			for track in pairs(playing) do
+				local clip = clipOf(track)
+
+				if raw(track, "IsPlaying") and raw(track, "Length") > 0 and steppable(track) then
+					local at = track.TimePosition
+
+					for _, joint in ipairs(joints(rigOf(track))) do
+						local node = nodes[joint]
+						local motor = node.info.isa.Motor6D
+						local part = motor and node.props.Part1
+						local key = part and part ~= node and nodes[part].Name or not motor and node.Name
+						local pose = key and sample(clip, at, key)
+
+						if pose and pose.weight > 0 then
+							local cf = type(pose.cf) == "table" and D.CFrame.new(table.unpack(pose.cf)) or pose.cf
+							local weight = math.clamp(raw(track, "WeightCurrent") * pose.weight, 0, 1)
+							posed[joint] = (posed[joint] or D.CFrame.new()):Lerp(cf, weight)
+						end
+					end
+				end
+			end
+
+			for joint, cf in pairs(posed) do
+				nodes[joint].props.Transform = cf
+				I.poke(joint, "Transform")
 			end
 		end
 	end

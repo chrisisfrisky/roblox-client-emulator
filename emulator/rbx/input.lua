@@ -183,6 +183,8 @@ return function(D, I, api, R)
 	function methods.GetState(self, ...)
 		if nodes[self].ClassName == "InputAction" then
 			return stateOf(self)
+		elseif nodes[self].ClassName == "ControlState" then
+			return {}
 		end
 
 		return previousGetState(self, ...)

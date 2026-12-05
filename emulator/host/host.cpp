@@ -152,6 +152,14 @@ static int host_namecall(lua_State* L)
     int n = lua_gettop(L);
     lua_getfield(L, 1, name);
     lua_insert(L, 1);
+
+    if (!lua_isfunction(L, 1) && luaL_getmetafield(L, 2, "__notmethod"))
+    {
+        lua_pushvalue(L, 2);
+        lua_pushstring(L, name);
+        lua_call(L, 2, 0);
+    }
+
     namecallPending = methodIdentity(L, 1);
     lua_call(L, n, LUA_MULTRET);
     namecallPending = NULL;

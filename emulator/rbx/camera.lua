@@ -390,6 +390,12 @@ return function(D, I, api, R)
 
 		local radius = f32(math.sqrt(extent[1] ^ 2 + extent[2] ^ 2 + extent[3] ^ 2))
 
+		local largest = math.max(math.abs(extent[1]), math.abs(extent[2]), math.abs(extent[3]))
+
+		if largest < math.huge and f32(largest * largest) == math.huge then
+			return
+		end
+
 		if radius < 0.5 then
 			radius = 0.5
 		end
@@ -543,6 +549,10 @@ return function(D, I, api, R)
 			ignored[#ignored + 1] = filter
 		end
 
+		for part in pairs(I.unindexed or {}) do
+			ignored[#ignored + 1] = part
+		end
+
 		params.FilterDescendantsInstances = ignored
 		local direction = aim.Direction * 1000
 
@@ -592,7 +602,7 @@ return function(D, I, api, R)
 		local _, result = mouseHit(self)
 
 		if not result then
-			return D.enum("NormalId", "Top")
+			return D.enum("NormalId", "Right")
 		end
 
 		local n = result.Instance.CFrame:VectorToObjectSpace(result.Normal)
@@ -648,6 +658,6 @@ return function(D, I, api, R)
 	end
 
 	function methods.GetGuiInset()
-		return D.vec2(0, INSET), D.vec2(0, 0)
+		return D.vec2(0, R.headless and 0 or INSET), D.vec2(0, 0)
 	end
 end

@@ -169,7 +169,7 @@ return function(D, I, api, R)
 		end
 
 		if kind == "int" and yields and type(v) == "string" then
-			return v:match("^%s*%-?%d+%s*$") ~= nil, kind
+			return v:match("^%s*%-?%d+%s*$") ~= nil and math.abs(tonumber(v)) < 2 ^ 31, kind
 		end
 
 		if kind == "int" or kind == "float" or kind == "double" then
@@ -195,7 +195,7 @@ return function(D, I, api, R)
 		elseif kind == "ValueArray" or kind == "Instances" then
 			return type(v) == "table" and (#v > 0 or next(v) == nil), kind == "Instances" and "Objects" or "Array"
 		elseif kind == "ValueTable" then
-			return type(v) == "table" and #v == 0, "Dictionary"
+			return type(v) == "table" and rawlen(v) == 0, "Dictionary"
 		elseif kind == "WeakFunctionRef" then
 			local t = typeof(v)
 			return t == "function" or t == "Enum" or t == "Enums" or t == "thread" or t == "userdata", "Function"
@@ -428,7 +428,7 @@ return function(D, I, api, R)
 
 				if
 					spec.classes and spec.classes[index]
-					or not (param.optional or object or kind == "Variant" or kind == "Tuple")
+					or not (param.optional or object or kind == "Variant" and index <= n or kind == "Tuple")
 				then
 					if kind == "Buffer" or index > n or kind ~= "Instances" or spec.yields then
 						plain("Argument " .. index .. " missing or nil")

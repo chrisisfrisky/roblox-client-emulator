@@ -39,7 +39,7 @@ return function(D, api, P, R)
 		info = {
 			name = name,
 			creatable = raw.creatable,
-			defaultName = (name == "Hint" and "Message") or raw.defaultName or name,
+			defaultName = (name == "Hint" and "Message") or name:find("ConstrainedValue$") and "Value" or raw.defaultName or name,
 			props = setmetatable(table.clone(raw.props), base and { __index = base.props }),
 			types = setmetatable(table.clone(raw.types), base and { __index = base.types }),
 			methods = setmetatable(table.clone(raw.methods), base and { __index = base.methods }),
@@ -65,7 +65,7 @@ return function(D, api, P, R)
 		return out
 	end
 
-	local function parse(prop)
+	local function parse(prop, name)
 		local kind, text = prop.kind, prop.default
 
 		if kind == "boolean" then
@@ -93,18 +93,36 @@ return function(D, api, P, R)
 			return D.udim(n[1], n[2])
 		elseif kind == "Color3" then
 			local n = numbers(text)
+			local first = math.floor((n[1] or 0) * 255 + 0.5)
+			local second = math.floor((n[2] or 0) * 255 + 0.5)
+
+			if first == 27 and second == 42 and name ~= "TextColor3" or first == second and (first == 200 or first == 140) then
+				for i = 1, 3 do
+					n[i] = D.f32(math.floor(n[i] * 255 + 0.5) / 255)
+				end
+
+				return D.color(n[1], n[2], n[3])
+			end
 
 			for i = 1, 3 do
 				local byte = math.floor(n[i] * 255 + 0.5)
 
-				if math.abs(n[i] * 255 - byte) < 1e-3 then
-					n[i] = byte / 255
+				if math.abs(n[i] * 255 - byte) < 2e-4 then
+					n[i] = D.f32(byte * D.f32(1 / 255))
 				end
 			end
 
 			return D.color(n[1], n[2], n[3])
 		elseif kind == "CFrame" then
 			return D.CFrame.new(table.unpack(numbers(text)))
+		elseif kind == "Axes" or kind == "Faces" then
+			local out = {}
+
+			for name in text:gmatch("%a+") do
+				out[#out + 1] = D.enum(#name == 1 and "Axis" or "NormalId", name)
+			end
+
+			return D[kind].new(table.unpack(out))
 		elseif kind == "NumberRange" then
 			local n = numbers(text)
 			return D.NumberRange.new(n[1], n[2])
@@ -210,15 +228,21 @@ return function(D, api, P, R)
 				error(data[self].refused.text, 0)
 			end
 
-			if type(fn) ~= "function" then
-				R.send("warn", "", "Attempt to connect failed: Passed value is not a function")
-				fn = function() end
+			local refused = type(fn) ~= "function"
+
+			if refused then
+				R.logged("MessageError", "Attempt to connect failed: Passed value is not a function")
+				fn = function()
+					R.logged("MessageError", "Attempt to connect failed: Passed value is not a function")
+				end
 			end
 
 			local name = data[self].name
 			emit("connect " .. name, data[self].instance)
 			local entry = { fn = fn, once = once, list = list }
+			entry.gone = refused or nil
 			table.insert(list, entry)
+
 			local connection = host.userdata(connectionMeta)
 			connectionOf[connection] = entry
 
@@ -329,6 +353,18 @@ return function(D, api, P, R)
 		return wrapSignal({ name = owner .. "." .. event, event = event, list = {} })
 	end
 
+	function I.signalLabel(record)
+		local property = record.event:match("^prop:(.*)")
+
+		if property then
+			return "Object." .. property .. "Changed"
+		end
+
+		local node = record.instance and nodes[record.instance]
+
+		return node and node.ClassName .. "." .. record.event or record.name
+	end
+
 	function I.fire(signal, ...)
 		local copy = I.copyFor
 		I.copyFor = nil
@@ -350,9 +386,9 @@ return function(D, api, P, R)
 
 				if coroutine.status(co) ~= "dead" then
 					if copy then
-						R.deliver(co, nil, copy(...))
+						R.deliver(co, nil, nil, copy(...))
 					else
-						R.deliver(co, nil, ...)
+						R.deliver(co, nil, nil, ...)
 					end
 				end
 			elseif entry.fn and not entry.dead and not entry.spent then
@@ -365,9 +401,9 @@ return function(D, api, P, R)
 				end
 
 				if copy then
-					R.deliver(coroutine.create(fn), entry, copy(...))
+					R.deliver(coroutine.create(fn), entry, I.signalLabel(data[signal]), copy(...))
 				else
-					R.deliver(coroutine.create(fn), entry, ...)
+					R.deliver(coroutine.create(fn), entry, I.signalLabel(data[signal]), ...)
 				end
 			end
 		end
@@ -416,6 +452,7 @@ return function(D, api, P, R)
 
 	local methods = {}
 	local engine = {}
+	local later
 	local create, setParent, destroy
 	local instanceMeta = { __type = "Instance", __metatable = LOCKED }
 
@@ -555,6 +592,10 @@ return function(D, api, P, R)
 
 						impl(self)
 
+						if later[key] then
+							R.sleep()
+						end
+
 						if spec.returns == "Void" or spec.returns == "Tuple" then
 							return
 						end
@@ -574,6 +615,8 @@ return function(D, api, P, R)
 
 		return engine[slot]
 	end
+
+	later = { GetScriptMemoryAsync = true, PromptFeedbackSubmissionAsync = true }
 
 	local derived = {}
 
@@ -615,7 +658,7 @@ return function(D, api, P, R)
 				error(prop.default, 0)
 			end
 
-			local parsed = parse(prop)
+			local parsed = parse(prop, key)
 
 			if parsed ~= nil then
 				node.props[key] = parsed
@@ -694,13 +737,25 @@ return function(D, api, P, R)
 			return node.ClassName
 		end
 
+		if I.readMotion then
+			I.readMotion(self, key)
+		end
+
 		if R.verbose then
 			emit("index " .. node.ClassName .. " " .. node.Name .. "." .. tostring(key))
 		end
 
-		local secured = node.info.security[key]
+		local secured = node.info.security[key == "voiceChatState" and "VoiceChatState" or key]
+
+		if not secured and key == "dataCost" then
+			error("The current thread cannot read 'DataCost' (lacking capability LocalUser)", 0)
+		end
 
 		if secured and secured.read ~= "" then
+			if (key == "VoiceChatState" or key == "voiceChatState") and node.ClassName == "VoiceChatInternal" then
+				error("VoiceChatInternal API security check failed", 0)
+			end
+
 			error("The current thread cannot read '" .. key .. "' (lacking capability " .. secured.read .. ")", 0)
 		end
 
@@ -860,9 +915,16 @@ return function(D, api, P, R)
 
 	local announce
 
+	function I.poke(self, key)
+		hooks(I.onChanged, self, key)
+	end
+
 	local function changed(self, key, value)
 		hooks(I.onChanging, self, key)
-		announce(self, key, value)
+
+		if key ~= "Transform" or not (nodes[self].info.isa.Motor6D or nodes[self].ClassName == "Bone") then
+			announce(self, key, value)
+		end
 		hooks(I.onChanged, self, key)
 	end
 
@@ -1057,8 +1119,26 @@ return function(D, api, P, R)
 		setParent(self, parent)
 	end
 
+	local windowed = {
+		Script = true,
+		LocalScript = true,
+		ModuleScript = true,
+		UICorner = true,
+		UIAspectRatioConstraint = true,
+		UISizeConstraint = true,
+	}
+
 	function I.parentRule(class, parent)
 		local over = nodes[parent]
+
+		if over.ClassName == "TextChannelWindow" and not windowed[class] then
+			error(
+				"TextChannelWindow only accepts Script, LocalScript, ModuleScript, UICorner, UIAspectRatioConstraint, or UISizeConstraint as children",
+				0
+			)
+		elseif over.ClassName == "UserSettings" or over.ClassName == "UserGameSettings" then
+			error("Not allowed to add that under settings", 0)
+		end
 
 		if class == "AdPortal" and over.ClassName ~= "Part" then
 			error("AdPortal must be parented to a Part.", 0)
@@ -1090,6 +1170,10 @@ return function(D, api, P, R)
 
 		if node.ClassName == "UserSettings" and parent ~= self then
 			error("The current thread cannot set 'UserSettings parent' (lacking capability RobloxScript)", 0)
+		end
+
+		if node.ClassName == "TestService" and parent and node.Parent == nil and not node.locked then
+			error("Invalid parent for Service. TestService cannot be parented to " .. nodes[parent].Name .. " .", 0)
 		end
 
 		if lock == "locked" then
@@ -1130,26 +1214,6 @@ return function(D, api, P, R)
 			)
 		end
 
-		if parent and nodes[parent].ClassName == "TextChannelWindow" then
-			local class = node.ClassName
-
-			if
-				not (
-					class == "Script"
-					or class == "LocalScript"
-					or class == "ModuleScript"
-					or class == "UICorner"
-					or class == "UIAspectRatioConstraint"
-					or class == "UISizeConstraint"
-				)
-			then
-				error(
-					"TextChannelWindow only accepts Script, LocalScript, ModuleScript, UICorner, UIAspectRatioConstraint, or UISizeConstraint as children",
-					0
-				)
-			end
-		end
-
 		if parent then
 			I.parentRule(node.ClassName, parent)
 		end
@@ -1175,6 +1239,8 @@ return function(D, api, P, R)
 		Faces = "Faces",
 		Axes = "Axes",
 		Content = "Content",
+		PhysicalProperties = "PhysicalProperties",
+		SecurityCapabilities = "SecurityCapabilities",
 	}
 
 	local function whole(n)
@@ -1259,9 +1325,9 @@ return function(D, api, P, R)
 
 				item = value
 			elseif type(value) == "number" then
-				item = enum:FromValue(value)
+				item = enum:FromValue(math.floor(value))
 			elseif type(value) == "string" then
-				item = enum:FromName(value) or (tonumber(value) and enum:FromValue(tonumber(value)))
+				item = enum:FromName(value) or (tonumber(value) and enum:FromValue(math.floor(tonumber(value))))
 			else
 				refuse("EnumItem, number, or string")
 			end
@@ -1271,7 +1337,11 @@ return function(D, api, P, R)
 					"Unable to assign property "
 						.. key
 						.. ". Invalid value "
-						.. (type(value) == "string" and '"' .. value .. '"' or tostring(value))
+						.. (
+							tonumber(value) and tostring(math.floor(tonumber(value)))
+							or type(value) == "string" and '"' .. value .. '"'
+							or tostring(value)
+						)
 						.. " for enum "
 						.. meta.enum,
 					0
@@ -1308,7 +1378,7 @@ return function(D, api, P, R)
 
 		local wanted = expected[engineType]
 
-		if wanted and typeof(value) ~= wanted then
+		if wanted and typeof(value) ~= wanted and not (value == nil and engineType == "PhysicalProperties") then
 			refuse(engineType == "Color3uint8" and "Color3" or engineType)
 		end
 
@@ -1329,7 +1399,7 @@ return function(D, api, P, R)
 			old = nil
 		elseif old == nil then
 			local prop = node.info.props[key]
-			old = prop and parse(prop)
+			old = prop and parse(prop, key)
 		end
 
 		if same(old, value) then
@@ -1458,6 +1528,10 @@ return function(D, api, P, R)
 			end
 		end
 
+		if node.ClassName == "UserGameSettings" and key == "Name" then
+			return
+		end
+
 		if node.ClassName == "Terrain" then
 			if key == "Name" and type(value) == "string" then
 				return
@@ -1465,10 +1539,20 @@ return function(D, api, P, R)
 
 			if key == "BrickColor" or key == "brickColor" then
 				if typeof(value) == "BrickColor" then
+					local grey = D.color(D.f32(163 / 255), D.f32(162 / 255), D.f32(165 / 255))
+
+					if node.props.Color and node.props.Color ~= node and node.props.Color ~= grey then
+						I.changed(self, "BrickColor", value)
+						store(self, "Color", grey)
+					end
+
 					return
 				end
 			elseif terrainKeeps[key] then
-				local flag = key == "Archivable" or key == "Anchored" or key == "Locked" or key == "CanCollide"
+				local flag = key == "Archivable"
+					or key == "Anchored"
+					or key == "Locked"
+					or key == "CanCollide"
 				local current = not flag and (self :: any)[key]
 
 				if flag or typeof(value) == typeof(current) then
@@ -1515,8 +1599,29 @@ return function(D, api, P, R)
 			error("Unable to assign property ClassName. Property is read only", 0)
 		end
 
+		if key == "EmptyCutoff" and node.ClassName == "PathfindingService" then
+			return
+		end
+
+		if key == "MaxExtents" and node.ClassName == "Terrain" then
+			error("Unable to set property MaxExtents, type Region3int16", 0)
+		elseif key == "TweenInfo" and node.ClassName == "Tween" then
+			error("TweenInfo", 0)
+		end
+
 		local restricted = node.info.security[key]
 		local needed = restricted and (restricted.read ~= "" and restricted.read or restricted.write)
+
+		if key == "VoiceChatState" and node.ClassName == "VoiceChatInternal" then
+			if typeof(value) ~= "EnumItem" and type(value) ~= "number" and type(value) ~= "string" then
+				error(
+					"Unable to assign property VoiceChatState. EnumItem, number, or string expected, got " .. typeof(value),
+					0
+				)
+			end
+
+			error("Unable to assign property VoiceChatState. Property is read only", 0)
+		end
 
 		if needed and needed ~= "" then
 			error("The current thread cannot write '" .. key .. "' (lacking capability " .. needed .. ")", 0)
@@ -2095,6 +2200,14 @@ return function(D, api, P, R)
 
 		local node = resettable(self, name, "IsPropertyModified")
 
+		if name == "FrustumStreaming" and node.ClassName == "Player" then
+			return false
+		end
+
+		if name == "ConstrainedValue" and node.ClassName:find("ConstrainedValue$") then
+			name = "Value"
+		end
+
 		if name == "Name" then
 			return node.Name ~= initial(self, name)
 		end
@@ -2113,7 +2226,15 @@ return function(D, api, P, R)
 	end
 
 	function methods.ResetPropertyToDefault(self, name)
+		if nodes[self].ClassName == "Path" then
+			error("ResetPropertyToDefault() cannot be used on Path instances", 0)
+		end
+
 		resettable(self, name, "ResetPropertyToDefault")
+
+		if name == "FrustumStreaming" and nodes[self].ClassName == "Player" then
+			error("Variant cast failed", 0)
+		end
 
 		if name ~= "Parent" and methods.IsPropertyModified(self, name) then
 			self[name] = initial(self, name)
@@ -2137,7 +2258,7 @@ return function(D, api, P, R)
 
 		local restricted = secured(node, name)
 
-		if restricted and restricted.read ~= "" then
+		if restricted and restricted.read ~= "" and name ~= "VoiceChatState" then
 			error("The current thread cannot read '" .. name .. "' (lacking capability " .. restricted.read .. ")", 0)
 		end
 
@@ -2145,10 +2266,19 @@ return function(D, api, P, R)
 			not node.info.props[name]
 			and not node.info.types[name]
 			and name ~= "Name"
+			and not (name == "User" and node.ClassName == "Player")
+			and name ~= "VoiceChatState"
 			and name ~= "Parent"
 			and not node.lenient
 		then
-			error(tostring(name) .. " is not a valid property name.", 0)
+			error(
+				tostring(name)
+					.. (
+						name == "value" and node.ClassName:find("ConstrainedValue$") and " is not a scriptable property."
+						or " is not a valid property name."
+					),
+				0
+			)
 		end
 
 		if I.watchLayout then
@@ -2287,7 +2417,9 @@ return function(D, api, P, R)
 		local class = node.ClassName
 		local service = node.Parent and nodes[node.Parent].ClassName == "DataModel"
 
-		if class == "Terrain" then
+		if class == "Player" then
+			return nil
+		elseif class == "Terrain" then
 			error("Cannot Clone() Terrain", 0)
 		elseif saved[class] ~= nil then
 			error(fullName(self) .. " cannot be cloned", 0)
@@ -2339,7 +2471,9 @@ return function(D, api, P, R)
 			end
 
 			for _, other in ipairs(node.children) do
-				if archivable(other) then
+				local kind = nodes[other].ClassName
+
+				if archivable(other) and kind ~= "Path" and kind ~= "Player" then
 					setParent(copy(other), made)
 				end
 			end
@@ -2607,8 +2741,18 @@ return function(D, api, P, R)
 		end
 
 		if type(value) ~= "table" then
+			if type(value) == "buffer" then
+				local copy = buffer.create(buffer.len(value))
+				buffer.copy(copy, 0, value)
+				return copy
+			end
+
 			if typeof(value) == "User" then
 				return I.copyUser(value)
+			end
+
+			if typeof(value) == "InstanceHandle" then
+				return D.instanceHandle(D.handleTarget(value))
 			end
 
 			return value
@@ -2955,6 +3099,7 @@ return function(D, api, P, R)
 		end
 
 		if #list > 100 then
+			methods.SetControlPoints(self, table.move(list, 1, 100, 1, {}))
 			error("Path2D:SetControlPoints() only supports 100 control points.", 0)
 		end
 

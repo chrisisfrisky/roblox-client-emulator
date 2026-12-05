@@ -3,7 +3,17 @@ return function(D, I, api, R)
 	local nodes, methods, raw, derive = I.nodes, I.methods, I.raw, I.derive
 
 	local KINDS =
-		{ Weld = 1, ManualWeld = 1, Snap = 1, Glue = 1, ManualGlue = 1, WeldConstraint = 2, Motor = 3, Motor6D = 4 }
+		{
+			Weld = 1,
+			ManualWeld = 1,
+			Snap = 1,
+			Glue = 1,
+			ManualGlue = 1,
+			WeldConstraint = 2,
+			RigidConstraint = 2,
+			Motor = 3,
+			Motor6D = 4,
+		}
 
 	local joints = setmetatable({}, { __mode = "k" })
 	local added = 0
@@ -41,7 +51,27 @@ return function(D, I, api, R)
 			return nil
 		end
 
-		local a, b = part(joint, "Part0"), part(joint, "Part1")
+		local a, b
+
+		if node.ClassName == "RigidConstraint" then
+			local x, y = node.props.Attachment0, node.props.Attachment1
+
+			for index, attachment in ipairs({ x, y }) do
+				local at = attachment ~= node and attachment and nodes[attachment] and nodes[attachment].Parent
+
+				while at and not nodes[at].info.isa.BasePart do
+					at = nodes[at].Parent
+				end
+
+				if index == 1 then
+					a = at or nil
+				else
+					b = at or nil
+				end
+			end
+		else
+			a, b = part(joint, "Part0"), part(joint, "Part1")
+		end
 
 		if not a or not b or a == b then
 			return nil
@@ -97,7 +127,10 @@ return function(D, I, api, R)
 
 	local function loose(joint)
 		local node = nodes[joint]
-		return ROTATE[node.ClassName] or node.info.isa.Constraint and node.ClassName ~= "NoCollisionConstraint"
+		return ROTATE[node.ClassName]
+			or node.info.isa.Constraint
+				and node.ClassName ~= "NoCollisionConstraint"
+				and node.ClassName ~= "RigidConstraint"
 	end
 
 	local function ends(joint)
@@ -159,7 +192,7 @@ return function(D, I, api, R)
 
 		local watched = { first, second }
 
-		if other and not ROTATE[nodes[joint].ClassName] then
+		if nodes[joint].ClassName == "RigidConstraint" or other and not ROTATE[nodes[joint].ClassName] then
 			local node = nodes[joint]
 
 			for _, side in ipairs({ "Attachment0", "Attachment1" }) do
@@ -316,6 +349,28 @@ return function(D, I, api, R)
 					link(instance)
 				end
 			end
+		end
+
+		local function unlist(joint)
+			local entry = held[joint]
+
+			if entry and entry.rigid and not links(joint) then
+				drop(entry, entry.a)
+
+				if entry.b then
+					drop(entry, entry.b)
+				end
+			end
+		end
+
+		for _, instance in ipairs(order) do
+			local mine = named[instance]
+
+			for i = mine and #mine or 0, 1, -1 do
+				unlist(mine[i])
+			end
+
+			unlist(instance)
 		end
 
 		for _, instance in ipairs(moved) do
@@ -602,8 +657,12 @@ return function(D, I, api, R)
 		for _, root in ipairs({ one, two }) do
 			if root ~= winner then
 				local props = nodes[root].props
+
+				if motionRoots[root] then
+					kept[root] = { props.AssemblyLinearVelocity or zero, props.AssemblyAngularVelocity or zero }
+				end
+
 				props.AssemblyLinearVelocity, props.AssemblyAngularVelocity = nil, nil
-				kept[root] = nil
 				motionRoots[root] = nil
 			end
 		end
@@ -623,53 +682,129 @@ return function(D, I, api, R)
 			if held then
 				kept[root] = nil
 				props.AssemblyLinearVelocity, props.AssemblyAngularVelocity = held[1], held[2]
-			else
-				for _, member in ipairs(group) do
-					local old = nodes[member].props
-
-					if member ~= root and (old.AssemblyLinearVelocity ~= nil or old.AssemblyAngularVelocity ~= nil) then
-						local linear, angular = old.AssemblyLinearVelocity or zero, old.AssemblyAngularVelocity or zero
-
-						props.AssemblyLinearVelocity = linear
-							+ (angular == zero and zero or angular:Cross(root.Position - member.Position))
-
-						props.AssemblyAngularVelocity = angular
-						old.AssemblyLinearVelocity, old.AssemblyAngularVelocity = nil, nil
-
-						break
-					end
-				end
 			end
 		end
 
 		return root, group
 	end
 
+	local reading = false
+
 	local function remember(self)
-		if not world(self) then
+		if reading or next(motionRoots) == nil and next(kept) == nil or not world(self) then
 			return
 		end
 
 		local root = holder(self)
 
-		local linear, angular =
-			nodes[root].props.AssemblyLinearVelocity or zero, nodes[root].props.AssemblyAngularVelocity or zero
-
-		if linear == zero and angular == zero then
+		if self == root then
 			return
 		end
 
-		local function at(part)
-			return linear + (angular == zero and zero or angular:Cross(part.Position - root.Position)), angular
+		local linear, angular =
+			nodes[root].props.AssemblyLinearVelocity or zero, nodes[root].props.AssemblyAngularVelocity or zero
+		local from, queue = { [root] = root }, { root }
+
+		for _, member in ipairs(queue) do
+			for _, link in ipairs(jointsOf(member)) do
+				local other = link.a == member and link.b or link.a
+
+				if other and not from[other] then
+					from[other] = member
+					queue[#queue + 1] = other
+				end
+			end
 		end
 
-		local _, group = assembly(self)
+		local part = self
+		reading = true
 
-		for _, member in ipairs(group) do
-			if member ~= root then
-				local lin, ang = at(member)
-				kept[member] = { lin, ang }
+		while part and part ~= root do
+			kept[part] = {
+				linear + (angular == zero and zero or angular:Cross(part.Position - root.Position)),
+				angular,
+			}
+			part = from[part]
+		end
+
+		reading = false
+	end
+
+	I.keepMotion = remember
+
+	local plainClone = methods.Clone
+
+	methods.Clone = function(self, ...)
+		local held = kept[self]
+		local made = plainClone(self, ...)
+
+		if held and made then
+			nodes[made].props.AssemblyLinearVelocity, nodes[made].props.AssemblyAngularVelocity = held[1], held[2]
+		end
+
+		return made
+	end
+
+	methods.clone = methods.Clone
+
+	table.insert(R.physics, function()
+		for root in pairs(motionRoots) do
+			local node = nodes[root]
+
+			if node and node.props.Anchored and world(root) then
+				for _, link in ipairs(jointsOf(root)) do
+					local other = link.a == root and link.b or link.a
+
+					if other then
+						remember(other)
+					end
+				end
 			end
+		end
+	end)
+
+	local readKeys = {
+		AssemblyAngularVelocity = true,
+		Velocity = true,
+		RotVelocity = true,
+		CFrame = true,
+		Position = true,
+		Orientation = true,
+		Rotation = true,
+		GetPivot = true,
+		Clone = true,
+	}
+
+	local function byScript()
+		for level = 3, 8 do
+			local source = debug.info(level, "s")
+
+			if not source then
+				return false
+			end
+
+			if source ~= "[C]" and source ~= "instances" then
+				return string.find(source, "Players.", 1, true) ~= nil
+			end
+		end
+
+		return false
+	end
+
+	I.readMotion = function(self, key)
+		if next(motionRoots) == nil or not readKeys[key] then
+			return
+		end
+
+		local node = nodes[self]
+
+		if key == "GetPivot" and node.info.isa.Model then
+			self = node.props.PrimaryPart
+			node = self and nodes[self]
+		end
+
+		if node and node.info.isa.BasePart and byScript() then
+			remember(self)
 		end
 	end
 
@@ -715,7 +850,6 @@ return function(D, I, api, R)
 	end
 
 	derive("BasePart", "AssemblyAngularVelocity", function(self)
-		remember(self)
 		return nodes[holder(self)].props.AssemblyAngularVelocity or zero
 	end, function(self, _, value)
 		spin(self, value)
@@ -733,7 +867,6 @@ return function(D, I, api, R)
 	end)
 
 	derive("BasePart", "Velocity", function(self)
-		remember(self)
 		local linear, angular = motion(self)
 
 		return linear + swing(self, angular, self.Position)
@@ -743,13 +876,16 @@ return function(D, I, api, R)
 	end)
 
 	derive("BasePart", "RotVelocity", function(self)
-		remember(self)
 		local _, angular = motion(self)
 
 		return angular
 	end, function(self, _, value)
 		keep(self, "AssemblyAngularVelocity", value)
 	end)
+
+	function methods.SetDesiredAngle(self, value)
+		self.DesiredAngle = tonumber(value)
+	end
 
 	function methods.GetVelocityAtPosition(self, position)
 		local linear, angular = motion(self)
@@ -797,6 +933,40 @@ return function(D, I, api, R)
 		local inertia = mass * (size.X * size.X + size.Y * size.Y + size.Z * size.Z) / 18
 		local _, angular = motion(self)
 		keep(self, "AssemblyAngularVelocity", angular + push / inertia)
+	end
+
+	local function referring(class, first, second, part)
+		local out = {}
+
+		for _, other in ipairs(methods.GetDescendants(I.service("Workspace"))) do
+			local node = nodes[other]
+
+			if node.info.isa[class] and (other[first] == part or other[second] == part) then
+				out[#out + 1] = other
+			end
+		end
+
+		table.sort(out, function(x, y)
+			return nodes[x].serial < nodes[y].serial
+		end)
+
+		return out
+	end
+
+	function methods.GetNoCollisionConstraints(self)
+		local out = {}
+
+		for _, joint in ipairs(referring("NoCollisionConstraint", "Part0", "Part1", self)) do
+			if joint.Enabled then
+				out[#out + 1] = joint
+			end
+		end
+
+		return out
+	end
+
+	function methods.GetConstraints(self)
+		return referring("Constraint", "Attachment0", "Attachment1", self)
 	end
 
 	function methods.GetJoints(self)
@@ -1248,8 +1418,18 @@ return function(D, I, api, R)
 	end
 
 	local function breakJoints(self)
+		local later = {}
+
 		for _, link in ipairs(jointsOf(self)) do
-			link.joint.Parent = nil
+			if nodes[link.joint].ClassName == "WeldConstraint" then
+				later[#later + 1] = link.joint
+			else
+				link.joint.Parent = nil
+			end
+		end
+
+		for _, joint in ipairs(later) do
+			joint.Parent = nil
 		end
 	end
 
@@ -1554,15 +1734,47 @@ return function(D, I, api, R)
 		end
 
 		local entered, ticket = setmetatable({}, { __mode = "k" }), 0
+		local enteredIn = setmetatable({}, { __mode = "k" })
 
-		table.insert(I.onPlaced, function(moved)
-			for _, instance in ipairs(moved) do
-				if nodes[instance].info.isa.BasePart and not entered[instance] and I.inGame(instance) then
-					ticket += 1
-					entered[instance] = ticket
+		local function track(moved)
+			local ordered = moved
+
+			if moved[2] then
+				ordered = { moved[1] }
+				local inside = {}
+
+				for _, instance in ipairs(moved) do
+					inside[instance] = true
+				end
+
+				local function after(instance)
+					for _, child in ipairs(instance:GetChildren()) do
+						after(child)
+
+						if inside[child] then
+							ordered[#ordered + 1] = child
+						end
+					end
+				end
+
+				after(moved[1])
+			end
+
+			for _, instance in ipairs(ordered) do
+				if nodes[instance].info.isa.BasePart then
+					local world = I.inGame(instance) and worldOf(instance) or nil
+
+					if enteredIn[instance] ~= world then
+						enteredIn[instance] = world
+						ticket += 1
+						entered[instance] = world and ticket or nil
+					end
 				end
 			end
-		end)
+		end
+
+		table.insert(I.onPlaced, track)
+		table.insert(I.onMoved, track)
 
 		local function listed(list)
 			if type(list) ~= "table" then
@@ -1624,7 +1836,7 @@ return function(D, I, api, R)
 				if class ~= "NoCollisionConstraint" and class ~= "VelocityMotor" and joint.Enabled ~= false then
 					if nodes[joint].info.isa.Constraint and class ~= "WeldConstraint" then
 						local x, y = joint.Attachment0, joint.Attachment1
-						local p, q = x and x.Parent, y and y.Parent
+						local p, q = x and x:FindFirstAncestorWhichIsA("BasePart"), y and y:FindFirstAncestorWhichIsA("BasePart")
 
 						if (p == a and q == b) or (p == b and q == a) then
 							return true
@@ -1873,7 +2085,7 @@ return function(D, I, api, R)
 				return
 			end
 
-			local to = value.Unit
+			local to = length == length and value.Unit or value
 			local c = x:Dot(to)
 
 			if c < -0.999999 then

@@ -196,6 +196,10 @@ return function(D, I, api, R)
 		node.parameters = node.parameters or {}
 
 		if not parameterKinds[typeof(value)] or value ~= value then
+			if type(value) == "table" and node.parameters[tostring(key)] == nil then
+				return
+			end
+
 			value = 0
 		end
 
@@ -281,21 +285,241 @@ return function(D, I, api, R)
 		local made = {}
 
 		for index, value in ipairs(list) do
-			made[index] = pinName(value)
-		end
+			if type(value) ~= "string" then
+				return
+			end
 
-		local held = pins(self)
-		local same = #held == #made
-
-		for index = 1, #made do
-			same = same and held[index] == made[index]
+			made[index] = value
 		end
 
 		nodes[self].pins = made
 
-		if not same or #made == 0 then
-			pinsChanged(self)
+		pinsChanged(self)
+	end
+
+	do
+		local function frameOfPart(part)
+			return I.raw(part, "CFrame") or D.CFrame.new()
 		end
+
+		local function driver(part)
+			for _, joint in ipairs(I.walk(I.game, {})) do
+				local class = nodes[joint].ClassName
+
+				if (class == "Motor6D" or class == "Motor") and joint.Part1 == part then
+					return joint
+				end
+			end
+
+			return nil
+		end
+
+		local function chain(self)
+			local from, to = self.ChainRoot, self.EndEffector
+
+			if not from or not to then
+				return {}
+			end
+
+			if to:IsA("Attachment") and not to:IsA("Bone") then
+				to = to.Parent
+			end
+
+			local out = {}
+
+			if to:IsA("Bone") then
+				local current = to
+
+				while current and current:IsA("Bone") do
+					table.insert(out, 1, current.WorldCFrame)
+
+					if current == from then
+						local above = current.Parent
+						out.before = above:IsA("Bone") and above.WorldCFrame or frameOfPart(above)
+
+						return out
+					end
+
+					current = current.Parent
+				end
+
+				if current == from then
+					table.insert(out, 1, frameOfPart(current))
+				end
+
+				return out
+			end
+
+			local current = to
+			local parents
+
+			while current and #out < 100 do
+				local joint = driver(current)
+
+				if not joint then
+					parents = nil
+
+					if #out == 0 then
+						out[1] = frameOfPart(current)
+					end
+
+					break
+				end
+
+				table.insert(out, 1, frameOfPart(joint.Part0) * joint.C0)
+				parents = driver(joint.Part0)
+
+				if current == from then
+					break
+				end
+
+				current = joint.Part0
+			end
+
+			if parents then
+				out.before = frameOfPart(parents.Part0) * parents.C0
+			end
+
+			return out
+		end
+
+		function methods.GetChainCount(self)
+			return math.max(#chain(self) - 1, 0)
+		end
+
+		function methods.GetChainLength(self)
+			local list, total = chain(self), 0
+
+			for index = 2, #list do
+				total = D.f32(total + D.f32((list[index].Position - list[index - 1].Position).Magnitude))
+			end
+
+			return total
+		end
+
+		local function index(value)
+			return math.floor(tonumber(value) + 0.5)
+		end
+
+		function methods.GetNodeWorldCFrame(self, at)
+			return chain(self)[index(at)] or D.CFrame.new()
+		end
+
+		function methods.GetNodeLocalCFrame(self, at)
+			local list = chain(self)
+			local i = index(at)
+			local here, before = list[i], list[i - 1] or i == 1 and list.before
+
+			if not here then
+				return D.CFrame.new()
+			end
+
+			return before and before:ToObjectSpace(here) or here
+		end
+
+		local all = {
+			"Root",
+			"Waist",
+			"Spine",
+			"Chest",
+			"Neck",
+			"HeadBase",
+			"LeftClavicle",
+			"LeftShoulder",
+			"LeftElbow",
+			"LeftWrist",
+			"RightClavicle",
+			"RightShoulder",
+			"RightElbow",
+			"RightWrist",
+			"LeftHip",
+			"LeftKnee",
+			"LeftAnkle",
+			"LeftToeBase",
+			"RightHip",
+			"RightKnee",
+			"RightAnkle",
+			"RightToeBase",
+		}
+		local r15 = {
+			"Root",
+			"Waist",
+			"Neck",
+			"LeftShoulder",
+			"LeftElbow",
+			"LeftWrist",
+			"RightShoulder",
+			"RightElbow",
+			"RightWrist",
+			"LeftHip",
+			"LeftKnee",
+			"LeftAnkle",
+			"RightHip",
+			"RightKnee",
+			"RightAnkle",
+		}
+		local r6 = { "Root", "Neck", "LeftShoulder", "RightShoulder", "LeftHip", "RightHip" }
+
+		function methods.GetJointNames()
+			return table.clone(all)
+		end
+
+		function methods.GetR15JointNames()
+			return table.clone(r15)
+		end
+
+		function methods.GetR6JointNames()
+			return table.clone(r6)
+		end
+
+		function methods.GetJointFromName(self, name)
+			for _, known in ipairs(all) do
+				if known:lower() == tostring(name):lower() then
+					return self[known]
+				end
+			end
+
+			return nil
+		end
+
+		local fingers = setmetatable({}, { __mode = "k" })
+
+		function methods.SetFingerControl(self, at, value)
+			local i = index(at)
+
+			if value == nil then
+				plain("Argument 2 missing or nil")
+			end
+
+			if i >= 1 and i <= 5 then
+				fingers[self] = fingers[self] or {}
+				fingers[self][i] = D.v3(
+					math.clamp(value.X, 0, 1),
+					math.clamp(value.Y, -1, 1),
+					math.clamp(value.Z, -1, 1)
+				)
+			end
+		end
+
+		function methods.GetFingerControl(self, at)
+			return fingers[self] and fingers[self][index(at)] or D.v3(0, 0, 0)
+		end
+
+		function methods.SetFingerTip(_, _, value)
+			if value == nil then
+				plain("Argument 2 missing or nil")
+			end
+		end
+
+		function methods.GetFingerTip()
+			return D.v3(0, 0, 0)
+		end
+
+		function methods.GetRawFinalTarget()
+			return D.CFrame.new()
+		end
+
+		methods.GetSmoothedFinalTarget = methods.GetRawFinalTarget
 	end
 
 	function methods.GetStyled(self, name)
@@ -484,16 +708,12 @@ return function(D, I, api, R)
 		local slots, strings = {}, 0
 
 		for _, key in ipairs(keys) do
-			if type(given[key]) == "string" then
-				strings += 1
-				slots[strings] = given[key]
-			end
-		end
-
-		for _, key in ipairs(keys) do
 			local entry = given[key]
 
-			if type(entry) == "table" and type(entry.Name) == "string" and type(entry.Slot) == "number" then
+			if type(entry) == "string" then
+				strings += 1
+				slots[strings] = entry
+			elseif type(entry) == "table" and type(entry.Name) == "string" and type(entry.Slot) == "number" then
 				local slot = whole(entry.Slot)
 
 				if slot >= 0 then
@@ -747,6 +967,9 @@ return function(D, I, api, R)
 		end
 
 		meta.__namecall = host.namecall
+		meta.__notmethod = function(_, name)
+			return plain(name .. " is not a valid member of User")
+		end
 		D.seal(meta)
 
 		local function whole(value, index)
@@ -904,6 +1127,7 @@ return function(D, I, api, R)
 	end
 
 	I.rawRaycast = methods.Raycast
+	I.unindexed = fresh
 
 	for _, name in ipairs({ "Raycast", "GetPartBoundsInBox", "GetPartBoundsInRadius", "GetPartsInPart" }) do
 		local previous = methods[name]

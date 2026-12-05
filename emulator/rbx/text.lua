@@ -264,6 +264,85 @@ return function(D, I, api, R, fonts)
 		return D.vec2(width, height)
 	end
 
+	local richTags = {
+		b = true,
+		i = true,
+		u = true,
+		s = true,
+		font = true,
+		stroke = true,
+		mark = true,
+		uc = true,
+		uppercase = true,
+		sc = true,
+		smallcaps = true,
+	}
+	local entities = { lt = "<", gt = ">", amp = "&", quot = '"', apos = "'" }
+
+	local function richRuns(text, size)
+		local lines, open, at = { {} }, {}, 1
+
+		local function failed()
+			error("Error parsing rich text", 0)
+		end
+
+		local function add(piece, now)
+			piece = piece:gsub("&(%a+);", entities)
+
+			if piece ~= "" then
+				local line = lines[#lines]
+				line[#line + 1] = { text = piece, size = now }
+			end
+		end
+
+		local now = size
+
+		while at <= #text do
+			local from, to, closing, tag, rest = text:find("<(/?)(%a+)([^<>]*)>", at)
+			local plainTo = from and from - 1 or #text
+			local piece = text:sub(at, plainTo)
+
+			if piece:find("<", 1, true) then
+				failed()
+			end
+
+			add(piece, now)
+
+			if not from then
+				break
+			end
+
+			tag = tag:lower()
+
+			if tag == "br" then
+				lines[#lines + 1] = {}
+			elseif closing == "/" then
+				local top = table.remove(open)
+
+				if not top or top.tag ~= tag then
+					failed()
+				end
+
+				now = top.size
+			else
+				if not richTags[tag] then
+					failed()
+				end
+
+				open[#open + 1] = { tag = tag, size = now }
+				now = tonumber(rest:match("size%s*=%s*[\"'](%d+)[\"']")) or now
+			end
+
+			at = to + 1
+		end
+
+		if #open > 0 then
+			failed()
+		end
+
+		return lines
+	end
+
 	function methods.GetTextBoundsAsync(self, params)
 		if params == nil then
 			error("Argument 1 missing or nil", 0)
@@ -287,7 +366,27 @@ return function(D, I, api, R, fonts)
 		local limit = params.Width > 0 and params.Width or math.huge
 		local size = params.Size
 		size = size == size and math.clamp(size >= 0 and math.floor(size) or math.ceil(size), 1, 100) or 1
-		local width, height = measure(name, params.Text, size, limit)
+		local width, height
+
+		if params.RichText then
+			width, height = 0, 0
+
+			for _, line in ipairs(richRuns(params.Text, size)) do
+				local across, tall = 0, 0
+
+				for _, run in ipairs(line) do
+					local w, h = measure(name, run.text, run.size, limit)
+					across += w
+					tall = math.max(tall, h)
+				end
+
+				width = math.max(width, across)
+				height += tall > 0 and tall or size
+			end
+		else
+			width, height = measure(name, params.Text, size, limit)
+		end
+
 		local bounds = D.vec2(width, height)
 
 		if alreadyLoaded(load) then

@@ -46,9 +46,16 @@ return function(
 	end
 
 	local processor = os.clock()
+	local absorbed, lag, frameStart, gameNow = 0, 0, nil, 0
+
+	local function late()
+		local spent = frameStart and os.clock() - frameStart or 0
+
+		return spent > 0.1 and spent or 0
+	end
 
 	function R.wall()
-		return time - start + os.clock() - processor
+		return time - start + os.clock() - processor - absorbed
 	end
 
 	D.wall = R.wall
@@ -457,6 +464,7 @@ return function(
 
 	local function failed(co, err, trace)
 		errored[co] = true
+		local logged = R.thrown and err ~= nil and R.thrown[err]
 
 		if type(err) ~= "string" and type(err) ~= "number" then
 			err = "Error occurred, no output from Luau."
@@ -482,7 +490,7 @@ return function(
 		end
 
 		local raiser = tostring(trace or ""):match("^%[C%] function ([%w_]+)")
-		local joined = raiser ~= nil and not builtins[raiser]
+		local joined = R.headless and not logged or raiser ~= nil and not builtins[raiser]
 
 		if not joined then
 			R.logged("MessageError", tostring(err))
@@ -509,6 +517,8 @@ return function(
 
 			if #frames > 0 then
 				text = table.concat({ text, "Stack Begin", table.concat(frames, "\n    "), "Stack End" }, "\n    ")
+			elseif R.headless then
+				text = table.concat({ text, "Stack Begin", "Stack End" }, "\n    ")
 			end
 
 			R.logged("MessageError", text)
@@ -523,10 +533,11 @@ return function(
 		end
 	end
 
-	function R.nonSuspended()
+	function R.nonSuspended(co)
 		local me = coroutine.running()
 		local was = errored[me]
-		failed(me, "cannot resume non-suspended coroutine", debug.traceback("", 2))
+		local dead = co and coroutine.status(co) == "dead" and debug.traceback(co) or ""
+		failed(me, "cannot resume non-suspended coroutine", dead ~= "" and dead or debug.traceback("", 2))
 		errored[me] = was
 	end
 
@@ -697,17 +708,38 @@ return function(
 	R.invent = config.invent
 
 	local depth, states = 0, setmetatable({}, { __mode = "k" })
+	local beats = 0
 
 	local function queue(item, how)
 		item.depth = depth + 1
 
 		if item.depth > 80 then
-			R.send(
-				"warn",
-				"",
-				how == "event" and "Maximum event re-entrancy depth exceeded"
-					or "Maximum re-entrancy depth (80) exceeded calling task.defer"
-			)
+			local message = "Maximum re-entrancy depth (80) exceeded"
+
+			if how == "task" then
+				message = message .. " calling task.defer"
+			elseif item.entry and item.entry.fn then
+				local name, line, source = debug.info(item.entry.fn, "nls")
+				message = "Maximum event re-entrancy depth exceeded for "
+					.. tostring(item.signal)
+					.. " when calling "
+					.. (name ~= "" and name or "anonymous function")
+					.. " on line "
+					.. line
+					.. " in "
+					.. source
+				deferred[#deferred + 1] = {
+					depth = 1,
+					args = table.pack(),
+					co = coroutine.create(function()
+						R.logged("MessageError", message)
+					end),
+				}
+
+				return
+			end
+
+			R.logged("MessageError", message)
 
 			return
 		end
@@ -717,9 +749,9 @@ return function(
 
 	local engineEvent = false
 
-	function R.deliver(co, entry, ...)
+	function R.deliver(co, entry, signal, ...)
 		if config.deferred and not engineEvent then
-			queue({ co = co, entry = entry, args = table.pack(...) }, "event")
+			queue({ co = co, entry = entry, signal = signal, args = table.pack(...) }, "event")
 		else
 			local was = engineEvent
 			engineEvent = false
@@ -740,7 +772,7 @@ return function(
 
 	function R.after(seconds, callback)
 		sleeping[#sleeping + 1] =
-			{ co = coroutine.create(callback), at = time + math.max(seconds, 1 / 60), args = table.pack() }
+			{ co = coroutine.create(callback), at = time + late() + math.max(seconds, 1 / 60), args = table.pack() }
 	end
 
 	function R.bindRender(name, priority, fn)
@@ -808,7 +840,7 @@ return function(
 		elseif select("#", ...) > 0 then
 			error("cannot spawn non-suspended coroutine with arguments", 0)
 		elseif status == "running" or status == "normal" or errored[co] or host.died(co) then
-			R.nonSuspended()
+			R.nonSuspended(co)
 		end
 
 		return co
@@ -838,7 +870,12 @@ return function(
 			seconds = 0
 		end
 
-		sleeping[#sleeping + 1] = { co = co, at = time + (seconds or 0), args = table.pack(...) }
+		sleeping[#sleeping + 1] = {
+			co = co,
+			at = time + late() + (seconds or 0) + (R.lead or 0),
+			key = time + math.max(seconds or 0, 1 / 60) + (R.lead or 0),
+			args = table.pack(...),
+		}
 		return co
 	end, "delay")
 
@@ -860,7 +897,12 @@ return function(
 		end
 
 		states[coroutine.running()] = "waiting"
-		sleeping[#sleeping + 1] = { co = coroutine.running(), at = time + math.max(seconds, 1 / 60), since = time }
+		sleeping[#sleeping + 1] =
+			{
+				co = coroutine.running(),
+				at = time + late() + math.max(seconds, 1 / 60) + (R.lead or 0),
+				since = time + late(),
+			}
 
 		return coroutine.yield()
 	end, "wait")
@@ -1090,7 +1132,7 @@ return function(
 
 	base.os = library({
 		clock = c(function()
-			return os.clock() - cpu + R.clock()
+			return os.clock() - cpu - absorbed + R.clock()
 		end, "clock"),
 		time = c(function(t)
 			if t then
@@ -1197,6 +1239,10 @@ return function(
 			if node then
 				local class = node.ClassName
 
+				if class == "Player" then
+					error("The current thread cannot create 'Player' (lacking capability WritePlayer)", 0)
+				end
+
 				if
 					class ~= "Folder"
 					and node.info.creatable ~= "new"
@@ -1273,7 +1319,7 @@ return function(
 		R.emit("require " .. show(module))
 
 		if type(module) == "number" then
-			error("require(assetId) cannot be called from a client.  assetId = " .. module, 0)
+			error("require(assetId) cannot be called from a client.  assetId = " .. module, 0)
 		end
 
 		if type(module) == "string" then
@@ -1350,7 +1396,7 @@ return function(
 	end, "tick")
 
 	base.time = c(function()
-		return R.clock()
+		return gameNow
 	end, "time")
 
 	for _, name in ipairs({ "elapsedTime", "ElapsedTime" }) do
@@ -1383,8 +1429,14 @@ return function(
 		seconds = math.max(type(seconds) == "number" and seconds or 0, 1 / 30)
 		R.emit("wait " .. string.format("%.3g", seconds))
 		local co = coroutine.running()
-		states[co] = "waiting"
-		sleeping[#sleeping + 1] = { co = co, at = time + seconds, since = time, legacy = true }
+		sleeping[#sleeping + 1] = {
+			co = co,
+			at = time + late() + seconds,
+			beat = late() == 0 and beats + math.max(2, math.ceil(seconds * 60 - 1e-6)) or nil,
+			since = time + late(),
+			legacy = true,
+			wait = true,
+		}
 		local waited = coroutine.yield()
 
 		return waited, R.clock()
@@ -1407,7 +1459,14 @@ return function(
 		end
 
 		return coroutine.create(function()
-			R.logged("MessageError", "attempt to call a " .. typeof(f) .. " value\n    ")
+			local message = "attempt to call a " .. typeof(f) .. " value"
+			local signal = R.I.nodes[R.I.service("ScriptContext")].signals.Error
+
+			if signal then
+				R.I.fire(signal, message, "", nil)
+			end
+
+			R.logged("MessageError", message .. "\n    ")
 		end)
 	end
 
@@ -1416,7 +1475,15 @@ return function(
 			error("Spawn function requires 1 argument", 0)
 		end
 
-		sleeping[#sleeping + 1] = { co = legacy((...)), at = time + 1 / 60, args = table.pack(0, 0), legacy = true }
+		sleeping[#sleeping + 1] =
+			{
+				co = legacy((...)),
+				at = time + late() + 1 / 30,
+				key = time + late() + 1 / 29,
+				since = time + late(),
+				beat = late() == 0 and beats + 2 or nil,
+				legacy = true,
+			}
 	end
 
 	base.spawn = c(legacySpawn, "spawn")
@@ -1430,8 +1497,12 @@ return function(
 		local seconds, f = ...
 		seconds = tonumber(seconds) or 0
 
-		sleeping[#sleeping + 1] =
-			{ co = legacy(f), at = time + math.max(seconds, 1 / 30), args = table.pack(0, 0), legacy = true }
+		sleeping[#sleeping + 1] = {
+			co = legacy(f),
+			at = time + late() + math.max(seconds, 1 / 30),
+			since = time + late(),
+			legacy = true,
+		}
 	end
 
 	base.delay = c(legacyDelay, "delay")
@@ -2049,7 +2120,7 @@ return function(
 			R.run(item.co, table.unpack(item.args, 1, item.args.n))
 			depth = 0
 		elseif errored[item.co] or host.died(item.co) then
-			R.nonSuspended()
+			R.nonSuspended(item.co)
 		end
 	end
 
@@ -2096,7 +2167,9 @@ return function(
 		local due, waiting = {}, {}
 
 		for i, item in ipairs(sleeping) do
-			if item.at <= upTo and (item.legacy or false) == old then
+			local ready = item.beat and beats >= item.beat or not item.beat and item.at <= upTo
+
+			if ready and (item.legacy or false) == old then
 				item.order = i
 				due[#due + 1] = item
 			else
@@ -2107,8 +2180,10 @@ return function(
 		sleeping = waiting
 
 		table.sort(due, function(a, b)
-			if a.at ~= b.at then
-				return a.at < b.at
+			local first, second = a.key or a.at, b.key or b.at
+
+			if first ~= second then
+				return first < second
 			end
 
 			return a.order < b.order
@@ -2120,15 +2195,23 @@ return function(
 			if coroutine.status(item.co) == "suspended" then
 				if item.args then
 					R.run(item.co, table.unpack(item.args, 1, item.args.n))
+				elseif item.legacy and not item.wait then
+					R.run(item.co, upTo - item.since, R.clock())
 				else
 					R.run(item.co, upTo - item.since)
 				end
-			elseif (errored[item.co] or host.died(item.co)) and item.args then
-				R.nonSuspended()
+			elseif (errored[item.co] or host.died(item.co)) and (item.args or item.legacy) then
+				R.nonSuspended(item.co)
 			end
 		end
 
 		return #due > 0
+	end
+
+	R.flush = flush
+
+	function R.finish(grace)
+		R.stopAt = time + grace
 	end
 
 	function R.frames(seconds)
@@ -2138,17 +2221,30 @@ return function(
 		local mark = math.clamp(seconds / 100, 0.5, 10)
 		local nextMark = time + mark
 
-		while time < target do
+		while time < target and not (R.stopAt and time >= R.stopAt) do
 			if time >= nextMark then
 				nextMark += mark
 				R.event("time", {}, true)
 			end
 
-			if wake(time + step, true) then
+			local now = os.clock()
+			local spent = frameStart and now - frameStart or 0
+			local delta = spent > 0.1 and spent or step
+			local sim = math.min(delta, 1 / 15)
+			frameStart = now
+
+			if delta > step then
+				absorbed += delta
+			end
+
+			time += delta
+
+			if wake(time, true) then
 				flush()
 			end
 
-			time += step
+			lag += delta - sim
+			gameNow = R.clock() - lag
 
 			local function signalled(name, ...)
 				local signal = I.nodes[runService].signals[name]
@@ -2161,37 +2257,37 @@ return function(
 			end
 
 			flush()
-			signalled("PreAnimation", step)
+			signalled("PreAnimation", sim)
 			flush()
 
 			for _, simulate in ipairs(R.physics) do
-				simulate(step)
+				simulate(sim)
 			end
 
 			flush()
-			signalled("Stepped", R.clock(), step)
-			signalled("PreSimulation", step)
+			signalled("Stepped", R.clock() - lag, sim)
+			signalled("PreSimulation", sim)
 
 			for _, after in ipairs(R.afterPreSimulation) do
-				after(step)
+				after(sim)
 			end
 
 			flush()
-			R.gameTime = R.clock()
+			R.gameTime = gameNow
 
 			if R.simulate then
-				R.simulate(step)
+				R.simulate(sim)
 			end
 
 			if R.touch() then
 				flush()
 			end
 
-			signalled("PostSimulation", step)
+			signalled("PostSimulation", sim)
 			flush()
 
 			for _, after in ipairs(R.afterSimulation) do
-				after(step)
+				after(sim)
 			end
 
 			flush()
@@ -2202,7 +2298,8 @@ return function(
 			end
 
 			pass()
-			signalled("Heartbeat", step)
+			signalled("Heartbeat", delta)
+			beats += 1
 			flush()
 			deliverLogs()
 			local tracing = D.tracer
@@ -2223,12 +2320,16 @@ return function(
 				return a.order < b.order
 			end)
 
+			R.lead = step
+
 			for _, item in ipairs(bound) do
 				R.run(coroutine.create(item.fn), step)
 			end
 
-			signalled("PreRender", step)
 			signalled("RenderStepped", step)
+			signalled("PreRender", step)
+			flush()
+			R.lead = nil
 
 			if R.layout() then
 				flush()

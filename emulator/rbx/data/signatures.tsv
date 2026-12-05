@@ -22,7 +22,7 @@ AdService	SubmitAdNotification	Void	int64;bool;bool;string;int64	RobloxScript
 AdService	UnregisterAdOpportunity	Void	Instance		
 AdService	GetAdAvailabilityNowAsync	ValueTable	Enum:AdFormat		yields
 AdService	GetAdAvailabilityNowForUniverseAsync	ValueTable	Enum:AdFormat;int64;bool	RobloxScript	
-AdService	GetCampaignEligibilityAsync	ValueTable	string;Instance		yields
+AdService	GetCampaignEligibilityAsync	ValueTable	string;Instance?		yields
 AdService	RegisterAdOpportunityAsync	Void	Instance;int64?		yields
 AdService	ShowRewardedVideoAdAsync	Enum	Instance;AdReward;int64?		yields
 AdService	ShowRewardedVideoAdAtClientAsync	Enum	int64	RobloxScript	

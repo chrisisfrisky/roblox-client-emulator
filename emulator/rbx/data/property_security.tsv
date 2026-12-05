@@ -325,6 +325,7 @@ Highlight	LineThickness	RobloxScript	RobloxScript
 Highlight	ReservedId	RobloxScript	RobloxScript
 HttpService	HttpEnabled		LocalUser
 Humanoid	CollisionType		Plugin
+Humanoid	UsesAvatarCollider		NotAccessible
 Humanoid	InternalDisplayName	RobloxScript	RobloxScript
 HumanoidDescription	NumberEmotesLoaded	RobloxScript	RobloxScript
 HumanoidDescription	ResetIncludesBodyParts	RobloxScript	RobloxScript

@@ -172,7 +172,13 @@ return function(D, api)
 			return table.clone(data[self].list)
 		end, "GetEnumItems"),
 		FromName = D.c(function(self, name)
-			return data[self].byName[name]
+			local record = data[self]
+
+			if name == "Unknown" and record.byName.None then
+				return record.byName.None
+			end
+
+			return record.byName[name]
 		end, "FromName"),
 		FromValue = D.c(function(self, value)
 			return data[self].byValue[value]
