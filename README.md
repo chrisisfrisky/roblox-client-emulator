@@ -64,11 +64,6 @@ its 36 tools:
     pip install black clang-format
     python scripts/format.py               # stylua, black, clang-format, prettier, then spacing
 
-## status
-
-`python emulator/check.py` reports 602/602 error texts, 381/381 datatype values bit identical, 61/66 behaviour cases
-identical and 97.4% of the probe lines matching studio.
-
 ## licence
 
 gpl-2.0-or-later, see `LICENSE`. parts of the emulator are derived from a gpl-2.0-or-later project, `NOTICE.md` lists
