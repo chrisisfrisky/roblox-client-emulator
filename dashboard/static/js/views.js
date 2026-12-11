@@ -17,9 +17,11 @@ import {
     lastPart,
     toast,
     caret,
+    segmented,
 } from "./core.js";
 
 import { tryChange, requestTry } from "./try.js";
+import { openHelp } from "./help.js";
 
 let stripRun = null;
 
@@ -76,21 +78,16 @@ async function trace(body, run, query, w) {
     const wanted = query.seq ? Number(query.seq) : null;
     const nav = (change) => w.go("trace", { show: query.show, find, q: advanced, ...change });
 
-    const seg = el(
-        "div.seg",
-        {},
-        SHOW.map(([key, label]) =>
-            el(
-                "button" + (showing[0] === key ? ".on" : ""),
-                { type: "button", onclick: () => nav({ show: key === "all" ? undefined : key, seq: undefined }) },
-                label,
-            ),
-        ),
+    const seg = segmented(
+        "show",
+        SHOW.map(([key, label]) => [key, label]),
+        showing[0],
+        (key) => nav({ show: key === "all" ? undefined : key, seq: undefined }),
     );
 
     const search = el("input.search", {
         "aria-label": "search the timeline",
-        placeholder: "search",
+        placeholder: "search, then enter  ( / )",
         value: find,
         spellcheck: "false",
     });
@@ -103,9 +100,9 @@ async function trace(body, run, query, w) {
     });
 
     const queryBox = el("input.query", {
-        "aria-label": "query",
+        "aria-label": "advanced filter",
         value: advanced,
-        placeholder: "query",
+        placeholder: "advanced filter, e.g. kind:call api:buffer.* t:0..5  (enter to apply)",
         title: QUERY_HELP,
         spellcheck: "false",
     });
@@ -119,7 +116,7 @@ async function trace(body, run, query, w) {
     queryBox.hidden = !advanced && localStorage.getItem("v2-query") !== "on";
 
     const queryBtn = btn(
-        "query",
+        "advanced",
         () => {
             queryBox.hidden = !queryBox.hidden;
             queryBox.classList.toggle("drop", !queryBox.hidden);
@@ -153,6 +150,25 @@ async function trace(body, run, query, w) {
         "fold repeats",
     );
 
+    queryBtn.setAttribute("aria-expanded", queryBox.hidden ? "false" : "true");
+
+    queryBtn.addEventListener("click", () =>
+        queryBtn.setAttribute("aria-expanded", queryBox.hidden ? "false" : "true"),
+    );
+
+    const queryRow = el(
+        "div.query-row",
+        {},
+        queryBox,
+        btn("syntax", () => openHelp("query"), "what the advanced filter understands", "quiet small"),
+    );
+
+    queryRow.hidden = queryBox.hidden;
+    new MutationObserver(() => (queryRow.hidden = queryBox.hidden)).observe(queryBox, { attributes: true });
+
+    table.tabIndex = 0;
+    table.setAttribute("aria-label", "events. j and k or the arrow keys move between them");
+
     put(
         body,
         el(
@@ -161,12 +177,12 @@ async function trace(body, run, query, w) {
             seg,
             search,
             queryBtn,
-            find || advanced || query.show ? btn("clear", () => w.go("trace"), "", "quiet small") : null,
+            find || advanced || query.show ? btn("clear filters", () => w.go("trace"), "", "quiet small") : null,
             el("span.grow"),
             foldBox,
             counter,
         ),
-        queryBox,
+        queryRow,
         strip,
         scale,
         table,
@@ -180,6 +196,7 @@ async function trace(body, run, query, w) {
     let loadedOnce = false;
     let lastRow = null;
     let repeat = 1;
+    let live = null;
     const keyOf = (e) => [e.k, e.api, e.target, e.site, e.line].join("\u0001");
 
     const load = async (limit = 300) => {
@@ -218,6 +235,7 @@ async function trace(body, run, query, w) {
         } catch (problem) {
             toast(problem);
             done = true;
+            clearInterval(live);
         }
 
         loading = false;
@@ -263,7 +281,13 @@ async function trace(body, run, query, w) {
             put(
                 scale,
                 el("span", {}, bySeq ? "#" + d.start : d.start.toFixed(2) + " s"),
-                el("span", {}, el("span.bad", {}, "errors"), "  ", el("span.send", {}, "network")),
+                el(
+                    "span.legend",
+                    {},
+                    el("span", {}, el("i.has-error"), "errors"),
+                    el("span", {}, el("i.has-send"), "network"),
+                    el("span", {}, el("i.has-call"), "engine calls"),
+                ),
                 el("span", {}, bySeq ? "#" + d.end : d.end.toFixed(2) + " s"),
             );
         })
@@ -296,7 +320,7 @@ async function trace(body, run, query, w) {
 
     scroller.addEventListener("scroll", onScroll);
 
-    const live = run.running
+    live = run.running
         ? setInterval(() => {
               done = false;
               load();
@@ -309,7 +333,11 @@ async function trace(body, run, query, w) {
         if (e.key === "/") {
             e.preventDefault();
             search.focus();
-        } else if (e.key === "j" || e.key === "k" || e.key === "ArrowDown" || e.key === "ArrowUp") {
+        } else if (
+            e.key === "j" ||
+            e.key === "k" ||
+            ((e.key === "ArrowDown" || e.key === "ArrowUp") && table.contains(document.activeElement))
+        ) {
             const rows = [...table.querySelectorAll("tr")];
             const at = rows.findIndex((x) => x.classList.contains("sel"));
 
@@ -360,7 +388,9 @@ function searchTable(body, total, columns, rowsOf, extra) {
     };
 
     search.addEventListener("input", fill);
+
     put(body, el("div.toolbar", {}, search, extra, el("span.grow"), count), el("div.panel", {}, table));
+
     fill();
 }
 
@@ -374,7 +404,20 @@ function needs(body, run, what, setting, label, w) {
         el(
             "div.panel",
             {},
-            el("div.outcome", {}, el("div.grow", {}, el("div.headline", {}, what + " not recorded"))),
+            el(
+                "div.outcome",
+                {},
+                el(
+                    "div.grow",
+                    {},
+                    el("div.headline", {}, what + " not recorded"),
+                    el(
+                        "p.dim",
+                        {},
+                        "this run was made with " + what + " off. " + label + " makes a new run with it on.",
+                    ),
+                ),
+            ),
             el(
                 "div.rows",
                 {},
@@ -582,7 +625,7 @@ async function checks(body, run, _q, w) {
                                   ),
                                   el("td.tight.dim.num", {}, c.n > 1 ? "×" + c.n : ""),
                                   el("td.tight.dim", { "data-site": c.site, "data-ln": c.line }, where(c.site, c.line)),
-                                  el("td.tight", {}, el("div.btns", {}, force(c, true), force(c, false))),
+                                  el("td.tight", {}, el("div.btns.nowrap-btns", {}, force(c, true), force(c, false))),
                               ),
                           ),
                   )

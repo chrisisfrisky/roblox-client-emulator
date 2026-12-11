@@ -1,4 +1,5 @@
-import { api, el, btn, action, state, put, panel, toast, go } from "./core.js";
+import { api, el, btn, action, state, put, panel, toast, go, tell } from "./core.js";
+import { confirmBox, promptBox } from "./dialog.js";
 
 const KINDS = ["LocalScript", "ModuleScript", "Script"];
 const STEPS = ["reply", "fire", "invoke"];
@@ -96,9 +97,9 @@ function rowList(make, items, empty) {
                           el(
                               "div.chain-tools",
                               {},
-                              btn("↑", () => move(i, -1), "earlier"),
-                              btn("↓", () => move(i, 1), "later"),
-                              btn("×", () => remove(i), "remove"),
+                              btn("↑", () => move(i, -1), "move up"),
+                              btn("↓", () => move(i, 1), "move down"),
+                              btn("×", () => remove(i), "remove this row", "danger"),
                           ),
                       ),
                   )
@@ -137,7 +138,7 @@ function rowList(make, items, empty) {
 
 function startRow(item) {
     const script = text("script", item.script, "dump:<n>, mine:<file> or file:<path>", "chain-scripts");
-    const path = text("path", item.path, "where it sits, e.g. Players.LocalName.PlayerGui.X (optional)", "chain-paths");
+    const path = text("path", item.path, "path (optional)", "chain-paths");
     const after = number("after", item.after, "0");
     const kind = choice("class", ["LocalScript", "Script"], item.class || "LocalScript");
     const name = item.name;
@@ -174,14 +175,14 @@ function mountRow(item) {
     const where = text(
         folder ? "under" : "path",
         folder ? item.under : item.path,
-        folder ? "parent path the files go under" : "full path, e.g. Players.LocalName.PlayerGui.Chat.Code.Main.Radar",
+        folder ? "parent path" : "path",
         "chain-paths",
     );
 
     const file = text(
         folder ? "glob" : "file",
         folder ? item.glob : item.file,
-        folder ? "files, e.g. dump/capture/mods/*_ModuleScript_*.bin" : "file in the game folder",
+        folder ? "files, glob" : "file",
         folder ? undefined : "chain-files",
     );
 
@@ -330,16 +331,7 @@ export async function chainEditor(name, { onSaved, onRemoved } = {}) {
                 "scripts, in start order",
                 null,
                 btn("+ script", () => starts.add(), "add a script that starts after the ones above"),
-                el(
-                    "div.pb",
-                    {},
-                    el(
-                        "p.dim.small",
-                        {},
-                        "the first one starts the run; each next one starts its delay after the first has run to its first yield",
-                    ),
-                    starts.box,
-                ),
+                el("div.pb", {}, starts.box),
             ),
             panel(
                 "modules mounted for require",
@@ -503,13 +495,21 @@ export async function chainEditor(name, { onSaved, onRemoved } = {}) {
             action(
                 "delete",
                 async () => {
-                    if (!confirm("delete the chain file " + name + ".json? its runs and cases stay")) return;
+                    const yes = await confirmBox(
+                        "delete the chain " + name + "?",
+                        "the file " + name + ".json is deleted from the game folder. its runs and cases stay.",
+                        { ok: "delete chain" },
+                    );
+
+                    if (!yes) return;
 
                     await api.post("chains/" + encodeURIComponent(name) + "/remove", { game: state.game });
+                    tell("chain " + name + " deleted");
                     await onRemoved?.();
                     go(state.game);
                 },
                 "delete this chain file",
+                "danger",
             ),
         ),
         error,
@@ -528,12 +528,25 @@ export async function chainEditor(name, { onSaved, onRemoved } = {}) {
 }
 
 export async function newChain(entry) {
-    const name = prompt("chain name (letters, digits, _ - .)", entry ? entry.path.split(".").pop() : "");
+    const name = await promptBox("new chain", {
+        label: "name",
+        value: entry ? entry.path.split(".").pop() : "",
+        placeholder: "e.g. radar_boot",
+        ok: "create",
+        hint:
+            "a chain starts scripts in order, with modules mounted and server steps. it is saved as chains/<name>.json in the game folder." +
+            (entry ? " it starts with " + entry.path.split(".").pop() + "." : ""),
+        check: (text) =>
+            !text
+                ? "give it a name"
+                : !/^[A-Za-z0-9_.-]+$/.test(text)
+                  ? "use letters, digits, _ - and . only"
+                  : state.scripts.some((s) => s.ref === "chain:" + text)
+                    ? "there is already a chain " + text
+                    : null,
+    });
 
-    if (!name || !name.trim()) return null;
-
-    if (state.scripts.some((s) => s.ref === "chain:" + name.trim()))
-        throw new Error("there is already a chain " + name.trim());
+    if (!name) return null;
 
     const c = { title: name.trim(), entry: { script: entry ? entry.ref : "file:" } };
 

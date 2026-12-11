@@ -19,6 +19,7 @@ import {
     entry,
     toast,
     caret,
+    iconBtn,
 } from "./core.js";
 
 let drawn = 0;
@@ -26,13 +27,16 @@ let drawn = 0;
 export async function details(right, selection) {
     const mine = ++drawn;
 
-    if (!selection) return put(right);
+    if (!selection) {
+        setTimeout(() => mine === drawn && put(right), 600);
+        return;
+    }
 
     const opening = !right.firstChild;
     const target = selection.target;
     const [kind, ...rest] = target.split(":");
     const value = rest.join(":");
-    const close = btn("close", () => select(null), "esc", "quiet small");
+    const close = iconBtn("close", "close details (esc)", () => select(null));
     const sections = [];
     let title = "details";
     let labelTarget = null;
@@ -242,16 +246,26 @@ export async function details(right, selection) {
                 await loadLabels();
                 saved(input, text.trim() ? "saved" : "removed");
             },
-            { placeholder: "e.g. keyLengthCheck", value: state.labels.get(t) || "", keep: true },
+            {
+                placeholder: "e.g. keyLengthCheck",
+                value: state.labels.get(t) || "",
+                keep: true,
+                submit: "save",
+                submitTitle: "save the name, or save it empty to remove it",
+            },
         );
 
         sections.push(sec(label, input));
     }
 
     let notes = [];
+    let messages = [];
 
     try {
-        ({ notes } = await api.get("notes", { game: state.game, target }));
+        [{ notes }, { messages }] = await Promise.all([
+            api.get("notes", { game: state.game, target }),
+            api.get("messages", { game: state.game, all: 1 }),
+        ]);
     } catch {}
 
     if (mine !== drawn) return;
@@ -264,10 +278,11 @@ export async function details(right, selection) {
 
     const ask = entry(
         "ask the agent",
-        (text) =>
-            api.post("messages", { game: state.game, text, ref: target }).then(() => saved(ask, "sent to the agent")),
-        { placeholder: "ask the agent" },
+        (text) => api.post("messages", { game: state.game, text, ref: target }).then(() => details(right, selection)),
+        { placeholder: "ask the agent about this", submit: "send" },
     );
+
+    const asked = messages.filter((m) => m.ref === target);
 
     sections.push(
         sec(
@@ -294,7 +309,20 @@ export async function details(right, selection) {
         ),
     );
 
-    sections.push(sec("agent", ask));
+    sections.push(
+        sec(
+            "agent",
+            asked.map((m) =>
+                el(
+                    "div.note",
+                    {},
+                    el("span.tag" + (m.done ? ".ok" : ""), {}, m.done ? "answered" : "waiting"),
+                    el("span.wrap.grow", {}, m.text),
+                ),
+            ),
+            ask,
+        ),
+    );
 
     if (opening) {
         right.classList.add("opening");
@@ -333,7 +361,7 @@ function bookmark(actions, run, seq) {
 
     input.style.marginTop = "8px";
     actions.after(input);
-    input.focus();
+    input.input.focus();
 }
 
 function quote(text) {

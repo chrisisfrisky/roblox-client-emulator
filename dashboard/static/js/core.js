@@ -1,3 +1,7 @@
+import { THEMES, prefs, setPref } from "./prefs.js";
+
+export { THEMES };
+
 const TOKEN = document.querySelector('meta[name="token"]').content;
 
 export class ApiError extends Error {}
@@ -39,6 +43,104 @@ export function put(node, ...kids) {
     return node;
 }
 
+const PASSING = new Set(["arrive", "working"]);
+const drawn = new WeakMap();
+
+function shapeOf(node, out) {
+    if (node.nodeType === 3) {
+        out.push("#" + node.data);
+        return;
+    }
+
+    if (node.nodeType !== 1 || node.classList.contains("ind")) return;
+
+    const attrs = [];
+
+    for (const a of node.attributes) {
+        if (a.name === "class") {
+            const cls = [...node.classList].filter((c) => !PASSING.has(c)).sort().join(" ");
+
+            if (cls) attrs.push("class=" + cls);
+        } else if (a.name === "style" && !a.value.trim()) continue;
+        else if (a.name !== "disabled" || !node.classList.contains("working")) attrs.push(a.name + "=" + a.value);
+    }
+
+    if (node.type === "checkbox" || node.type === "radio") attrs.push(":checked=" + node.checked);
+    else if (/^(INPUT|TEXTAREA|SELECT)$/.test(node.tagName)) attrs.push(":value=" + node.value);
+
+    out.push("<" + node.tagName + " " + attrs.sort().join(" "));
+
+    for (const kid of node.childNodes) shapeOf(kid, out);
+
+    out.push(">");
+}
+
+export function shape(node) {
+    const out = [];
+    shapeOf(node, out);
+    return out.join("\u0000");
+}
+
+export function patch(container, ...kids) {
+    const fresh = kids
+        .flat(Infinity)
+        .filter((k) => k !== null && k !== undefined && k !== false)
+        .map((k) => (k instanceof Node ? k : document.createTextNode(String(k))));
+
+    const live = [...container.childNodes];
+    const shapes = new Map();
+
+    const shapeAt = (i) => {
+        if (!shapes.has(i)) shapes.set(i, shape(fresh[i]));
+
+        return shapes.get(i);
+    };
+
+    const keep = (old, i) => {
+        if (old === fresh[i]) return true;
+
+        const next = shapeAt(i);
+
+        if (drawn.get(old) !== next && shape(old) !== next) return false;
+
+        drawn.set(old, next);
+
+        return true;
+    };
+
+    const swap = (old, i) => {
+        old.replaceWith(fresh[i]);
+        drawn.set(fresh[i], shapeAt(i));
+    };
+
+    let start = 0;
+
+    while (start < live.length && start < fresh.length && keep(live[start], start)) start++;
+
+    let liveEnd = live.length;
+    let freshEnd = fresh.length;
+
+    while (liveEnd > start && freshEnd > start && keep(live[liveEnd - 1], freshEnd - 1)) {
+        liveEnd--;
+        freshEnd--;
+    }
+
+    if (liveEnd === freshEnd) {
+        for (let i = start; i < freshEnd; i++) if (!keep(live[i], i)) swap(live[i], i);
+
+        return;
+    }
+
+    const anchor = live[liveEnd] || null;
+
+    for (let i = start; i < liveEnd; i++) live[i].remove();
+
+    for (let i = start; i < freshEnd; i++) {
+        container.insertBefore(fresh[i], anchor);
+        drawn.set(fresh[i], shapeAt(i));
+    }
+}
+
 export function el(tag, attrs, ...kids) {
     const [head, ...classes] = tag.split(".");
     const [name, id] = head.split("#");
@@ -65,7 +167,106 @@ export function el(tag, attrs, ...kids) {
         node.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
     }
 
+    if (attrs?.onclick && classes.includes("link") && !node.hasAttribute("tabindex")) node.tabIndex = 0;
+
     return node;
+}
+
+const ICONS = {
+    search: "M7 12.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM11 11l3.5 3.5",
+    settings:
+        "M2 4.5h6.2M11.8 4.5H14M2 11.5h1.2M6.8 11.5H14M10 2.7a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM5 9.7a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z",
+    help: "M8 14.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM6.2 6.3a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.5M8 11.4v.2",
+    close: "M4 4l8 8M12 4l-8 8",
+    more: "M3.5 8h.01M8 8h.01M12.5 8h.01",
+    menu: "M2.5 4h11M2.5 8h11M2.5 12h11",
+    trash: "M2.5 4.5h11M6 4.5V3h4v1.5M4 4.5l.7 9h6.6l.7-9",
+    plus: "M8 3v10M3 8h10",
+    activity: "M1.5 8h3l2-5 3 10 2-5h3",
+    sidebar: "M2 3h12v10H2zM6 3v10",
+    keyboard: "M1.5 4h13v8h-13zM4 6.5h.01M6.5 6.5h.01M9 6.5h.01M11.5 6.5h.01M4.5 9.5h7",
+    bookmark: "M4 2.5h8v11L8 10.5l-4 3z",
+};
+
+export function icon(name, label) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", ICONS[name] || "");
+
+    if (name === "more") path.setAttribute("stroke-width", "2.4");
+
+    svg.append(path);
+
+    return label ? [svg, el("span.sr", {}, label)] : svg;
+}
+
+export function iconBtn(name, label, onclick, cls = "") {
+    const button = btn(icon(name), onclick, label, "quiet icon-btn " + cls);
+    button.setAttribute("aria-label", label);
+
+    return button;
+}
+
+export function segmented(label, options, value, onpick, cls = "") {
+    const box = el("div.seg" + (cls ? "." + cls : ""), { role: "radiogroup", "aria-label": label });
+
+    const pick = (button) => {
+        for (const b of box.children) {
+            const on = b === button;
+            b.classList.toggle("on", on);
+            b.setAttribute("aria-checked", on ? "true" : "false");
+            b.tabIndex = on ? 0 : -1;
+        }
+
+        onpick(button.dataset.v);
+    };
+
+    for (const [v, text, title] of options) {
+        const on = String(v) === String(value);
+
+        box.append(
+            el(
+                "button" + (on ? ".on" : ""),
+                {
+                    type: "button",
+                    role: "radio",
+                    "aria-checked": on ? "true" : "false",
+                    tabindex: on ? "0" : "-1",
+                    "data-v": v,
+                    title,
+                    onclick: (e) => pick(e.currentTarget),
+                },
+                text,
+            ),
+        );
+    }
+
+    if (!box.querySelector(".on") && box.firstChild) box.firstChild.tabIndex = 0;
+
+    box.addEventListener("keydown", (e) => {
+        const all = [...box.children];
+        const at = all.indexOf(document.activeElement);
+        let next = null;
+
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") next = all[(at + 1) % all.length];
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = all[(at - 1 + all.length) % all.length];
+        else if (e.key === "Home") next = all[0];
+        else if (e.key === "End") next = all[all.length - 1];
+
+        if (!next) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+        next.focus();
+        pick(next);
+    });
+
+    return box;
 }
 
 export const btn = (label, onclick, title, cls = "") =>
@@ -98,7 +299,11 @@ export function action(label, run, title, cls = "") {
     return button;
 }
 
-export function entry(name, onenter, { placeholder, multiline = false, value = "", keep = false } = {}) {
+export function entry(
+    name,
+    onenter,
+    { placeholder, multiline = false, value = "", keep = false, submit = "add", submitTitle } = {},
+) {
     const input = el(multiline ? "textarea" : "input", {
         "aria-label": name,
         placeholder,
@@ -109,30 +314,48 @@ export function entry(name, onenter, { placeholder, multiline = false, value = "
 
     input.value = value;
 
-    input.addEventListener("keydown", (e) => {
-        e.stopPropagation();
-
-        if (e.key !== "Enter" || (multiline && !e.ctrlKey)) return;
-
-        e.preventDefault();
+    const send = () => {
         const text = input.value;
 
-        if (!keep && !text.trim()) return;
+        if (!keep && !text.trim()) return input.focus();
         if (!keep) input.value = "";
+
+        sync();
 
         Promise.resolve()
             .then(() => onenter(text, input))
             .catch((problem) => {
                 if (!input.value) input.value = text;
 
+                sync();
                 toast(problem);
             });
+    };
+
+    const button = btn(submit, send, submitTitle || (multiline ? "ctrl+enter" : "enter"), "small");
+    const sync = () => button.classList.toggle("ready", keep || !!input.value.trim());
+
+    input.addEventListener("input", sync);
+
+    input.addEventListener("keydown", (e) => {
+        e.stopPropagation();
+
+        if (e.key === "Escape") return input.blur();
+        if (e.key !== "Enter" || (multiline && !e.ctrlKey)) return;
+
+        e.preventDefault();
+        send();
     });
 
-    return input;
+    sync();
+
+    const box = el("div.entry", {}, input, button);
+    box.input = input;
+
+    return box;
 }
 
-export function toast(problem) {
+export function toast(problem, kind = "bad") {
     document.querySelector(".toast")?.remove();
 
     const leave = () => {
@@ -140,10 +363,18 @@ export function toast(problem) {
         setTimeout(() => node.remove(), 240);
     };
 
-    const node = el("div.toast", { onclick: leave }, problem?.message || String(problem));
+    const node = el("div.toast." + kind, {
+        role: kind === "bad" ? "alert" : "status",
+        onclick: leave,
+        title: "click to dismiss",
+    });
+
     document.body.append(node);
-    setTimeout(leave, 8000);
+    requestAnimationFrame(() => put(node, problem?.message || String(problem)));
+    setTimeout(leave, kind === "bad" ? 9000 : 4000);
 }
+
+export const tell = (text) => toast(text, "ok");
 
 let openMenu = null;
 let menuAnchor = null;
@@ -156,16 +387,19 @@ export function menu(anchor, items, { width } = {}) {
 
     const box = el(
         "div.menu",
-        {},
+        { role: "menu" },
         items.map((item) =>
             item.section
-                ? el("div.label", {}, item.section)
+                ? el("div.label", { role: "presentation" }, item.section)
                 : el(
-                      "button.opt" + (item.on ? ".on" : ""),
+                      "button.opt" + (item.on ? ".on" : "") + (item.danger ? ".danger" : ""),
                       {
                           type: "button",
+                          role: "menuitem",
+                          tabindex: "-1",
+                          title: item.title,
                           onclick: () => {
-                              closeMenu();
+                              closeMenu(true);
                               item.run();
                           },
                       },
@@ -175,6 +409,29 @@ export function menu(anchor, items, { width } = {}) {
                   ),
         ),
     );
+
+    box.addEventListener("keydown", (e) => {
+        const opts = [...box.querySelectorAll(".opt")];
+        const at = opts.indexOf(document.activeElement);
+        let next = null;
+
+        if (e.key === "ArrowDown") next = opts[(at + 1) % opts.length];
+        else if (e.key === "ArrowUp") next = opts[(at - 1 + opts.length) % opts.length];
+        else if (e.key === "Home") next = opts[0];
+        else if (e.key === "End") next = opts[opts.length - 1];
+        else if (e.key === "Escape") {
+            e.preventDefault();
+            e.stopPropagation();
+            closeMenu(true);
+
+            return;
+        } else if (e.key === "Tab") closeMenu();
+
+        if (!next) return;
+
+        e.preventDefault();
+        next.focus();
+    });
 
     document.body.append(box);
     const r = anchor.getBoundingClientRect();
@@ -195,6 +452,8 @@ export function menu(anchor, items, { width } = {}) {
 
     openMenu = box;
     anchor.classList.add("open");
+    anchor.setAttribute("aria-expanded", "true");
+    (box.querySelector(".opt.on") || box.querySelector(".opt"))?.focus({ preventScroll: true });
     setTimeout(() => document.addEventListener("mousedown", outside), 0);
 }
 
@@ -202,38 +461,30 @@ function outside(e) {
     if (openMenu && !openMenu.contains(e.target) && !menuAnchor?.contains(e.target)) closeMenu();
 }
 
-export function closeMenu() {
+export function closeMenu(refocus = false) {
     if (!openMenu) return false;
 
     const box = openMenu;
+    const anchor = menuAnchor;
     box.classList.add("closing");
     setTimeout(() => box.remove(), 240);
     openMenu = null;
-    menuAnchor?.classList.remove("open");
+    anchor?.classList.remove("open");
+    anchor?.setAttribute("aria-expanded", "false");
     menuAnchor = null;
     document.removeEventListener("mousedown", outside);
+
+    if (refocus && anchor?.isConnected && box.contains(document.activeElement)) anchor.focus({ preventScroll: true });
 
     return true;
 }
 
-export const THEMES = [
-    ["graphite", "graphite", ["#0d0d0e", "#ececed"]],
-    ["paper", "paper", ["#fbfbfa", "#161616"]],
-    ["slate", "slate", ["#0c0f15", "#8aa6ff"]],
-    ["ember", "ember", ["#110f0d", "#e8945a"]],
-];
-
 export function theme() {
-    return document.documentElement.dataset.theme || "graphite";
+    return prefs().theme;
 }
 
 export function setTheme(name) {
-    const root = document.documentElement;
-    root.classList.add("theming");
-    root.dataset.theme = name;
-    localStorage.setItem("v2-theme", name);
-    clearTimeout(setTheme.timer);
-    setTheme.timer = setTimeout(() => root.classList.remove("theming"), 520);
+    setPref("theme", name);
 }
 
 export function swatch(colors) {
@@ -459,7 +710,16 @@ export function where(site, ln) {
 
 export function route() {
     const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
-    const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
+    const parts = path
+        .split("/")
+        .filter(Boolean)
+        .map((part) => {
+            try {
+                return decodeURIComponent(part);
+            } catch {
+                return part;
+            }
+        });
 
     return {
         game: parts[0],
@@ -532,6 +792,10 @@ export function scriptByRef(ref) {
 export const KINDS = { LocalScript: "client", ModuleScript: "module", Script: "server", Chain: "chain" };
 
 export function redraw(container, ...children) {
+    keepState(container, () => put(container, ...children));
+}
+
+export function keepState(container, change) {
     const typed = new Map();
 
     for (const input of container.querySelectorAll("input:not([type=checkbox]), textarea")) {
@@ -554,7 +818,7 @@ export function redraw(container, ...children) {
 
     const scroller = container.closest("#main, #right") || container;
     const scroll = scroller.scrollTop;
-    put(container, ...children);
+    change();
 
     for (const node of container.querySelectorAll("details[data-key]"))
         if (open.has(node.dataset.key)) node.open = true;
@@ -567,7 +831,11 @@ export function redraw(container, ...children) {
         if (focusKey && key === focusKey) {
             input.focus();
 
-            if (caret) input.setSelectionRange(caret[0], caret[1]);
+            if (caret) {
+                try {
+                    input.setSelectionRange(caret[0], caret[1]);
+                } catch {}
+            }
         }
     }
 

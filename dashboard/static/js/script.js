@@ -172,7 +172,7 @@ export async function scriptScreen(main, r) {
     await draw();
 
     return onActivity((row) => {
-        if (row.kind === "run") draw().catch(() => {});
+        if (row.kind === "run" && !state.leaving) draw().catch(() => {});
     });
 }
 

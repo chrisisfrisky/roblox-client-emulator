@@ -232,6 +232,9 @@ def validate(data):
     entry = data.get("entry")
     need(isinstance(entry, dict) and entry.get("script"), "a chain needs entry: {script, path}")
 
+    for key in ("then", "mount", "add"):
+        need(isinstance(data.get(key) or [], list), "%s is a list" % key)
+
     for item in [entry] + list(data.get("then") or []):
         need(isinstance(item, dict) and item.get("script"), "each script to start needs script")
         need(item.get("path") is None or OBJECT_PATH.match(str(item["path"])), "bad script path %r" % item.get("path"))
@@ -243,7 +246,6 @@ def validate(data):
             isinstance(after, (int, float)) and not isinstance(after, bool) and 0 <= after <= 3600, "after is 0..3600 s"
         )
 
-    need(isinstance(data.get("then", []), list), "then is a list")
     need(isinstance(data.get("tree", True), bool), "tree is true or false")
 
     for item in data.get("mount") or []:
@@ -261,7 +263,10 @@ def validate(data):
                 "numbers is [low, high]",
             )
         else:
-            need(OBJECT_PATH.match(str(item.get("path"))) and item.get("file"), "a mount needs path and file (or glob)")
+            need(
+                OBJECT_PATH.match(str(item.get("path"))) and isinstance(item.get("file"), str) and item["file"],
+                "a mount needs path and file (or glob)",
+            )
 
     for item in data.get("add") or []:
         need(isinstance(item, dict) and OBJECT_PATH.match(str(item.get("path"))), "an added object needs a path")
@@ -271,7 +276,10 @@ def validate(data):
     need(isinstance(script_for, dict), "script_for is {module path: script path}")
 
     for module, script in script_for.items():
-        need(OBJECT_PATH.match(module) and OBJECT_PATH.match(str(script)), "script_for takes full paths")
+        need(
+            OBJECT_PATH.match(module) and isinstance(script, str) and OBJECT_PATH.match(script),
+            "script_for takes full paths",
+        )
 
     if "scenario" in data:
         data["scenario"] = clean_scenario(data["scenario"] or [])

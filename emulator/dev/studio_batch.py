@@ -10,7 +10,8 @@ PORT = 8766
 
 
 def source(name):
-    return (TESTS / "harness.luau").read_text("utf-8") + (TESTS / (name + ".luau")).read_text("utf-8") + "\nfinish()\n"
+    harness, body = (TESTS / "harness.luau").read_text("utf-8"), (TESTS / (name + ".luau")).read_text("utf-8")
+    return harness + "\n" + body + "\nfinish()\n"
 
 
 class Handler(BaseHTTPRequestHandler):

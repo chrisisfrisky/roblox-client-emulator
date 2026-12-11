@@ -1,5 +1,4 @@
 import argparse
-import json
 import re
 import subprocess
 import sys
@@ -31,6 +30,16 @@ def python(*args, timeout=900):
     return done.stdout.decode("utf-8", "replace") + done.stderr.decode("utf-8", "replace")
 
 
+def fresh(name):
+    (WORK / name).unlink(missing_ok=True)
+    return "_work/" + name
+
+
+def read(name):
+    path = WORK / name
+    return path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+
+
 def last(pattern, text, fallback="FAILED"):
     found = re.findall(pattern, text)
     return found[-1] if found else fallback + ": " + text.strip().splitlines()[-1][:160] if text.strip() else fallback
@@ -54,8 +63,9 @@ def tracing():
         "_work/checks.out",
     ]
 
+    fresh("checks.out")
     python(*base)
-    text = (WORK / "checks.out").read_text(encoding="utf-8", errors="replace")
+    text = read("checks.out")
 
     wanted = [
         "999000111 == 182381238 -> false",
@@ -69,8 +79,9 @@ def tracing():
     ]
 
     found = sum(w in text for w in wanted)
+    fresh("checks.out")
     python(*base, "--force", "Players.LocalName.PlayerScripts.checks|3|3=true")
-    forced = "print: right game" in (WORK / "checks.out").read_text(encoding="utf-8", errors="replace")
+    forced = "print: right game" in read("checks.out")
     print("tracing    %d/%d comparisons, forcing %s" % (found, len(wanted), "ok" if forced else "FAILED"))
 
 
@@ -87,7 +98,7 @@ def main():
     parser.add_argument("--no-local", action="store_true", help="skip the checks in _local/")
     args = parser.parse_args()
 
-    python("run.py", "tests/fidelity/errors.luau", "--out", "_work/errors.out", "--head", "0")
+    python("run.py", "tests/fidelity/errors.luau", "--out", fresh("errors.out"), "--head", "0")
     out = python("checks/conformance.py", "rbx/data/studio_errors_client.txt", "_work/errors.out")
     print("errors    ", last(r"\d+ checks, \d+ differ", out))
     found = re.findall(r"(\d+) checks, (\d+) differ", out)
@@ -95,8 +106,8 @@ def main():
     if found:
         record(errors=int(found[-1][0]) - int(found[-1][1]), errors_total=int(found[-1][0]))
 
-    python("run.py", "tests/fidelity/values.luau", "--out", "_work/values.out", "--head", "0")
-    text = (WORK / "values.out").read_text(encoding="utf-8", errors="replace")
+    python("run.py", "tests/fidelity/values.luau", "--out", fresh("values.out"), "--head", "0")
+    text = read("values.out")
     (WORK / "values.stripped").write_text(re.sub(r"(?m)^print: ", "", text), encoding="utf-8")
     out = python("checks/values_diff.py", "rbx/data/studio_values.txt", "_work/values.stripped")
     print("values    ", last(r"\d+ checks, \d+ not bit identical", out))

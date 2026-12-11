@@ -32,7 +32,7 @@ def main():
 
     local = (
         '<Item class="LocalScript"><Properties><string name="Name">%s</string><ProtectedString name="Source">%s</ProtectedString></Properties></Item>'
-        % (name, escape(source))
+        % (escape(name), escape(source))
     )
 
     player = (

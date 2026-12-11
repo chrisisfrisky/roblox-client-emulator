@@ -469,12 +469,10 @@ class Workspace:
         return self.rows("select * from activity where id > ? order by id limit ?", (after, limit))
 
     def wait_activity(self, after, timeout):
-        newest = self.one("select max(id) n from activity")["n"] or 0
-
-        if newest > after:
-            return True
-
         with self.listeners:
+            if (self.one("select max(id) n from activity")["n"] or 0) > after:
+                return True
+
             self.listeners.wait(timeout)
 
         return (self.one("select max(id) n from activity")["n"] or 0) > after
@@ -535,9 +533,12 @@ def describe_change(change):
         parts.append("watch %s" % value)
 
     for step in change.get("scenario") or []:
-        if "fire" in step:
+        if "fire" in step or "invoke" in step:
+            key = "fire" if "fire" in step else "invoke"
+
             parts.append(
-                "server fires %s at %ss %s" % (step.get("fire"), step.get("at", 0), json.dumps(step.get("args", [])))
+                "server %ss %s at %ss %s"
+                % (key, step.get(key), step.get("at", 0), json.dumps(step.get("args", [])))
             )
         else:
             parts.append("server answers %s with %s" % (step.get("reply"), json.dumps(step.get("values", []))))

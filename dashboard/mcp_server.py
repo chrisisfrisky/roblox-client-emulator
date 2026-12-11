@@ -2,7 +2,7 @@ import json
 import subprocess
 import sys
 import time
-from urllib.parse import quote
+from urllib.parse import quote as url_quote
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -15,6 +15,10 @@ started_here = None
 
 class Problem(Exception):
     pass
+
+
+def quote(text):
+    return url_quote(str(text), safe="")
 
 
 def session():
@@ -251,7 +255,7 @@ def wait_for(run_id, timeout):
     deadline = time.time() + max(1, min(float(timeout or 120), 600))
 
     while True:
-        data = get("/api/v2/runs/" + run_id)
+        data = get("/api/v2/runs/" + quote(run_id))
 
         if not data["running"] or time.time() > deadline:
             return data
@@ -446,7 +450,7 @@ def remove_item(a):
     ["game", "what"],
 )
 def clear(a):
-    return post("/api/v2/clear/" + a["what"], {"game": a["game"]})
+    return post("/api/v2/clear/" + quote(a["what"]), {"game": a["game"]})
 
 
 @tool(
@@ -486,7 +490,7 @@ def wait_run(a):
 
 @tool("stop_run", "stop a run", {"run": RUN}, ["run"])
 def stop_run(a):
-    return post("/api/v2/runs/%s/stop" % a["run"], {})
+    return post("/api/v2/runs/%s/stop" % quote(a["run"]), {})
 
 
 @tool(
@@ -496,7 +500,8 @@ def stop_run(a):
     ["run"],
 )
 def get_run(a):
-    return run_view(get("/api/v2/runs/" + a["run"]), set(a.get("parts") or ["trust", "blockers", "errors"]))
+    parts = set(a.get("parts") or ["trust", "blockers", "errors"])
+    return run_view(get("/api/v2/runs/" + quote(a["run"])), parts)
 
 
 @tool(
@@ -548,7 +553,7 @@ def query_events(a):
     limit = max(1, min(int(a.get("limit") or 100), 500))
 
     data = get(
-        "/api/v2/runs/%s/events" % a["run"],
+        "/api/v2/runs/%s/events" % quote(a["run"]),
         q=a.get("filter") or "",
         after=a.get("after") or 0,
         limit=limit,
@@ -575,7 +580,7 @@ def query_events(a):
 def events_around(a):
     seq = int(a["seq"])
     low, high = max(1, seq - int(a.get("before") or 15)), seq + int(a.get("after") or 15)
-    data = get("/api/v2/runs/%s/events" % a["run"], q="seq:%d..%d" % (low, high), limit=high - low + 1)
+    data = get("/api/v2/runs/%s/events" % quote(a["run"]), q="seq:%d..%d" % (low, high), limit=high - low + 1)
 
     return "\n".join(("> " if e["seq"] == seq else "  ") + render(e) for e in data["events"]) or "no such events"
 
@@ -593,7 +598,7 @@ def events_around(a):
     ["run", "seq"],
 )
 def inspect_event(a):
-    data = post("/api/v2/runs/%s/inspect" % a["run"], {"seq": int(a["seq"])})
+    data = post("/api/v2/runs/%s/inspect" % quote(a["run"]), {"seq": int(a["seq"])})
     lines = ["event: " + (data.get("event") or "-").strip(), "replay reached the same event: %s" % data["same"]]
 
     if data.get("note"):
@@ -624,7 +629,7 @@ def inspect_event(a):
     ["run"],
 )
 def get_story(a):
-    data = get("/api/v2/runs/%s/story" % a["run"])
+    data = get("/api/v2/runs/%s/story" % quote(a["run"]))
     lines = []
 
     for p in data.get("phases", []):
@@ -656,7 +661,7 @@ def get_story(a):
     ["run"],
 )
 def get_surface(a):
-    data = get("/api/v2/runs/%s/surface" % a["run"])
+    data = get("/api/v2/runs/%s/surface" % quote(a["run"]))
     grep = (a.get("grep") or "").lower()
 
     rows = [
@@ -690,7 +695,7 @@ def get_surface(a):
     ["run"],
 )
 def list_strings(a):
-    data = get("/api/v2/runs/%s/strings" % a["run"])
+    data = get("/api/v2/runs/%s/strings" % quote(a["run"]))
     grep = (a.get("grep") or "").lower()
     rows = [x for x in data["strings"] if not grep or grep in x["text"].lower()]
     limit = int(a.get("limit") or 100)
@@ -710,7 +715,7 @@ def list_strings(a):
     ["run"],
 )
 def get_profile(a):
-    data = get("/api/v2/runs/%s/profile" % a["run"])
+    data = get("/api/v2/runs/%s/profile" % quote(a["run"]))
 
     if not data.get("protos"):
         return data.get("note") or "no profile"
@@ -740,7 +745,7 @@ def get_profile(a):
     ["run", "value"],
 )
 def find_value_origin(a):
-    data = get("/api/v2/runs/%s/origin" % a["run"], value=a["value"])
+    data = get("/api/v2/runs/%s/origin" % quote(a["run"]), value=a["value"])
 
     return (
         "\n".join(
@@ -754,7 +759,7 @@ def find_value_origin(a):
 
 @tool("get_log", "the text output of a run (the end of it)", {"run": RUN, "lines": I}, ["run"])
 def get_log(a):
-    data = get("/api/v2/runs/%s/log" % a["run"])
+    data = get("/api/v2/runs/%s/log" % quote(a["run"]))
     n = max(1, min(int(a.get("lines") or 80), 1500))
 
     return "\n".join(data["lines"][-n:]) + "\n(%d lines in all)" % data["total"]
@@ -1066,6 +1071,8 @@ def call_tool(params):
         return {"content": [{"type": "text", "text": str(problem)}], "isError": True}
     except (KeyError, ValueError, TypeError) as problem:
         return {"content": [{"type": "text", "text": "bad arguments: %s" % problem}], "isError": True}
+    except Exception as problem:
+        return {"content": [{"type": "text", "text": "%s: %s" % (type(problem).__name__, problem)}], "isError": True}
 
     text = result if isinstance(result, str) else json.dumps(result, ensure_ascii=False, indent=1)
     return {"content": [{"type": "text", "text": text}], "isError": False}

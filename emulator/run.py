@@ -1,5 +1,6 @@
 import json
 import argparse
+import os
 import re
 import secrets
 import subprocess
@@ -22,6 +23,30 @@ DECODE = pow(227, -1, 256)
 
 
 ENTRY = re.compile(r"^(\d+)(?:_\S+)?\s+\S+\s+(LocalScript|ModuleScript|Script)\s+(.+?)\s+\d+$")
+RESERVED = re.compile(r"^(con|prn|aux|nul|com\d|lpt\d)(\.|$)", re.I)
+SETTING_ARGS = {"gameid": "game"}
+
+
+def file_stem(name):
+    stem = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", name).rstrip(". ")[:80] or "script"
+    return "_" + stem if RESERVED.match(stem) else stem
+
+
+def write_shared(path, text):
+    spare = path.with_name("%s.%d.tmp" % (path.name, os.getpid()))
+    spare.write_text(text, encoding="utf-8")
+
+    for _ in range(20):
+        try:
+            os.replace(spare, path)
+            return
+        except PermissionError:
+            time.sleep(0.05)
+
+    spare.unlink(missing_ok=True)
+
+    if not path.exists():
+        raise PermissionError("could not write %s" % path)
 
 
 def tree(folder, player, work):
@@ -474,14 +499,15 @@ def modules():
         )
     )
 
+    cache.parent.mkdir(exist_ok=True)
+
     if not cache.exists() or cache.stat().st_mtime < max(newest, Path(__file__).stat().st_mtime):
-        cache.parent.mkdir(exist_ok=True)
-        cache.write_text(api_table(), encoding="utf-8")
+        write_shared(cache, api_table())
 
     uni = HERE / "_work" / "unicode_data.lua"
 
     if not uni.exists() or uni.stat().st_mtime < (RBX / "unicode_data.py").stat().st_mtime:
-        uni.write_text(unicode_data.table(), encoding="utf-8")
+        write_shared(uni, unicode_data.table())
 
     studio = HERE / "_work" / "tables.lua"
     table_source = RBX / "data" / "studio_tables.tsv"
@@ -489,7 +515,7 @@ def modules():
     if not studio.exists() or studio.stat().st_mtime < max(
         table_source.stat().st_mtime, Path(__file__).stat().st_mtime
     ):
-        studio.write_text(tables(), encoding="utf-8")
+        write_shared(studio, tables())
 
     measured = HERE / "_work" / "fonts.lua"
 
@@ -498,7 +524,7 @@ def modules():
         (RBX / "data" / "fredoka-sizes.json").stat().st_mtime,
         Path(__file__).stat().st_mtime,
     ):
-        measured.write_text(fonts(), encoding="utf-8")
+        write_shared(measured, fonts())
 
     return {
         name: path
@@ -566,11 +592,15 @@ def main():
     parser.add_argument("--no-physics", action="store_true", help="nothing falls or moves by itself")
     parser.add_argument("--ground", type=float, default=0.0, help="height of the ground plane physics rests things on")
     parser.add_argument("--timeout", type=float, default=120)
-    parser.add_argument("--trace", action="store_true", help="log builtin calls")
+    parser.add_argument("--trace", action=argparse.BooleanOptionalAction, default=False, help="log builtin calls")
     parser.add_argument("--verbose", action="store_true", help="log every instance index")
     parser.add_argument("--quiet", action="store_true", help="no live output, report at the end")
     parser.add_argument("--errors", type=int, default=0, help="log the first N caught errors")
-    parser.add_argument("--deferred", action="store_true", help="Workspace.SignalBehavior Deferred")
+
+    parser.add_argument(
+        "--deferred", action=argparse.BooleanOptionalAction, default=False, help="Workspace.SignalBehavior Deferred"
+    )
+
     parser.add_argument("--rig", default="R15", choices=["R15", "R6"], help="the local character's rig type")
 
     parser.add_argument(
@@ -579,7 +609,12 @@ def main():
         help="input timeline (or a file with one): '1 key W; 2 keyup W; 3 click 960 540; 4 press Main.Play; 5 tap E'",
     )
 
-    parser.add_argument("--invent", action="store_true", help="make up missing instances instead of waiting for them")
+    parser.add_argument(
+        "--invent",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="make up missing instances instead of waiting for them",
+    )
 
     parser.add_argument(
         "--no-oracle", action="store_true", help="do not take exact datatype results from the cache or studio"
@@ -599,7 +634,8 @@ def main():
 
     parser.add_argument(
         "--checks",
-        action="store_true",
+        action=argparse.BooleanOptionalAction,
+        default=False,
         help="log what the script compares (both sides), and the errors it catches itself",
     )
 
@@ -622,7 +658,8 @@ def main():
 
     parser.add_argument(
         "--profile",
-        action="store_true",
+        action=argparse.BooleanOptionalAction,
+        default=False,
         help="with --events: count instructions per script function and pc, library calls and buffer.create sizes "
         "(a profile event at the end; slower, like --checks)",
     )
@@ -647,8 +684,16 @@ def main():
             plan = chains.load_file(args.chain)
             game = Path(args.chain_game) if args.chain_game else chains.game_of(args.chain)
 
+            given = {
+                parser._option_string_actions[arg.split("=", 1)[0]].dest
+                for arg in sys.argv[1:]
+                if arg.split("=", 1)[0] in parser._option_string_actions
+            }
+
             for key, value in (plan.get("settings") or {}).items():
-                if getattr(args, key) == parser.get_default(key):
+                key = SETTING_ARGS.get(key, key)
+
+                if key not in given:
                     setattr(args, key, value)
 
             entry = plan["entry"]
@@ -679,7 +724,8 @@ def main():
     full = args.full_name or "Players.%s.PlayerScripts.%s" % (args.player, name)
     work = Path(args.work).resolve() if args.work else HERE / "_work"
     work.mkdir(parents=True, exist_ok=True)
-    code = work / (name + ".luauc")
+    stem = file_stem(name)
+    code = work / (stem + ".luauc")
     code.write_bytes(compiled(path))
 
     setup = []
@@ -755,7 +801,7 @@ def main():
     if args.setup:
         setup.append("do\n" + Path(args.setup).read_text(encoding="utf-8") + "\nend")
 
-    setup_file = work / (name + ".setup.lua")
+    setup_file = work / (stem + ".setup.lua")
     setup_file.write_text("return function(R)\n" + "\n".join(setup) + "\nend", encoding="utf-8")
 
     parts = modules()
@@ -861,10 +907,10 @@ def main():
         "host.profilereport()" if args.profile and nonce else "",
     ]
 
-    runner_file = work / (name + ".runner.luau")
+    runner_file = work / (stem + ".runner.luau")
     runner_file.write_text("\n".join(runner), encoding="utf-8")
 
-    out = Path(args.out) if args.out else work / (name + ".out.txt")
+    out = Path(args.out) if args.out else work / (stem + ".out.txt")
     started = time.time()
     oracle = bridge.Oracle()
 

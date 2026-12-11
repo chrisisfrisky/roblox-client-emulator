@@ -11,20 +11,26 @@ import {
     loadLabels,
     clip,
     put,
+    patch,
     lastPart,
     toast,
     menu,
     closeMenu,
     THEMES,
-    theme,
     setTheme,
-    swatch,
     mark,
     KINDS,
     plural,
     runTime,
     pill,
+    icon,
+    iconBtn,
+    segmented,
 } from "./core.js";
+
+import { calm, pref, setPref, onPrefs, SIZES } from "./prefs.js";
+import { openSettings, openCleanup } from "./settings.js";
+import { openHelp } from "./help.js";
 
 import { windowChrome } from "./window.js";
 import { homeScreen } from "./home.js";
@@ -69,35 +75,58 @@ const groupState = (() => {
 function drawSide() {
     const pick = el(
         "select",
-        { "aria-label": "game", onchange: (e) => go(e.target.value) },
+        { "aria-label": "game", title: "game", onchange: (e) => go(e.target.value) },
         games.map((g) => el("option", { value: g, selected: g === state.game ? true : undefined }, g)),
     );
 
     const filter = el("input", {
-        "aria-label": "filter",
-        placeholder: "filter",
+        "aria-label": "filter cases, chains and scripts",
+        placeholder: "filter scripts and cases",
         spellcheck: "false",
         autocomplete: "off",
         value: sideFilter,
     });
 
+    const clear = iconBtn("close", "clear the filter", () => {
+        filter.value = "";
+        sideFilter = "";
+        clear.hidden = true;
+        drawSideList();
+        filter.focus();
+    });
+
+    clear.hidden = !sideFilter;
+
     filter.addEventListener("input", () => {
         sideFilter = filter.value;
+        clear.hidden = !sideFilter;
         drawSideList();
     });
 
     filter.addEventListener("keydown", (e) => {
         e.stopPropagation();
 
-        if (e.key === "Escape") {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b") {
+            e.preventDefault();
+            toggleSide();
+        } else if (e.key === "Escape") {
+            if (!filter.value && closeOverlay()) return;
+
             filter.value = "";
             sideFilter = "";
+            clear.hidden = true;
             drawSideList();
             filter.blur();
         }
     });
 
-    put(side, el("div.head", {}, pick), el("div.filter", {}, filter), el("div#side-list.scroll"));
+    put(
+        side,
+        el("div.head", {}, games.length > 1 ? pick : el("div.game-name", { title: "game" }, state.game)),
+        el("div.filter", {}, el("span.filter-icon", {}, icon("search")), filter, clear),
+        el("nav#side-list.scroll", { "aria-label": "cases, chains and scripts" }),
+    );
+
     drawSideList();
 }
 
@@ -160,24 +189,16 @@ function drawSideList() {
 
     if (!kinds.some(([k]) => k === sideKind)) sideKind = "client";
 
-    const seg = el(
-        "div.seg",
-        {},
-        kinds.map(([k, label]) =>
-            el(
-                "button" + (k === sideKind ? ".on" : ""),
-                {
-                    type: "button",
-                    title: counts[k] + " scripts",
-                    onclick: () => {
-                        sideKind = k;
-                        localStorage.setItem("v2-kind", k);
-                        drawSideList();
-                    },
-                },
-                label,
-            ),
-        ),
+    const seg = segmented(
+        "which scripts",
+        kinds.map(([k, label]) => [k, label, label + ": " + plural(counts[k], "script")]),
+        sideKind,
+        (k) => {
+            sideKind = k;
+            localStorage.setItem("v2-kind", k);
+            drawSideList();
+            document.querySelector("#side-list .seg button.on")?.focus();
+        },
     );
 
     const scripts = state.scripts.filter(
@@ -210,6 +231,7 @@ function drawSideList() {
                 "button.group" + (open ? ".open" : ""),
                 {
                     type: "button",
+                    "aria-expanded": open ? "true" : "false",
                     onclick: (e) => {
                         if (lower) return;
 
@@ -219,6 +241,7 @@ function drawSideList() {
                         groupState[g] = opening;
                         localStorage.setItem("v2-groups", JSON.stringify(groupState));
                         button.classList.toggle("open", opening);
+                        button.setAttribute("aria-expanded", opening ? "true" : "false");
 
                         if (opening) {
                             const box = el(
@@ -251,37 +274,42 @@ function drawSideList() {
         );
     }
 
-    put(
-        list,
-        el("div.side-title", {}, "cases"),
-        caseRows.length ? caseRows : el("div.side-empty", {}, lower ? "no match" : "none"),
+    const title = (text, n, extra) =>
         el(
-            "div.side-title.flex",
+            "div.side-title",
             {},
-            el("span.grow", {}, "chains"),
-            el(
-                "button.side-add",
-                {
-                    type: "button",
-                    title: "new chain: scripts started in order, mounted modules and server steps",
-                    onclick: async () => {
-                        try {
-                            const name = await newChain(null);
+            el("h2", {}, text, n ? el("span.n", {}, String(n)) : null),
+            el("span.grow"),
+            extra || null,
+        );
 
-                            if (!name) return;
+    patch(
+        list,
+        title("cases", cases.length),
+        caseRows.length ? caseRows : el("div.side-empty", {}, lower ? "no match" : "none yet"),
+        title(
+            "chains",
+            chainRows.length,
+            btn(
+                [icon("plus"), "new"],
+                async () => {
+                    try {
+                        const name = await newChain(null);
 
-                            await refreshGame();
-                            go(state.game, "script", "chain:" + name);
-                        } catch (problem) {
-                            toast(problem);
-                        }
-                    },
+                        if (!name) return;
+
+                        await refreshGame();
+                        go(state.game, "script", "chain:" + name);
+                    } catch (problem) {
+                        toast(problem);
+                    }
                 },
-                "+ new",
+                "new chain: scripts started in order, with mounted modules and server steps",
+                "quiet small side-add",
             ),
         ),
         chainRows.length ? chainRows : el("div.side-empty", {}, lower ? "no match" : "none"),
-        el("div.side-title", {}, "scripts"),
+        title("scripts", scripts.length),
         el("div.side-seg", {}, seg),
         scriptRows.length ? scriptRows : el("div.side-empty", {}, "no match"),
     );
@@ -290,7 +318,7 @@ function drawSideList() {
 }
 
 function unfold(box) {
-    if (calmMotion()) return;
+    if (calm()) return;
 
     const full = box.scrollHeight;
     const shown = Math.min(full, document.getElementById("side-list").clientHeight);
@@ -311,7 +339,7 @@ function unfold(box) {
 function fold(box) {
     if (!box?.classList.contains("items")) return;
 
-    if (calmMotion()) return box.remove();
+    if (calm()) return box.remove();
 
     const shown = Math.min(box.offsetHeight, document.getElementById("side-list").clientHeight);
 
@@ -331,7 +359,6 @@ function fold(box) {
 
 const foldTime = (px) => Math.round(Math.min(520, 260 + px * 0.5));
 const easing = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "ease";
-const calmMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function scriptItem(s, here) {
     const parts = s.path.split(".");
@@ -391,9 +418,11 @@ function drawCrumbs() {
     const items = [el("a", { href: href(state.game) }, state.game || "emulator")];
 
     for (const p of crumbParts.filter(Boolean)) {
-        items.push(el("span.sep", {}, "/"));
+        items.push(el("span.sep", { "aria-hidden": "true" }, "/"));
         items.push(Array.isArray(p) ? el("a", { href: p[1] }, p[0]) : el("span", {}, p));
     }
+
+    items[items.length - 1].setAttribute("aria-current", "page");
 
     const key = items.map((n) => n.outerHTML).join("");
 
@@ -404,51 +433,134 @@ function drawCrumbs() {
 }
 
 function drawTop() {
-    const current = THEMES.find(([k]) => k === theme()) || THEMES[0];
-
-    const themeBtn = btn(
-        swatch(current[2]),
-        (e) =>
-            menu(e.currentTarget, [
-                { section: "theme" },
-                ...THEMES.map(([k, label, colors]) => ({
-                    label,
-                    node: swatch(colors),
-                    on: k === theme(),
-                    run: () => {
-                        setTheme(k);
-                        drawTop();
-                    },
-                })),
-            ]),
-        "theme",
-        "quiet icon-btn",
-    );
-
     put(
         top,
-        btn(el("span.burger", {}, el("i"), el("i"), el("i")), toggleSide, "sidebar (ctrl+b)", "quiet icon-btn"),
-        el("nav.crumbs"),
+        iconBtn("sidebar", "show or hide the sidebar (ctrl+b)", toggleSide, "side-toggle"),
+        el("nav.crumbs", { "aria-label": "where you are" }),
         el(
             "button.search-btn",
-            { type: "button", onclick: openPalette },
-            el("span", {}, "search"),
-            el("span.kbd", {}, "ctrl K"),
+            { type: "button", onclick: openPalette, title: "search scripts, cases, runs and commands (ctrl+k)" },
+            icon("search"),
+            el("span.grow", {}, "search"),
+            el("kbd", {}, "ctrl K"),
         ),
-        themeBtn,
+        iconBtn("help", "help and keyboard shortcuts (?)", () => openHelp()),
+        iconBtn("settings", "settings (ctrl+,)", showSettings),
     );
 
     drawCrumbs();
 }
 
+function showSettings() {
+    openSettings({
+        onLayout: (what) => {
+            if (what === "toggle") toggleSide();
+
+            placeResizers();
+        },
+    });
+}
+
+function closeOverlay() {
+    if (!document.body.classList.contains("showside")) return false;
+
+    document.body.classList.remove("showside");
+    document.querySelector("#top .side-toggle")?.focus();
+
+    return true;
+}
+
 function toggleSide() {
     if (innerWidth <= 1000) {
-        document.body.classList.toggle("showside");
+        if (closeOverlay()) return;
+
+        document.body.classList.add("showside");
+        side.querySelector("input, select")?.focus();
+
         return;
     }
 
     document.body.classList.toggle("noside");
     localStorage.setItem("v2-side", document.body.classList.contains("noside") ? "off" : "on");
+    placeResizers();
+
+    if (side.contains(document.activeElement)) document.querySelector("#top .side-toggle")?.focus();
+}
+
+const resizers = {};
+
+function placeResizers() {
+    for (const [key, edge] of Object.entries(resizers)) {
+        const width = key === "side" ? side.getBoundingClientRect().width : right.getBoundingClientRect().width;
+        edge.setAttribute("aria-valuenow", String(Math.round(width)));
+    }
+}
+
+function makeResizer(key) {
+    const limits = key === "side" ? [200, 520] : [300, 820];
+
+    const edge = el("div.resizer." + key, {
+        role: "separator",
+        tabindex: "0",
+        "aria-orientation": "vertical",
+        "aria-label": key === "side" ? "sidebar width" : "details panel width",
+        "aria-valuemin": String(limits[0]),
+        "aria-valuemax": String(limits[1]),
+        title: "drag to resize, double-click to reset",
+    });
+
+    const width = () => (key === "side" ? side : right).getBoundingClientRect().width;
+
+    const set = (px, save) => {
+        const value = Math.round(Math.max(limits[0], Math.min(limits[1], px)));
+        document.documentElement.style.setProperty(key === "side" ? "--side-pref" : "--right-pref", value + "px");
+        edge.setAttribute("aria-valuenow", String(value));
+
+        if (save) setPref(key, value);
+    };
+
+    edge.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+
+        e.preventDefault();
+        edge.setPointerCapture(e.pointerId);
+        edge.classList.add("dragging");
+        document.body.classList.add("resizing");
+
+        const move = (ev) => set(key === "side" ? ev.clientX : innerWidth - ev.clientX, false);
+
+        const up = (ev) => {
+            edge.releasePointerCapture(ev.pointerId);
+            edge.classList.remove("dragging");
+            document.body.classList.remove("resizing");
+            edge.removeEventListener("pointermove", move);
+            edge.removeEventListener("pointerup", up);
+            set(width(), true);
+        };
+
+        edge.addEventListener("pointermove", move);
+        edge.addEventListener("pointerup", up);
+    });
+
+    edge.addEventListener("dblclick", () => {
+        setPref(key, null);
+        placeResizers();
+    });
+
+    edge.addEventListener("keydown", (e) => {
+        const step = e.shiftKey ? 64 : 16;
+        const grow = key === "side" ? 1 : -1;
+
+        if (e.key === "ArrowLeft") set(width() - step * grow, true);
+        else if (e.key === "ArrowRight") set(width() + step * grow, true);
+        else return;
+
+        e.preventDefault();
+        e.stopPropagation();
+    });
+
+    resizers[key] = edge;
+    document.body.append(edge);
 }
 
 let recentRuns = [];
@@ -456,14 +568,20 @@ let recentRuns = [];
 function openPalette() {
     if (document.querySelector("#palette:not(.closing)")) return;
 
+    const back = document.activeElement;
+
     const input = el("input", {
         "aria-label": "search everything",
         placeholder: "search scripts, cases, runs, commands",
         spellcheck: "false",
         autocomplete: "off",
+        role: "combobox",
+        "aria-expanded": "true",
+        "aria-controls": "palette-results",
+        "aria-autocomplete": "list",
     });
 
-    const results = el("div.results");
+    const results = el("div.results#palette-results", { role: "listbox", "aria-label": "results" });
 
     const shade = el(
         "div#palette",
@@ -472,7 +590,19 @@ function openPalette() {
                 if (e.target === shade) close();
             },
         },
-        el("div.box", {}, input, results),
+        el(
+            "div.box",
+            { role: "dialog", "aria-modal": "true", "aria-label": "search" },
+            input,
+            results,
+            el(
+                "div.palette-foot",
+                {},
+                el("span", {}, el("kbd", {}, "↑"), " ", el("kbd", {}, "↓"), " move"),
+                el("span", {}, el("kbd", {}, "enter"), " open"),
+                el("span", {}, el("kbd", {}, "esc"), " close"),
+            ),
+        ),
     );
 
     let items = [];
@@ -483,6 +613,8 @@ function openPalette() {
 
         shade.classList.add("closing");
         setTimeout(() => shade.remove(), 240);
+
+        if (back?.isConnected && document.activeElement === input) back.focus({ preventScroll: true });
     };
 
     const take = (item) => {
@@ -496,11 +628,16 @@ function openPalette() {
 
         put(
             results,
+            items.length ? null : el("div.palette-empty", {}, "nothing found"),
             items.slice(0, 60).map((item, i) =>
                 el(
                     "button.opt" + (i === at ? ".at" : ""),
                     {
                         type: "button",
+                        role: "option",
+                        id: "palette-" + i,
+                        tabindex: "-1",
+                        "aria-selected": i === at ? "true" : "false",
                         onmousemove: () => {
                             if (at !== i) {
                                 at = i;
@@ -517,6 +654,9 @@ function openPalette() {
         );
 
         results.querySelector(".at")?.scrollIntoView({ block: "nearest" });
+
+        if (items.length) input.setAttribute("aria-activedescendant", "palette-" + at);
+        else input.removeAttribute("aria-activedescendant");
     };
 
     input.addEventListener("input", () => {
@@ -537,6 +677,7 @@ function openPalette() {
             e.preventDefault();
         } else if (e.key === "Enter" && items[at]) take(items[at]);
         else if (e.key === "Escape") close();
+        else if (e.key === "Tab") e.preventDefault();
     });
 
     document.body.append(shade);
@@ -559,14 +700,25 @@ function paletteItems(text) {
 
     const commands = [
         { kind: "go", text: "start page", run: () => go(state.game) },
-        { kind: "command", text: "toggle sidebar", hint: "ctrl B", run: toggleSide },
+        { kind: "command", text: "settings", hint: "ctrl ,", run: showSettings },
+        { kind: "command", text: "help: getting started", hint: "?", run: () => openHelp("start") },
+        { kind: "command", text: "help: words", run: () => openHelp("words") },
+        { kind: "command", text: "help: keyboard shortcuts", run: () => openHelp("keys") },
+        { kind: "command", text: "help: timeline search", run: () => openHelp("query") },
+        { kind: "command", text: "show or hide the sidebar", hint: "ctrl B", run: toggleSide },
+        { kind: "command", text: "clean up runs", run: () => openCleanup({ onDone: refreshGame }) },
+        { kind: "command", text: "new chain", run: () => side.querySelector(".side-add")?.click() },
+        ...SIZES.map(([k, label]) => ({
+            kind: "text",
+            text: "text size: " + label,
+            hint: k === pref("size") ? "now" : "",
+            run: () => setPref("size", k),
+        })),
         ...THEMES.map(([k, label]) => ({
             kind: "theme",
             text: "theme: " + label,
-            run: () => {
-                setTheme(k);
-                drawTop();
-            },
+            hint: k === pref("theme") ? "now" : "",
+            run: () => setTheme(k),
         })),
     ];
 
@@ -622,7 +774,18 @@ export async function openScript(s, settings = { trace: true, checks: true }) {
     if (s.case) return go(state.game, "case", s.case);
 
     const c = await api.post("cases", { game: state.game, script: s.ref, title: lastPart(s.path), settings });
+    state.leaving = true;
+
+    for (let i = 0; i < 20; i++) {
+        const fresh = await api.get("cases/" + c.id).catch(() => null);
+
+        if (fresh?.state_line?.latest) break;
+
+        await new Promise((done) => setTimeout(done, 150));
+    }
+
     await refreshGame();
+    state.leaving = false;
     go(state.game, "case", c.id);
 }
 
@@ -636,61 +799,75 @@ function drawStatus() {
     const agent = agentState();
     const runningRuns = state.running;
 
-    put(
+    const drawer = document.getElementById("activity");
+    const open = !!drawer && !drawer.classList.contains("closing");
+
+    patch(
         status,
         connected
-            ? el("span.pill.ok", { title: "connected to the server" }, "connected")
+            ? el("span.pill.ok", { title: "connected to the dashboard server" }, "connected")
             : el(
                   "span.flex",
-                  {},
+                  { role: "alert" },
                   el("span.pill.bad", {}, "disconnected"),
-                  btn("reload", () => location.reload(), "", "small"),
+                  btn("reload", () => location.reload(), "reload the page", "small"),
               ),
         runningRuns.length
             ? el(
-                  "button.pill.run",
+                  "button.pill.run.status-btn",
                   {
                       type: "button",
+                      "aria-haspopup": "menu",
+                      title: "runs still going, click to open one",
                       onclick: (e) =>
-                          menu(
-                              e.currentTarget,
-                              runningRuns.map((id) => ({
+                          menu(e.currentTarget, [
+                              { section: "running now" },
+                              ...runningRuns.map((id) => ({
                                   label: runTime(id),
                                   hint: id,
                                   run: () => go(state.game, "run", id),
                               })),
-                          ),
+                          ]),
                   },
                   plural(runningRuns.length, "run") + " going",
               )
             : null,
         el(
-            "div.last" + (fresh ? ".arrive" : ""),
-            { onclick: toggleActivity, title: "activity" },
-            last ? activityBits(last) : el("span.faint", {}, "no activity"),
+            "button.last.status-btn" + (fresh ? ".arrive" : ""),
+            {
+                type: "button",
+                onclick: toggleActivity,
+                title: "everything you and the agent did",
+                "aria-expanded": open ? "true" : "false",
+                "aria-controls": "activity",
+            },
+            el("span.status-label", {}, icon("activity"), "activity"),
+            last ? activityBits(last) : el("span.faint", {}, "nothing yet"),
         ),
-        el("span.pill" + (agent.busy ? ".agent" : ""), { title: agent.title }, "agent " + agent.text),
+        el("span.pill" + (agent.busy ? ".agent" : ".idle"), { title: agent.title }, "agent " + agent.text),
         el(
-            "label",
-            { title: "go where the agent points" },
+            "label.status-btn",
+            { title: "when on, the dashboard goes wherever the agent points" },
             el("input", { type: "checkbox", checked: state.follow, onchange: toggleFollow }),
-            "follow",
+            "follow agent",
         ),
+        drawer,
     );
 
-    const drawer = document.getElementById("activity");
-
-    if (drawer) fillActivity(drawer);
+    if (open) fillActivity(drawer);
 }
 
 function toggleActivity() {
     const open = document.getElementById("activity");
 
-    if (open) return closeActivity();
+    if (open && !open.classList.contains("closing")) return closeActivity();
 
-    const drawer = el("div#activity");
+    open?.remove();
+
+    const drawer = el("div#activity", { role: "region", "aria-label": "activity" });
     status.append(drawer);
     fillActivity(drawer);
+    status.querySelector(".last")?.setAttribute("aria-expanded", "true");
 }
 
 function closeActivity() {
@@ -699,8 +876,8 @@ function closeActivity() {
     if (!drawer || drawer.classList.contains("closing")) return false;
 
     drawer.classList.add("closing");
-    drawer.id = "";
     setTimeout(() => drawer.remove(), 240);
+    status.querySelector(".last")?.setAttribute("aria-expanded", "false");
 
     return true;
 }
@@ -708,6 +885,13 @@ function closeActivity() {
 function fillActivity(drawer) {
     put(
         drawer,
+        el(
+            "div.drawer-head",
+            {},
+            el("h2.grow", {}, "activity"),
+            el("span.dim.small", {}, "newest first"),
+            iconBtn("close", "close (esc)", closeActivity),
+        ),
         activity.length
             ? activity
                   .slice(-150)
@@ -854,7 +1038,7 @@ const SCREENS = {
 async function renderNow() {
     const r = route();
     closeMenu();
-    document.querySelector(".toast")?.remove();
+    document.querySelector(".toast.bad")?.remove();
     document.body.classList.remove("showside");
 
     if (!r.game || !games.includes(r.game)) {
@@ -917,24 +1101,27 @@ async function renderNow() {
 let lastScreenKey = null;
 let lastViewKey = null;
 let pendingMotion = null;
+let motionKind = null;
 let busyTimer = null;
 let motionTimer = null;
 let screenDone = false;
 
 function expectScreen(kind) {
     pendingMotion = kind;
+    motionKind = kind;
     screenDone = false;
     clearTimeout(busyTimer);
     busyTimer = setTimeout(() => document.body.classList.add("busy"), 150);
 }
 
 function screenReady() {
+    motionKind = null;
     screenDone = true;
     pendingMotion = null;
     clearTimeout(busyTimer);
     document.body.classList.remove("busy");
     clearTimeout(motionTimer);
-    motionTimer = setTimeout(() => main.classList.remove("entering", "switching", "refining"), 900);
+    motionTimer = setTimeout(() => main.classList.remove("entering", "switching", "refining"), 1400);
 }
 
 new MutationObserver(() => {
@@ -946,7 +1133,7 @@ new MutationObserver(() => {
     pendingMotion = null;
     clearTimeout(motionTimer);
 
-    if (screenDone) motionTimer = setTimeout(() => main.classList.remove("entering", "switching", "refining"), 900);
+    if (screenDone) motionTimer = setTimeout(() => main.classList.remove("entering", "switching", "refining"), 1400);
 }).observe(main, { childList: true });
 
 onSelect((selection) => {
@@ -962,14 +1149,28 @@ document.addEventListener("keydown", (e) => {
         return;
     }
 
+    if ((e.ctrlKey || e.metaKey) && e.key === ",") {
+        e.preventDefault();
+        showSettings();
+
+        return;
+    }
+
     if (e.target.closest?.("input, textarea, select")) return;
 
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b") {
         e.preventDefault();
         toggleSide();
+    } else if (e.key === "?" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        openHelp();
+    } else if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".link, tr.link")) {
+        e.preventDefault();
+        e.target.click();
     } else if (e.key === "Escape") {
-        if (closeMenu()) return;
+        if (closeMenu(true)) return;
         if (closeActivity()) return;
+        if (closeOverlay()) return;
 
         select(null);
     }
@@ -983,6 +1184,16 @@ else addEventListener("pywebviewready", () => windowChrome(window.pywebview.api)
 
 (async function boot() {
     if (localStorage.getItem("v2-side") === "off") document.body.classList.add("noside");
+
+    requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("ready")));
+
+    main.tabIndex = -1;
+
+    document.body.prepend(el("button.skip", { type: "button", onclick: () => main.focus() }, "skip to content"));
+
+    makeResizer("side");
+    makeResizer("right");
+    onPrefs(() => placeResizers());
 
     ({ games } = await api.get("games"));
     const ui = await api.get("ui");

@@ -10,6 +10,7 @@ import subprocess
 import sys
 import threading
 import time
+import traceback
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -67,7 +68,14 @@ OBJECT_PATH = re.compile(r"^[A-Za-z]{1,40}(\.[^.\x00-\x1f]{1,100}){1,12}$")
 TOKEN = secrets.token_urlsafe(24)
 ENTRY = re.compile(r"^(\d+)(?:_\S+)?\s+\S+\s+(LocalScript|ModuleScript|Script)\s+(.+?)\s+(\d+)$")
 RUN_ID = re.compile(r"^\d{8}-\d{6}-\d{3}_\d+$")
-TYPES = {".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2"}
+
+TYPES = {
+    ".html": "text/html",
+    ".js": "text/javascript",
+    ".css": "text/css",
+    ".woff2": "font/woff2",
+    ".svg": "image/svg+xml",
+}
 
 WINDOWED = sys.stdout is None or Path(sys.executable).name.lower() == "pythonw.exe"
 
@@ -422,8 +430,7 @@ def start(request):
                 command += ["--remotes", str(dump / "_remotes.txt")]
 
             for flag in ("invent", "deferred", "trace", "checks", "profile"):
-                if config[flag]:
-                    command.append("--" + flag)
+                command.append(("--" if config[flag] else "--no-") + flag)
 
             command += ["--watch=" + value for value in watch]
             command += ["--force=%s=%s" % (site, "true" if value else "false") for site, value in force.items()]
@@ -445,9 +452,13 @@ def start(request):
 
             log = open(folder / "runner.txt", "wb")
 
-            process = subprocess.Popen(
-                command, cwd=str(EMULATOR), stdout=log, stderr=subprocess.STDOUT, creationflags=NO_WINDOW
-            )
+            try:
+                process = subprocess.Popen(
+                    command, cwd=str(EMULATOR), stdout=log, stderr=subprocess.STDOUT, creationflags=NO_WINDOW
+                )
+            except BaseException:
+                log.close()
+                raise
 
             processes[run_id] = {"process": process, "stopped": False}
             starting.discard(run_id)
@@ -532,8 +543,12 @@ stores = threading.Lock()
 def store_of(folder):
     db = tracestore.connect(folder / "events.sqlite")
 
-    with stores:
-        tracestore.ingest(db, folder / "events.jsonl")
+    try:
+        with stores:
+            tracestore.ingest(db, folder / "events.jsonl")
+    except BaseException:
+        db.close()
+        raise
 
     return db
 
@@ -650,7 +665,7 @@ class Handler(BaseHTTPRequestHandler):
             body = (STATIC / "index.html").read_bytes().replace(b"__TOKEN__", TOKEN.encode())
             return self.reply(200, body, "text/html")
 
-        if not re.fullmatch(r"js/[a-z0-9_]+\.js|[a-z0-9_]+\.css|fonts/[a-z0-9_]+\.woff2", name):
+        if not re.fullmatch(r"js/[a-z0-9_]+\.js|[a-z0-9_]+\.(css|svg)|fonts/[a-z0-9_]+\.woff2", name):
             return self.reply(404, {"error": "not found"})
 
         file = STATIC / name
@@ -671,6 +686,9 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(409, {"error": str(problem)})
         except (ValueError, TypeError, KeyError) as problem:
             return self.reply(400, {"error": str(problem)})
+        except Exception as problem:
+            traceback.print_exc()
+            return self.reply(500, {"error": "%s: %s" % (type(problem).__name__, problem)})
 
     def stream(self, path, query):
         self.send_response(200)

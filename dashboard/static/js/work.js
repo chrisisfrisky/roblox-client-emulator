@@ -12,7 +12,9 @@ import {
     select,
     clip,
     put,
+    patch,
     redraw,
+    keepState,
     plural,
     lastPart,
     kv,
@@ -24,9 +26,14 @@ import {
     scriptByRef,
     KINDS,
     HIDE,
+    iconBtn,
+    segmented,
+    tell,
 } from "./core.js";
 
 import { onActivity, refreshGame, crumbs } from "./app.js";
+import { pref } from "./prefs.js";
+import { confirmBox } from "./dialog.js";
 import { outcomePanel, tryPanel, tryChange, scriptOf } from "./try.js";
 import { settle } from "./pulse.js";
 import { VIEWS, eventTable } from "./views.js";
@@ -51,9 +58,27 @@ const MORE = [
 
 const ALIAS = { overview: "summary" };
 
+const TAB_HELP = {
+    summary: "how the run ended and what needs attention",
+    trace: "every event, in order",
+    surface: "everything the script asked the game and the answers it got",
+    network: "remotes it fired or invoked and what it listens to",
+    checks: "comparisons the script made, and forcing them",
+    output: "errors, prints and warnings",
+    story: "the run split into stretches of similar activity",
+    strings: "every string the script handled",
+    objects: "every object the script touched",
+    threads: "every thread and how it ended",
+    profile: "where the script spent its time",
+    raw: "the raw log",
+};
+
 export async function workScreen(main, r) {
     const following = r.screen === "case";
-    const view = ALIAS[r.b] || ([...MAIN, ...MORE].some(([v]) => v === r.b) ? r.b : "summary");
+
+    const view =
+        ALIAS[r.b] ||
+        ([...MAIN, ...MORE].some(([v]) => v === r.b) ? r.b : pref("view") === "trace" ? "trace" : "summary");
 
     const w = {
         following,
@@ -124,13 +149,83 @@ export async function workScreen(main, r) {
             run ? "run " + runTime(run.id) : null,
         );
 
+        const rename = () => editInline(title, c.title, (v) => change({ title: v }));
+
         const title = c
-            ? el(
-                  "h1.editable",
-                  { title: "rename", onclick: () => editInline(title, c.title, (v) => change({ title: v })) },
-                  name,
-              )
+            ? el("h1.editable.link", { title: "click to rename", onclick: rename }, name)
             : el("h1", {}, name);
+
+        const removeRun = async () => {
+            if (run.running) throw new Error("stop the run first");
+
+            const yes = await confirmBox(
+                "delete this run?",
+                "run " + runTime(run.id) + " and everything it recorded is removed from disk. this cannot be undone.",
+                { ok: "delete run" },
+            );
+
+            if (!yes) return;
+
+            await api.post("runs/" + run.id + "/remove");
+            tell("run " + runTime(run.id) + " deleted");
+            await refreshGame();
+
+            if (c) {
+                if (w.following) await reload();
+                else go(state.game, "case", c.id);
+            } else if (script) go(state.game, "script", script.ref);
+            else go(state.game);
+        };
+
+        const removeCase = async () => {
+            const yes = await confirmBox(
+                "delete the case " + c.title + "?",
+                "its findings, questions and tries are removed. the runs stay and can be cleaned up later. this cannot be undone.",
+                { ok: "delete case" },
+            );
+
+            if (!yes) return;
+
+            await api.post("cases/" + c.id + "/remove");
+            tell("case " + c.title + " deleted");
+            await refreshGame();
+            go(state.game);
+        };
+
+        const more = iconBtn("more", "more actions", (e) =>
+            menu(
+                e.currentTarget,
+                [
+                    c ? { section: "case" } : null,
+                    c ? { label: "rename", run: rename } : null,
+                    c
+                        ? {
+                              label: w.theCase?.goal ? "edit goal" : "add goal",
+                              run: () => {
+                                  const node = head.querySelector(".goal.editable, .goal .btn");
+
+                                  if (node) editInline(node, w.theCase?.goal || "", (v) => change({ goal: v }));
+                              },
+                          }
+                        : null,
+                    c ? { label: "delete case…", danger: true, run: () => removeCase().catch(toast) } : null,
+                    run ? { section: "run " + runTime(run.id) } : null,
+                    run
+                        ? {
+                              label: "copy run id",
+                              hint: run.id,
+                              run: () => navigator.clipboard.writeText(run.id).then(() => tell("copied " + run.id)),
+                          }
+                        : null,
+                    run ? { label: "open the raw log", run: () => tab("raw") } : null,
+                    run && !run.running
+                        ? { label: "delete this run…", danger: true, run: () => removeRun().catch(toast) }
+                        : null,
+                ].filter(Boolean),
+            ),
+        );
+
+        more.setAttribute("aria-haspopup", "menu");
 
         const actions = el(
             "div.btns",
@@ -181,18 +276,19 @@ export async function workScreen(main, r) {
                 : null,
             !c && script?.case ? btn("open case", () => go(state.game, "case", script.case)) : null,
             c
-                ? el(
-                      "div.seg",
-                      {},
-                      CASE_STATES.map(([v, label]) =>
-                          el(
-                              "button" + (c.state === v ? ".on" : ""),
-                              { type: "button", onclick: () => change({ state: v }) },
-                              label,
-                          ),
-                      ),
+                ? segmented(
+                      "case state",
+                      CASE_STATES.map(([v, label]) => [
+                          v,
+                          label,
+                          v === "open" ? "still working on it" : v === "stuck" ? "blocked for now" : "finished",
+                      ]),
+                      c.state,
+                      (v) => change({ state: v }),
+                      "case-state",
                   )
                 : null,
+            more,
         );
 
         const meta = el(
@@ -236,9 +332,9 @@ export async function workScreen(main, r) {
                       "div.goal",
                       {},
                       btn(
-                          "add goal",
+                          "+ add a goal",
                           (e) => editInline(e.currentTarget, "", (v) => change({ goal: v })),
-                          "",
+                          "what you want to find out in this case",
                           "quiet small",
                       ),
                   )
@@ -256,15 +352,17 @@ export async function workScreen(main, r) {
         const tabs = run
             ? el(
                   "div.tabs",
-                  {},
+                  { role: "tablist", "aria-label": "views of this run" },
                   MAIN.map(([v, label], i) => tabButton(v, label, counts[v], i)),
-                  el("span.gap"),
+                  el("span.gap", { "aria-hidden": "true" }),
                   MORE.map(([v, label]) => tabButton(v, label)),
               )
             : null;
 
+        const next = el("div");
+
         put(
-            head,
+            next,
             el(
                 "div.title-row",
                 {},
@@ -278,13 +376,21 @@ export async function workScreen(main, r) {
             tabs || el("div", { class: "tabs" }),
         );
 
-        if (tabs) slideIndicator(tabs, following ? "case:" + w.caseId : "run:" + w.run.id);
+        patch(head, ...next.childNodes);
+
+        if (tabs?.isConnected) slideIndicator(tabs, following ? "case:" + w.caseId : "run:" + w.run.id);
     };
 
     const tabButton = (v, label, n, i) =>
         el(
             "button" + (v === view ? ".on" : ""),
-            { type: "button", title: i !== undefined ? "key " + (i + 1) : undefined, onclick: () => tab(v) },
+            {
+                type: "button",
+                role: "tab",
+                "aria-selected": v === view ? "true" : "false",
+                title: (TAB_HELP[v] || "") + (i !== undefined ? "  (key " + (i + 1) + ")" : ""),
+                onclick: () => tab(v),
+            },
             label,
             n ? el("span.n", {}, String(n)) : null,
         );
@@ -354,6 +460,39 @@ export async function workScreen(main, r) {
     await drawBody();
 
     let timer = null;
+    let busy = false;
+    let closed = false;
+
+    const tick = async () => {
+        let fresh;
+
+        try {
+            fresh = await api.get("runs/" + w.run.id);
+        } catch {
+            return;
+        }
+
+        if (closed) return;
+
+        if (!fresh.running) {
+            clearInterval(timer);
+            await settle(fresh.id);
+            w.justEnded = true;
+        }
+
+        if (closed) return;
+
+        w.run = fresh;
+        drawHead();
+
+        if (!w.run.running) {
+            if (w.theCase) w.theCase = await api.get("cases/" + w.caseId).catch(() => w.theCase);
+        }
+
+        if (!closed && (view !== "trace" || !w.run.running)) await drawBody();
+
+        w.justEnded = false;
+    };
 
     const poll = () => {
         clearInterval(timer);
@@ -361,37 +500,22 @@ export async function workScreen(main, r) {
         if (!w.run?.running) return;
 
         timer = setInterval(async () => {
-            let fresh;
+            if (busy) return;
+
+            busy = true;
 
             try {
-                fresh = await api.get("runs/" + w.run.id);
-            } catch {
-                return;
+                await tick();
+            } finally {
+                busy = false;
             }
-
-            if (!fresh.running) {
-                clearInterval(timer);
-                await settle(fresh.id);
-                w.justEnded = true;
-            }
-
-            w.run = fresh;
-            drawHead();
-
-            if (!w.run.running) {
-                if (w.theCase) w.theCase = await api.get("cases/" + w.caseId).catch(() => w.theCase);
-            }
-
-            if (view !== "trace" || !w.run.running) await drawBody();
-
-            w.justEnded = false;
         }, 1500);
     };
 
     poll();
 
     const keys = (e) => {
-        if (e.target.closest?.("input, textarea, select") || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.target.closest?.("input, textarea, select, .menu") || e.ctrlKey || e.metaKey || e.altKey) return;
 
         const n = Number(e.key);
 
@@ -418,6 +542,7 @@ export async function workScreen(main, r) {
     });
 
     return () => {
+        closed = true;
         clearInterval(timer);
         document.removeEventListener("keydown", keys);
         stopActivity();
@@ -443,13 +568,12 @@ function slideIndicator(tabs, key) {
 
     const [x, wdt] = place();
     const from = lastIndicator && lastIndicator[2] === key ? lastIndicator : [x, wdt];
+    const bar = ([left, width]) => "translateX(" + left + "px) scaleX(" + width / 100 + ")";
     ind.style.transition = "none";
-    ind.style.transform = "translateX(" + from[0] + "px)";
-    ind.style.width = from[1] + "px";
+    ind.style.transform = bar(from);
     void ind.offsetWidth;
     ind.style.transition = "";
-    ind.style.transform = "translateX(" + x + "px)";
-    ind.style.width = wdt + "px";
+    ind.style.transform = bar([x, wdt]);
     lastIndicator = [x, wdt, key];
 }
 
@@ -580,6 +704,8 @@ async function summary(body, w) {
         run.running ? null : tryPanel(run, async (change, title) => w.openRun(await tryChange(run, change, title))),
     ];
 
+    if (run.pins?.length) left.push(bookmarks(run, w));
+
     if (story.phases?.length) {
         left.push(
             panel(
@@ -639,7 +765,15 @@ async function summary(body, w) {
     }
 
     const rightSide = c ? casePanels(c, run, w) : loosePanels(run, w);
-    redraw(body, el("div.grid2", {}, el("div", {}, left), el("div", {}, rightSide)));
+
+    const grid = body.firstElementChild;
+
+    if (body.childElementCount === 1 && grid.matches(".grid2") && grid.childElementCount === 2)
+        keepState(body, () => {
+            patch(grid.children[0], left);
+            patch(grid.children[1], rightSide);
+        });
+    else redraw(body, el("div.grid2", {}, el("div", {}, left), el("div", {}, rightSide)));
 }
 
 function runFacts(run) {
@@ -708,6 +842,39 @@ function loosePanels(run) {
     return [runFacts(run)];
 }
 
+function bookmarks(run, w) {
+    return panel(
+        "bookmarks",
+        run.pins.length,
+        null,
+        el(
+            "div.rows.compact",
+            {},
+            run.pins.map((pin) =>
+                el(
+                    "div.r.link",
+                    { onclick: () => w.go("trace", { seq: pin.seq }), title: "show it in the timeline" },
+                    el("span.mono.small.dim.num", {}, "#" + pin.seq),
+                    el("div.what", {}, el("div.wrap", {}, pin.text || el("span.faint", {}, "no note"))),
+                    pin.author === "agent" ? el("span.tag.agent", {}, "agent") : null,
+                    btn(
+                        "remove",
+                        (e) => {
+                            e.stopPropagation();
+
+                            api.post("pins/" + pin.id + "/remove")
+                                .then(() => w.reload())
+                                .catch(toast);
+                        },
+                        "remove this bookmark",
+                        "quiet small",
+                    ),
+                ),
+            ),
+        ),
+    );
+}
+
 function casePanels(c, run, w) {
     const linked = () => {
         const t = state.selection?.target || "";
@@ -760,12 +927,19 @@ function casePanels(c, run, w) {
                                 .post("findings/" + f.id + "/remove")
                                 .then(w.reload)
                                 .catch(toast),
-                        "",
+                        "remove this finding",
                         "quiet small hover-only",
                     ),
                 ),
             ),
-            el("div.r.input-row", {}, finding, linked() ? el("span.tag", { title: "evidence" }, linked()) : null),
+            el(
+                "div.r.input-row",
+                {},
+                finding,
+                linked()
+                    ? el("span.tag", { title: "the selected event is saved with it as evidence" }, linked())
+                    : null,
+            ),
         ),
     );
 
@@ -799,7 +973,7 @@ function casePanels(c, run, w) {
                                     .post("questions/" + q.id, { state: "closed" })
                                     .then(w.reload)
                                     .catch(toast),
-                            "",
+                            "mark it answered and hide it",
                             "quiet small",
                         ),
                         btn(
@@ -809,7 +983,7 @@ function casePanels(c, run, w) {
                                     .post("questions/" + q.id + "/remove")
                                     .then(w.reload)
                                     .catch(toast),
-                            "",
+                            "remove this question",
                             "quiet small",
                         ),
                     ),
@@ -862,6 +1036,26 @@ function casePanels(c, run, w) {
                                     "quiet small",
                                 )
                               : null,
+                          btn(
+                              "remove",
+                              async (e) => {
+                                  e.stopPropagation();
+
+                                  const yes = await confirmBox(
+                                      "remove this try?",
+                                      "the try " + x.title + " is removed from the case. its run stays.",
+                                      { ok: "remove try" },
+                                  );
+
+                                  if (yes)
+                                      await api
+                                          .post("experiments/" + x.id + "/remove")
+                                          .then(w.reload)
+                                          .catch(toast);
+                              },
+                              "remove this try from the case",
+                              "quiet small hover-only",
+                          ),
                       );
                   }),
               ),

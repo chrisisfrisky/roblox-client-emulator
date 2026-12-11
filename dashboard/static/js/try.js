@@ -1,4 +1,4 @@
-import { api, el, btn, action, state, go, outcome, plural, lastPart, clip, put, toast } from "./core.js";
+import { api, el, btn, action, state, go, outcome, plural, lastPart, clip, put, toast, segmented } from "./core.js";
 import { pulse } from "./pulse.js";
 
 const SETTINGS = [
@@ -355,11 +355,11 @@ export function requestTry(detail) {
 }
 
 const CHOICES = [
-    ["add", "add object"],
-    ["check", "force a check"],
-    ["fire", "server fires"],
-    ["reply", "server answers"],
-    ["settings", "settings"],
+    ["add", "add object", "put an object the script looks for into the game"],
+    ["check", "force a check", "make one comparison come out true or false"],
+    ["fire", "server fires", "the server fires a remote event at the script"],
+    ["reply", "server answers", "set what the server returns when the script invokes a remote function"],
+    ["settings", "settings", "game time, what is recorded, character, ids and player name"],
 ];
 
 export function tryPanel(run, submit) {
@@ -367,7 +367,10 @@ export function tryPanel(run, submit) {
     const buttons = el("div.btns");
 
     const mark = () =>
-        buttons.querySelectorAll("button").forEach((b) => b.classList.toggle("on", openForm?.name === b.dataset.form));
+        buttons.querySelectorAll("button").forEach((b) => {
+            b.classList.toggle("on", openForm?.name === b.dataset.form);
+            b.setAttribute("aria-pressed", openForm?.name === b.dataset.form ? "true" : "false");
+        });
 
     const close = () => {
         openForm = null;
@@ -401,13 +404,13 @@ export function tryPanel(run, submit) {
         if (focus) box.querySelector("input:not([type=checkbox]), select")?.focus();
     };
 
-    for (const [name, label] of CHOICES) {
-        const b = btn(label, () => open(name), "", "quiet small");
+    for (const [name, label, title] of CHOICES) {
+        const b = btn(label, () => open(name), title, "small");
         b.dataset.form = name;
         buttons.append(b);
     }
 
-    const panelNode = el("div.panel", {}, el("div.ph2", {}, el("h2", {}, "try"), el("span.grow"), buttons), box);
+    const panelNode = el("div.panel.try", {}, buttons, box);
 
     const listen = (e) => {
         if (!panelNode.isConnected) return document.removeEventListener("try", listen);
@@ -567,17 +570,24 @@ const FORMS = {
                 ),
         );
 
-        const want = el(
-            "div.seg",
-            {},
-            ["true", "false"].map((v) => el("button", { type: "button", "data-v": v, onclick: () => setWant(v) }, v)),
-        );
-
         let wanted = "true";
+        const wantBox = el("div");
 
         const setWant = (v) => {
             wanted = v;
-            want.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
+
+            put(
+                wantBox,
+                segmented(
+                    "comes out",
+                    [
+                        ["true", "true"],
+                        ["false", "false"],
+                    ],
+                    v,
+                    (x) => (wanted = x),
+                ),
+            );
         };
 
         const sync = () => setWant(String(!checks[Number(pick.value)].r));
@@ -585,7 +595,7 @@ const FORMS = {
         sync();
 
         return form(
-            [el("label", {}, "check"), pick, el("label", {}, "comes out"), el("div", {}, want)],
+            [el("label", {}, "check"), pick, el("label", {}, "comes out"), wantBox],
             "force and run",
             () => {
                 const c = checks[Number(pick.value)];
@@ -742,9 +752,19 @@ export function settingsFields(c = {}, defaults = {}) {
     const check = (name, value) => el("input", { "aria-label": name, type: "checkbox", checked: value });
     const fresh = !Object.keys(c).length;
 
+    let rig = c.rig || "R15";
+
     const f = {
         seconds: number("seconds", c.seconds ?? 60),
-        rig: el("div.seg"),
+        rig: segmented(
+            "character",
+            [
+                ["R15", "R15"],
+                ["R6", "R6"],
+            ],
+            rig,
+            (v) => (rig = v),
+        ),
         trace: check("record engine calls", fresh || !!c.trace),
         checks: check("record comparisons", fresh || !!c.checks),
         profile: check("profile", c.profile),
@@ -762,35 +782,27 @@ export function settingsFields(c = {}, defaults = {}) {
         ),
     };
 
-    let rig = c.rig || "R15";
-
-    for (const r of ["R15", "R6"]) {
-        f.rig.append(
-            el(
-                "button" + (r === rig ? ".on" : ""),
-                {
-                    type: "button",
-                    "data-v": r,
-                    onclick: () => {
-                        rig = r;
-                        f.rig.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.v === r));
-                    },
-                },
-                r,
-            ),
-        );
-    }
-
     f.player.style.width = "220px";
-    const box = (input, text) => el("label", {}, input, text);
+    const box = (input, text, title) => el("label", { title }, input, text);
 
     const rows = [
         el("label", {}, "game time"),
-        el("div.flex", {}, f.seconds, el("span.dim", {}, "seconds")),
+        el("div.flex", {}, f.seconds, el("span.dim", {}, "seconds of in-game time")),
         el("label", {}, "record"),
-        el("div.checks", {}, box(f.trace, "engine calls"), box(f.checks, "comparisons"), box(f.profile, "profile")),
+        el(
+            "div.checks",
+            {},
+            box(f.trace, "engine calls", "calls into the fake roblox api, needed for the environment tab"),
+            box(f.checks, "comparisons", "comparisons the script makes, needed for the checks tab and forcing"),
+            box(f.profile, "profile", "where the script spends its time; slower"),
+        ),
         el("label", {}, "behaviour"),
-        el("div.checks", {}, box(f.invent, "make up missing objects"), box(f.deferred, "deferred signals")),
+        el(
+            "div.checks",
+            {},
+            box(f.invent, "make up missing objects", "create objects the script waits for that are not in the dump"),
+            box(f.deferred, "deferred signals", "fire events the way roblox's deferred signal mode does"),
+        ),
         el("label", {}, "character"),
         el("div", {}, f.rig),
         el("label", {}, "game id"),

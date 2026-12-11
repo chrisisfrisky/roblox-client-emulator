@@ -1,6 +1,7 @@
 import {
     api,
     el,
+    btn,
     state,
     href,
     go,
@@ -16,7 +17,8 @@ import {
     clip,
 } from "./core.js";
 
-import { onActivity, crumbs } from "./app.js";
+import { onActivity, crumbs, refreshGame } from "./app.js";
+import { openCleanup } from "./settings.js";
 
 export async function homeScreen(main) {
     crumbs();
@@ -146,9 +148,17 @@ export async function homeScreen(main) {
                 el(
                     "div.section-head",
                     {},
-                    el("h2", {}, "recent runs", el("span.n", {}, runs.length ? String(runs.length) : "")),
+                    el("h2.grow", {}, "recent runs", el("span.n", {}, runs.length ? String(runs.length) : "")),
+                    runs.length
+                        ? btn(
+                              "clean up…",
+                              () => openCleanup({ onDone: () => refreshGame().then(draw) }),
+                              "remove runs that no case, try, finding or bookmark points to",
+                              "small",
+                          )
+                        : null,
                 ),
-                runs.length ? el("div.panel", {}, runTable) : el("div.empty", {}, "no runs"),
+                runs.length ? el("div.panel", {}, runTable) : el("div.empty", {}, "no runs yet"),
             ),
         );
     };

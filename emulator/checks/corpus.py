@@ -40,6 +40,8 @@ def one(item, extra=()):
                 "0",
                 "--out",
                 str(out),
+                "--work",
+                str(WORK / name),
                 *extra,
             ],
             cwd=HERE,

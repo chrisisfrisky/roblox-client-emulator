@@ -2,7 +2,6 @@ import json
 import re
 import threading
 import time
-from pathlib import Path
 from urllib.parse import unquote
 
 import compare as comparing
@@ -40,6 +39,7 @@ class Api:
         self.summaries = {}
         self.lock = threading.Lock()
         self.ui = {"selection": None, "follow": False}
+        self.unblocking = set()
         server.finished_hooks.append(self.after_run)
 
     def config(self, run_id):
@@ -241,7 +241,13 @@ class Api:
             self.s.stop(replay)
             raise ValueError("the replay did not reach event %d within %d s" % (seq, timeout))
 
-        original, again = self.s.store_of(self.s.RUNS / run_id), self.s.store_of(self.s.RUNS / replay)
+        original = self.s.store_of(self.s.RUNS / run_id)
+
+        try:
+            again = self.s.store_of(self.s.RUNS / replay)
+        except BaseException:
+            original.close()
+            raise
 
         try:
             found = again.execute("select raw from events where k = 'inspect' limit 1").fetchone()
@@ -313,11 +319,11 @@ class Api:
         if not start:
             raise ValueError("the case has no run yet")
 
-        if getattr(self, "unblocking", {}).get(case_id):
-            raise RuntimeError("already adding missing objects for this case")
+        with self.lock:
+            if case_id in self.unblocking:
+                raise RuntimeError("already adding missing objects for this case")
 
-        self.unblocking = getattr(self, "unblocking", {})
-        self.unblocking[case_id] = True
+            self.unblocking.add(case_id)
 
         def work():
             run_id = start
@@ -404,7 +410,7 @@ class Api:
             except Exception as problem:
                 self.ws.log(case["game"], author, "unblock", "adding missing objects stopped: %s" % problem, None)
             finally:
-                self.unblocking.pop(case_id, None)
+                self.unblocking.discard(case_id)
 
         threading.Thread(target=work, daemon=True).start()
 
@@ -462,13 +468,17 @@ class Api:
     def compare(self, a, b, window=400):
         self.config(a)
         self.config(b)
-        db_a, db_b = self.s.store_of(self.s.RUNS / a), self.s.store_of(self.s.RUNS / b)
+        db_a = self.s.store_of(self.s.RUNS / a)
 
         try:
-            result = comparing.compare(db_a, db_b, window=window)
+            db_b = self.s.store_of(self.s.RUNS / b)
+
+            try:
+                result = comparing.compare(db_a, db_b, window=window)
+            finally:
+                db_b.close()
         finally:
             db_a.close()
-            db_b.close()
 
         config_a, config_b = self.config(a), self.config(b)
         result["setup"] = setup_difference(config_a, config_b)
@@ -721,7 +731,7 @@ class Api:
                 return {"runs": self.runs(q("game"), int(case) if case else None, q("script"), int(q("limit") or 50))}
 
             if head == "runs" and len(parts) == 2:
-                data = self.summary(parts[1])
+                data = dict(self.summary(parts[1]))
                 data["pins"] = self.ws.pins(data["config"]["game"], parts[1])
 
                 return data
@@ -887,6 +897,9 @@ class Api:
                 selection = body.get("selection")
 
                 if selection is not None:
+                    if not isinstance(selection, dict):
+                        raise ValueError("selection is {target, …} or null")
+
                     check_target(selection.get("target"))
 
                 self.ui["selection"] = selection
@@ -946,6 +959,9 @@ def parse_script(ref):
 def clean_settings(settings):
     out = {}
 
+    if not isinstance(settings or {}, dict):
+        raise ValueError("settings is an object")
+
     for key, value in (settings or {}).items():
         if key not in SETTINGS:
             raise ValueError("unknown setting %s (%s)" % (key, ", ".join(SETTINGS)))
@@ -959,6 +975,9 @@ def clean_settings(settings):
 
 
 def clean_change(change):
+    if not isinstance(change, dict):
+        raise ValueError("change is an object")
+
     out = {}
     force = change.get("force") or {}
 

@@ -151,6 +151,7 @@ function task.desynchronize() end
 function task.synchronize() end
 
 local signals = {}
+local LOCKED = "The metatable is locked"
 
 local function newSignal(name)
 	local connections = {}
@@ -209,7 +210,6 @@ local function fire(signal, ...)
 	signals[signal](...)
 end
 
-local LOCKED = "The metatable is locked"
 local fbuf = buffer.create(4)
 
 local function f32(n)

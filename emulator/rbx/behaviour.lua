@@ -5704,8 +5704,8 @@ return function(D, I, api, R)
 		return params
 	end
 
-	local function onRay(ray, params)
-		local result = methods.Raycast(I.service("Workspace"), ray.Origin, ray.Direction, params)
+	local function onRay(world, ray, params)
+		local result = methods.Raycast(world, ray.Origin, ray.Direction, params)
 
 		if result then
 			return result.Instance, result.Position, result.Normal, result.Material
@@ -5714,24 +5714,24 @@ return function(D, I, api, R)
 		return nil, ray.Origin + ray.Direction, v3(0, 0, 0), item("Material", "Air")
 	end
 
-	function methods.FindPartOnRay(_, ray, ignore)
-		return onRay(ray, ignoring(ignore))
+	function methods.FindPartOnRay(world, ray, ignore)
+		return onRay(world, ray, ignoring(ignore))
 	end
 
 	methods.findPartOnRay = methods.FindPartOnRay
 
-	function methods.FindPartOnRayWithIgnoreList(_, ray, list)
-		return onRay(ray, ignoring(list))
+	function methods.FindPartOnRayWithIgnoreList(world, ray, list)
+		return onRay(world, ray, ignoring(list))
 	end
 
 	function methods.FindPartOnRayWithWhitelist(world, ray, list)
 		local params = ignoring(list)
 		params.FilterType = item("RaycastFilterType", "Include")
 
-		return onRay(ray, params)
+		return onRay(world, ray, params)
 	end
 
-	local function inRegion(region, params, limit)
+	local function inRegion(world, region, params, limit)
 		local out = {}
 		local center, half = region.CFrame.Position, region.Size / 2
 
@@ -5780,23 +5780,23 @@ return function(D, I, api, R)
 		end
 	end
 
-	function methods.FindPartsInRegion3(_, region, ignore, limit)
-		return inRegion(region, ignoring(ignore), limit)
+	function methods.FindPartsInRegion3(world, region, ignore, limit)
+		return inRegion(world, region, ignoring(ignore), limit)
 	end
 
-	function methods.FindPartsInRegion3WithIgnoreList(_, region, list, limit)
-		return inRegion(region, ignoring(list), limit)
+	function methods.FindPartsInRegion3WithIgnoreList(world, region, list, limit)
+		return inRegion(world, region, ignoring(list), limit)
 	end
 
-	function methods.FindPartsInRegion3WithWhiteList(_, region, list, limit)
+	function methods.FindPartsInRegion3WithWhiteList(world, region, list, limit)
 		local params = ignoring(list)
 		params.FilterType = item("RaycastFilterType", "Include")
 
-		return inRegion(region, params, limit)
+		return inRegion(world, region, params, limit)
 	end
 
-	function methods.IsRegion3Empty(_, region, ignore)
-		return #inRegion(region, ignoring(ignore), 1) == 0
+	function methods.IsRegion3Empty(world, region, ignore)
+		return #inRegion(world, region, ignoring(ignore), 1) == 0
 	end
 
 	local function serverOnly(count)

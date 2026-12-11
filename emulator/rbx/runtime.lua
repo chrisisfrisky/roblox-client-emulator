@@ -2110,7 +2110,7 @@ return function(
 			{ script = I.create(class or "LocalScript", "LocalScript", nil), _G = base._G, shared = base.shared },
 			{ __index = base, __metatable = LOCKED }
 		)
-		local files, folders = {}, {}
+		local files, folders, hashed = {}, {}, {}
 		local hidden = I.create("Folder", "HiddenUI", nil)
 
 		local function clean(path)
@@ -2159,6 +2159,27 @@ return function(
 
 			if files[path] == nil then
 				error("file does not exist", 2)
+			end
+
+			if R.executorAssets == "hashed" then
+				local folder, name = path:match("^(.-)/?([^/]+)$")
+				if not hashed[folder] then
+					local parts = {}
+
+					for round = 1, 4 do
+						local h = 2166136261 + round
+
+						for i = 1, #folder do
+							local x = bit32.bxor(h, string.byte(folder, i))
+							h = bit32.band(bit32.lshift(x, 24) + x * 403, 0xffffffff)
+						end
+
+						parts[round] = string.format("%08x", h)
+					end
+
+					hashed[folder] = table.concat(parts)
+				end
+				path = hashed[folder] .. "/" .. name
 			end
 
 			R.customContent[path] = true

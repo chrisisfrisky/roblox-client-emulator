@@ -20,7 +20,7 @@ def suites(only):
 
 
 def source(path):
-    return (TESTS / "_lib.luau").read_text(encoding="utf-8") + path.read_text(encoding="utf-8")
+    return (TESTS / "_lib.luau").read_text(encoding="utf-8") + "\n" + path.read_text(encoding="utf-8")
 
 
 def build(only, deferred=False):
@@ -78,8 +78,9 @@ def emulate(path):
     script.write_text(source(path), encoding="utf-8")
     out = WORK / (path.stem + ".out.txt")
     extra = ["--live"] if emulate.live else []
+    out.unlink(missing_ok=True)
 
-    subprocess.run(
+    done = subprocess.run(
         [
             sys.executable,
             str(HERE / "run.py"),
@@ -97,6 +98,11 @@ def emulate(path):
         cwd=HERE,
         capture_output=True,
     )
+
+    if not out.is_file():
+        said = (done.stderr or done.stdout).decode("utf-8", "replace").strip().splitlines()
+        print("%s did not run: %s" % (path.stem, said[-1][:300] if said else "no output"))
+        return []
 
     text = out.read_text(encoding="utf-8", errors="replace")
     return [m.group(1) for m in re.finditer(r"^print: @@T (.*)$", text, re.M)]
