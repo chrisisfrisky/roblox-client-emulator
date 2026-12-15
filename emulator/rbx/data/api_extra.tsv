@@ -1,0 +1,67 @@
+C	Player	Instance	-
+P	AccountAge	number	number	0
+P	AgeChecked	EnumItem	EnumItem	Enum.AgeCheckStatus.Unchecked
+P	DevComputerCameraMode	EnumItem	EnumItem	Enum.DevComputerCameraMovementMode.UserChoice
+P	DevComputerMovementMode	EnumItem	EnumItem	Enum.DevComputerMovementMode.UserChoice
+P	DevTouchCameraMode	EnumItem	EnumItem	Enum.DevTouchCameraMovementMode.UserChoice
+P	DevTouchMovementMode	EnumItem	EnumItem	Enum.DevTouchMovementMode.UserChoice
+P	DeviceTrustLevel	EnumItem	EnumItem	Enum.PlayerDeviceTrustLevel.Pending
+P	FrustumStreaming	EnumItem	EnumItem	Enum.FrustumStreamingMode.Default
+P	HasRobloxSubscription	boolean	boolean	false
+P	PartyId	string	string	
+P	userId	number	number	0
+P	AutoJumpEnabled	boolean	boolean	true
+P	CameraMaxZoomDistance	number	number	128
+P	CameraMinZoomDistance	number	number	0.5
+P	CameraMode	EnumItem	EnumItem	Enum.CameraMode.Classic
+P	CanLoadCharacterAppearance	boolean	boolean	true
+P	Character	nil	nil	nil
+P	CharacterAppearanceId	number	number	0
+P	DevCameraOcclusionMode	EnumItem	EnumItem	Enum.DevCameraOcclusionMode.Zoom
+P	DevEnableMouseLock	boolean	boolean	true
+P	DisplayName	string	string	
+P	FollowUserId	number	number	0
+P	GameplayPaused	boolean	boolean	false
+P	HasVerifiedBadge	boolean	boolean	false
+P	HealthDisplayDistance	number	number	100
+P	LocaleId	string	string	en-us
+P	MaximumSimulationRadius	number	number	1000
+P	MembershipType	EnumItem	EnumItem	Enum.MembershipType.None
+P	NameDisplayDistance	number	number	100
+P	Neutral	boolean	boolean	true
+P	ReplicationFocus	nil	nil	nil
+P	RespawnLocation	nil	nil	nil
+P	SimulationRadius	number	number	0
+P	Team	nil	nil	nil
+P	TeamColor	BrickColor	BrickColor	White
+P	UserId	number	number	0
+M	ClearCharacterAppearance
+M	DistanceFromCharacter
+M	GetFriendsOnline
+M	GetFriendsOnlineAsync
+M	GetJoinData
+M	GetMouse
+M	GetNetworkPing
+M	GetRankInGroup
+M	GetRankInGroupAsync
+M	GetRoleInGroup
+M	GetRoleInGroupAsync
+M	HasAppearanceLoaded
+M	IsFriendsWith
+M	IsFriendsWithAsync
+M	IsInGroup
+M	IsInGroupAsync
+M	Kick
+M	LoadCharacter
+M	Move
+M	RequestStreamAroundAsync
+E	CharacterAdded
+E	CharacterAppearanceLoaded
+E	CharacterRemoving
+E	Chatted
+E	Idled
+E	OnTeleport
+C	NetworkClient	NetworkPeer	-
+C	NetworkReplicator	Instance	-
+C	ClientReplicator	NetworkReplicator	-
+M	GetPlayer
